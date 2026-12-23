@@ -16,6 +16,8 @@ It is not medical, does not diagnose, and does not match people with each other.
 - Adults only (18+), confirmed before the first question.
 - Several languages, each with its own separate interface. Never mixed on a screen.
 - Two versions: Quick and Full.
+- Light and dark modes.
+- Logo idea: a brain, a soul and a blindfold. Drafts are in `brand/`, not final.
 - No AI inside the app. Scoring is fixed rules, run on the person's own device.
 
 ## Two versions
