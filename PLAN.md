@@ -17,7 +17,8 @@ It is not medical, does not diagnose, and does not match people with each other.
 - Several languages, each with its own separate interface. Never mixed on a screen.
 - Two versions: Quick and Full.
 - Light and dark modes.
-- Logo idea: a brain, a soul and a blindfold. Drafts are in `brand/`, not final.
+- Logo idea: a brain, a soul and a blindfold. The soul is a wisp. Drafts are in `brand/`, not final.
+- Every page ends with the name Sanila.N.K.
 - No AI inside the app. Scoring is fixed rules, run on the person's own device.
 
 ## Two versions
@@ -71,16 +72,17 @@ Rules for every claim:
 
 ## When does a gap count?
 
-Two scores always differ a little by chance. A gap is only reported if it is
-bigger than the measurement noise:
+The first rule was tested and failed: it gave 72-99% of people a gap by chance
+(see TESTS.md). The new rule needs both:
 
-    noise = sqrt(2 - r1 - r2)      (scores in standard deviations)
-    report the gap if difference > 1.645 * noise
+1. **Bigger than noise:** difference > 1.96 * sqrt(2 - r1 - r2), in standard deviations.
+2. **Unusual for people in general:** given what someone says, their choices are further
+   from what is typical than chance allows across all 12 traits. That keeps false gaps
+   to about 5% of people, not 5% of traits.
 
-`r1` and `r2` are the reliabilities of the two scores. If both are 0.80, noise is
-0.63, so the gap must be larger than about 1.04 standard deviations.
-
-The real reliabilities come from pilot data. Until then, reports are marked as a trial.
+`r1` and `r2` are the reliabilities. Rule 2 also needs to know how closely saying and
+choosing normally agree. Both come from pilot data, so **the Full version cannot report
+gaps until a pilot has been run.** Even then it finds large gaps, not small ones.
 
 ## Languages
 
@@ -94,7 +96,7 @@ The real reliabilities come from pilot data. Until then, reports are marked as a
 ## Order of work
 
 1. Agree this plan.
-2. Quick version in English.
+2. Quick version in English. **Built and tested: `en/index.html`.**
 3. Write chapters 2 to 4 in English.
 4. Try them on about 30 people and fix confusing questions.
 5. Test on a few hundred people: reliability, and whether people can pick their own
@@ -115,7 +117,10 @@ Decided:
 
 - At the start: a short notice that nothing is shared now, and that we ask once at the end.
 - At the end: share or not. "No" is just as easy to press as "Yes", and nothing is pre-ticked.
-- People may share anonymously, or with their name if they want.
+- Anonymous only in the first releases. Sharing with a name may come later.
+- Everyone sees comparisons, whether or not they share.
+- Say what happens to answers at the start, at the end, on the About page and under Your choices.
+- People can change their decision at any time under Your choices.
 - An undo button, in case they tapped by accident.
 
 Proposed, to make undo real:
@@ -129,10 +134,6 @@ The test itself always runs on the device and works without it.
 
 ## OPEN
 
-- **Name sharing:** suggested for later, not the first release. A name next to
-  personality answers is much more sensitive if it leaks, and comparisons do not need it.
-- **Who sees comparisons:** everyone, or only people who share. Suggested: everyone,
-  so nobody feels pushed into sharing. The app can carry a small table of group averages.
 - **Where shared answers are stored:** must be reachable from the countries we launch in,
   including mainland China, and follow their privacy laws. Check before collecting anything.
 - **Other languages:** which ones after Chinese.
