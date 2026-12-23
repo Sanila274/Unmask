@@ -101,11 +101,32 @@ The real reliabilities come from pilot data. Until then, reports are marked as a
    report over a stranger's.
 6. Chinese, then other languages, each tested again.
 
+## Sharing answers
+
+Decided:
+
+- At the start: a short notice that nothing is shared now, and that we ask once at the end.
+- At the end: share or not. "No" is just as easy to press as "Yes", and nothing is pre-ticked.
+- People may share anonymously, or with their name if they want.
+- An undo button, in case they tapped by accident.
+
+Proposed, to make undo real:
+
+- After "Yes", wait 10 seconds before anything is sent. Undo in that time means it never left the phone.
+- After sending, show a private delete code. An anonymous answer has no name on it,
+  so the code is the only way to find and delete it later.
+
+No own server is needed: a small hosted database can store shared answers.
+The test itself always runs on the device and works without it.
+
 ## OPEN
 
-- **Comparisons:** "higher than most people" needs data from other people. Either use
-  published data where it fits, or ask people to share anonymous answers.
-- **Sharing answers for research:** if yes, it needs clear opt-in consent and a small server.
+- **Name sharing:** suggested for later, not the first release. A name next to
+  personality answers is much more sensitive if it leaks, and comparisons do not need it.
+- **Who sees comparisons:** everyone, or only people who share. Suggested: everyone,
+  so nobody feels pushed into sharing. The app can carry a small table of group averages.
+- **Where shared answers are stored:** must be reachable from the countries we launch in,
+  including mainland China, and follow their privacy laws. Check before collecting anything.
 - **Other languages:** which ones after Chinese.
 
 ## Sources
