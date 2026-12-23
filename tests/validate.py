@@ -81,23 +81,9 @@ for sh in (1,1.5,2,2.5,3):
     x,y=people(.6,sh); h=new(x,y,.6); print(f'     a real hidden gap of {sh} SD is found {100*h[:,0].mean():.0f}% of the time')
 print('\n7. BAD ANSWERS (SIMULATED)')
 rand=rng.integers(1,6,(20000,50)); t=np.stack([(rand==k).sum(1) for k in range(1,6)]).max(0)
-pm=K.mean(0); half=rng.permutation(n); A,B=K[half[:n//2]],K[half[n//2:]]
-def fit(K,m,C): P=K-m; return np.einsum('ij,jk,ik->i',P,C,P)     # how unusual a whole set of answers is
-m=A.mean(0); C=np.linalg.inv(np.cov(A.T)); cut=np.percentile(fit(A,m,C),98)
-mix=B[rng.integers(0,len(B),20000)].copy(); mix[:,25:]=np.where(sign>0,rand,6-rand)[:,25:]
 print(f'   random clicking caught by the same-answer rule: {100*(t>=45).mean():.0f}%')
-print(f'   new check (learned on one half of the people, tested on the other half): catches {100*(fit(np.where(sign>0,rand,6-rand),m,C)>cut).mean():.0f}% of random clickers,')
-print(f'   {100*(fit(mix,m,C)>cut).mean():.0f}% of people who give up halfway, and flags {100*(fit(B,m,C)>cut).mean():.1f}% of real people')
-C=np.round(np.linalg.inv(np.cov(K.T)),3); pm=np.round(pm,2); cut=np.percentile(fit(K,pm,C),98)
-sem=[round(float(S[:,t].std(ddof=1)*np.sqrt(1-alpha(K[:,t::5]))),2) for t in range(5)]
-print('\n8. TABLE FOR COMPARISONS (real): % of people scoring lower, counting half of ties')
-grid=np.arange(10,51)/10
-tab=[[int(np.clip(round(100*((S[:,t]<g-.001).mean()+.5*(np.abs(S[:,t]-g)<.001).mean())),1,99)) for g in grid] for t in range(5)]
-NORMS=dict(n=n,pct=tab,sem=sem,mean=[float(x) for x in pm],inv=[float(C[i,j]) for i in range(50) for j in range(i+1)],cut=round(float(cut),1))
-json.dump(NORMS,open(pathlib.Path(__file__).parent/'norms.json','w'),separators=(',',':'))
-app=json.loads(re.search(r'const NORMS=(\{.*?\});',html).group(1)) if 'const NORMS=' in html else None
-print('   numbers inside the app are identical to these:', app==NORMS); print('   likely error (SEM):',sem)
-for t in range(5): print('  ',T[t],'| 30th/70th percentile:',np.round(np.percentile(S[:,t],[30,70]),1),'| score 3.0 =',tab[t][20])
-nat=d[(d.age>=18)]; print('\n   by group mean score:')
-dd=d[(d[[c for c in d.columns[6:]]]>0).all(axis=1)][top<45]
-for l,m in (('native English',dd.engnat==1),('not native',dd.engnat==2),('women',dd.gender==2),('men',dd.gender==1),('18-24',dd.age<25),('40+',dd.age>=40)): print(f'   {l:15}',m.sum(),np.round(S[m.to_numpy()].mean(0),2))
+
+print('\n8. MIXED PAIRS IN THE APP (statements that pull against each other)')
+pairs=json.loads(re.search(r'const PAIRS=(\[.*?\]);',html).group(1))
+def mixed(X): return np.stack([((X[:,a]>3)&(X[:,b]>3))|(bool(d)&(X[:,a]<3)&(X[:,b]<3)) for a,b,d in pairs],1).sum(1)
+for l,x in (('real people',X),('random clicking (SIMULATED)',rand)): c=mixed(x); print(f'   {l}: at least one {100*(c>0).mean():.0f}%, four or more {100*(c>3).mean():.1f}%')

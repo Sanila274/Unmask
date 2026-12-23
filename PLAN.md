@@ -29,7 +29,7 @@ It is not medical, does not diagnose, and does not match people with each other.
 | Questions | 50 | About 220 |
 | Time (estimate, to be tested) | 5-8 minutes | 40-50 minutes, in chapters |
 | Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
-| Can claim contradictions | No | Yes |
+| Contradictions | Only between opposite statements | Between saying and choosing |
 
 Quick must not claim to find someone's hidden side. It only has self-ratings.
 
@@ -72,24 +72,29 @@ Rules for every claim:
 
 ## When does a gap count?
 
-The first rule was tested and failed: it gave 72-99% of people a gap by chance
-(see TESTS.md). The new rule needs both:
+A gap is what someone **says** against what their **other answers show**. People are only
+ever compared with themselves, never with a group.
 
-1. **Bigger than noise:** difference > 1.96 * sqrt(2 - r1 - r2), in standard deviations.
-2. **Unusual for people in general:** given what someone says, their choices are further
-   from what is typical than chance allows across all 12 traits. That keeps false gaps
-   to about 5% of people, not 5% of traits.
+For each theme in the Full version:
 
-`r1` and `r2` are the reliabilities. Rule 2 also needs to know how closely saying and
-choosing normally agree. Both come from pilot data, so **the Full version cannot report
-gaps until a pilot has been run.** Even then it finds large gaps, not small ones.
+1. **Say:** at least 3 statements, clearly leaning one way.
+2. **Show:** 8 linked questions spread through later chapters, where they choose or
+   describe what they did. They are not told which theme a question belongs to.
+3. **Count:** report a gap only if 7 or 8 of the 8 go against what they said.
+   6 is called mixed. 5 or fewer is not mentioned.
+4. **Prove:** show the statements and the 8 answers side by side.
+5. **Ask:** "Which is closer to the truth?" The person has the last word.
+
+Why 7 of 8: someone who picks at random would reach it 3.5% of the time per theme.
+Over 12 themes that is still about 1 person in 3 with one false gap, so a gap is
+always worded as "you said this, you chose that", never as proof.
+
+This replaces two earlier rules based on group scores (see TESTS.md).
 
 ## Languages
 
 - The person picks a language at the start. It cannot change mid-test.
-- Each language has its own text files, its own review by native speakers, and its
-  own score comparisons.
-- Scores are not compared between languages until testing shows that is fair.
+- Each language has its own text files, and its own review by native speakers.
 - Situations are adapted to the culture, not translated word for word.
 - Order: English, then Chinese, then others.
 
@@ -118,7 +123,7 @@ Decided:
 - At the start: a short notice that nothing is shared now, and that we ask once at the end.
 - At the end: share or not. "No" is just as easy to press as "Yes", and nothing is pre-ticked.
 - Anonymous only in the first releases. Sharing with a name may come later.
-- Everyone sees comparisons, whether or not they share.
+- No comparison with other people anywhere in the app.
 - Say what happens to answers at the start, at the end, on the About page and under Your choices.
 - People can change their decision at any time under Your choices.
 - An undo button, in case they tapped by accident.

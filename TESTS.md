@@ -1,11 +1,14 @@
 # Test results
 
+**Update, 24 December:** the app no longer compares people with a group. The real answers
+below are used only to test the scoring. Fixes 1 to 3 are replaced as described in each.
+
 Run on 23 December 2026. To repeat: `python tests/validate.py path/to/big5.rda`
 
 **Real data:** answers to the same 50 statements from adults on openpsychometrics.org,
 taken from the CRAN package `frequency` 0.4.1. 15,735 rows, 15,637 used after dropping
 73 impossible ages, 1 unanswered item and 24 people who gave one answer throughout.
-The raw answers are not stored in this repo, only group totals (`tests/norms.json`).
+The raw answers are not stored in this repo.
 
 ## What passed (real data)
 
@@ -22,8 +25,8 @@ saving off, keyboard, 320 px phone, light and dark. It made no outside requests.
 ## What failed, and what changed
 
 **1. High and low cut-offs.** Fixed cut-offs (below 2.5, above 3.5) called 73% of people
-high on imagination and 72% high on agreeableness. Results now compare with the group:
-lowest 30%, middle 40%, highest 30%, with the likely error shown.
+high on imagination and 72% high on agreeableness. The app no longer says high or low. It says how
+the person mostly describes themselves, or that it is mixed.
 
 **2. The contradiction rule for the Full version.** It gave nearly everyone a gap.
 
@@ -32,21 +35,24 @@ lowest 30%, middle 40%, highest 30%, with the likely error shown.
 | First rule, real data, 5 comparisons, no true gap | 39% |
 | First rule, simulated, 12 traits, no true gap | 72% |
 | First rule, simulated, 12 traits, normal differences between saying and choosing | 99% |
-| New rule, simulated, 12 traits | 5% |
+| Second rule, simulated, 12 traits | 5% |
 
-The new rule needs a gap to be bigger than noise **and** unusual compared with how much
-people normally differ. The price is that it misses smaller gaps. In simulation it finds
-28% of gaps of 2 standard deviations and 71% of gaps of 3.
+Both rules are dropped. A gap is now counted from the person's own linked answers: 7 of 8
+must go against what they said (see PLAN.md). Not tested yet, as those questions are not written.
 
-**3. Careless answers.** The first check caught no random clicking. A second check now
-catches about 83% of simulated random clickers and flags about 2% of real people. It
-catches only 39% of people who start clicking randomly halfway through.
+**3. Careless answers.** The app warns when 45 or more answers are the same, or when 4 or
+more of 7 opposite pairs clash. This is weak: it catches only about 5% of simulated random
+clickers (and flags 0.6% of real people). A stronger check needed group data and was removed.
+
+## Opposite pairs (new)
+
+Among the real answers, 45% of people had at least one clashing pair. The app shows the
+pair and asks which is closer to the truth. Checked on 401 answer sets: 0 differences.
 
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
 - The new Full version chapters, which are not written yet.
 - Any language except English.
-- The comparison group is people who chose an online test, about 43% in the US. It does
-  not stand for everyone, and is a poor fit for China.
-- The data source states no licence. Check before any commercial launch.
+- Whether the 7 opposite pairs feel like real contradictions to people. The "seldom feel blue"
+  pair may clash because the words are hard, not because the person is.
