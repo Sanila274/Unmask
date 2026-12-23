@@ -101,6 +101,14 @@ The real reliabilities come from pilot data. Until then, reports are marked as a
    report over a stranger's.
 6. Chinese, then other languages, each tested again.
 
+## The falling blindfold
+
+Decided: the blindfold in the logo loosens as the person moves through the test.
+
+- Full: a little looser after each chapter, and it falls when the results open.
+- Quick (suggested): it only lifts at one corner, because Quick cannot show hidden sides.
+- If the phone is set to reduce motion, show still pictures instead.
+
 ## Sharing answers
 
 Decided:
