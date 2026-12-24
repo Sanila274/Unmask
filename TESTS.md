@@ -38,7 +38,7 @@ the person mostly describes themselves, or that it is mixed.
 | Second rule, simulated, 12 traits | 5% |
 
 Both rules are dropped. A gap is now counted from the person's own linked answers: 7 of 8
-must go against what they said (see PLAN.md). Not tested yet, as those questions are not written.
+must go against what they said (see PLAN.md). Not tested on people yet.
 
 **3. Careless answers.** The app warns when 45 or more answers are the same, or when 4 or
 more of 7 opposite pairs clash. This is weak: it catches only about 5% of simulated random
@@ -49,10 +49,29 @@ clickers (and flags 0.6% of real people). A stronger check needed group data and
 Among the real answers, 45% of people had at least one clashing pair. The app shows the
 pair and asks which is closer to the truth. Checked on 401 answer sets: 0 differences.
 
+## Full version, 24 December 2026
+
+The code was tested. **The 132 new questions were not tested on people.**
+
+| Check | Result |
+|---|---|
+| All 182 questions shown once, 5 chapter pages | Yes |
+| Every theme has 3 statements and 8 choices, sides shown first equally often | 12 of 12 |
+| Same theme twice in a row | Never |
+| Report against a separate calculation | 400 simulated answer sets, 0 differences |
+| Random tapping (simulated, 200 people) | 92.5% of themes "not settled"; 23% of people got at least one false slip |
+
+Also tested: back button on every page, the phone's own back, resume, Quick to Full,
+change an answer, delete, undo, 320 px phone, dark mode.
+
+**Biggest unknown:** if most people pick the same side of a theme because one answer simply
+sounds better, the report will show a slip that is about our wording, not about them.
+Only real testers can show this.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
-- The new Full version chapters, which are not written yet.
+- The 132 new questions of the Full version.
 - Any language except English.
 - Whether the 7 opposite pairs feel like real contradictions to people. The "seldom feel blue"
   pair may clash because the words are hard, not because the person is.

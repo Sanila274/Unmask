@@ -26,8 +26,8 @@ It is not medical, does not diagnose, and does not match people with each other.
 | | Quick | Full |
 |---|---|---|
 | Purpose | Big Five check | The whole test |
-| Questions | 50 | About 220 |
-| Time (estimate, to be tested) | 5-8 minutes | 40-50 minutes, in chapters |
+| Questions | 50 | 182 |
+| Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 5 chapters |
 | Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
 | Contradictions | Only between opposite statements | Between saying and choosing |
 
@@ -38,15 +38,22 @@ Tired people answer carelessly, so longer is only better if they can take breaks
 
 ### Full version, by chapter
 
-1. **How you see yourself** (about 116): the IPIP-NEO-120, a public-domain Big Five
-   questionnaire with 30 smaller traits. Its four "Liberalism" questions are left
-   out: they ask about politics, which this test does not need.
-2. **What you would do** (about 40): everyday situations with no obvious right answer.
-3. **What you have done** (about 24): specific past behaviour, not opinions.
-4. **What you want** (about 40): first what they say they want in people, then
-   choices between realistic people with trade-offs.
+1. **How you see yourself** (50): the same Big Five statements as Quick, so answers carry over.
+2. **What you say matters to you** (36): 3 statements for each of 12 themes.
+3. **What you would do** (40): everyday situations, 5 for each of the first 8 themes.
+4. **What you have done** (24): the last real time, 3 for each of the first 8 themes.
+5. **Who you choose** (32): choices between people, 8 for each of the last 4 themes.
 
-Chapters 2 to 4 are new. They are unproven until tested.
+Changed from the first plan: chapter 1 was going to be 116 questions. We kept the 50 that
+were tested on real answers, so the extra time goes to the new part instead.
+
+Every choice question also has "Neither fits", which counts for neither side.
+
+### The 12 themes
+
+- **About you:** conflict, closeness, rejection, control, approval, being wrong, knowing
+  yourself, following through.
+- **Who you choose:** agrees or argues, steady or exciting, blunt or gentle, independent or devoted.
 
 ## Traits
 
@@ -91,6 +98,9 @@ always worded as "you said this, you chose that", never as proof.
 
 This replaces two earlier rules based on group scores (see TESTS.md).
 
+The report has five parts: where the story slips, what they did not say, who they keep
+choosing, where the story holds, and what is not settled.
+
 ## Languages
 
 - The person picks a language at the start. It cannot change mid-test.
@@ -102,7 +112,7 @@ This replaces two earlier rules based on group scores (see TESTS.md).
 
 1. Agree this plan.
 2. Quick version in English. **Built and tested: `en/index.html`.**
-3. Write chapters 2 to 4 in English.
+3. Full version in English. **Built, not yet tested on people.**
 4. Try them on about 30 people and fix confusing questions.
 5. Test on a few hundred people: reliability, and whether people can pick their own
    report over a stranger's.
