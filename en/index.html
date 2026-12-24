@@ -41,6 +41,7 @@ a{color:inherit}
 <button class="go" id="start">Begin</button>
 <button id="startfull" hidden style="width:100%;margin-top:10px">Go deeper: the Full version</button>
 <button class="txt" id="quickres" hidden>See my Quick result</button>
+<p id="patched" class="soft" hidden style="margin-top:14px">Some questions were reworded to be fairer. We only ask you those again.</p>
 <button class="txt" id="fresh" hidden>Start again from question 1</button>
 </section>
 
@@ -107,6 +108,7 @@ a{color:inherit}
 <h2 tabindex="-1">The blindfold is off</h2>
 <p id="fsum"></p>
 <p id="fwarn" class="box" hidden><b>Not enough evidence.</b> <span id="fwarntxt"></span></p>
+<p id="fmost" class="box" hidden>Most themes did not come out clearly. That happens when your real answer is "it depends", and also when you tap quickly.</p>
 <div class="box"><h3 style="margin-top:0">Who you say you are, and how you choose</h3><div class="key"><span><i class="sd"></i>What you said</span><span><i class="ch"></i>What you chose</span></div><p class="soft">A dark line joins them where they clearly came apart.</p><div id="map"></div></div>
 <h2 class="sec">Where your story slips</h2>
 <p id="nogap">Nowhere clear. No theme had 7 or 8 choices out of 8 going against what you said.</p>
@@ -115,10 +117,11 @@ a{color:inherit}
 <h2 class="sec">Who you keep choosing</h2>
 <div class="box"><p id="pullnone">Your choices between people did not lean clearly in any of the four themes. You may simply like different things in different people.</p><p id="pullsome">When you had to choose between people, you went for:</p><ul id="pulls"></ul><p class="soft">This is who you are drawn to. It does not say who would be good for you.</p></div>
 <div id="holdsbox"><h2 class="sec">Where your story holds</h2><div id="holds"></div></div>
+<div id="leansbox"><h2 class="sec">Leaning, but not sure</h2><p>6 of 8 choices went one way. That can easily happen by chance, so take these lightly.</p><div id="leans"></div></div>
 <div id="openbox"><h2 class="sec">Not settled</h2><div class="box"><p>Your choices went both ways here, so we do not make a claim.</p><div id="open"></div></div></div>
 <h2 class="sec">How you describe yourself</h2>
 <div id="slotf"></div>
-<div class="box"><h3 style="margin-top:0">How sure is this?</h3><p>This is a trial version. The 50 statements in chapter 1 are well tested. The other 132 questions are new and have not been tested on people yet.</p><p>We only name a theme when 7 or 8 of your 8 choices point the same way. Someone tapping at random would still get there about once in every 14 themes. So read this as something to think about, not as proof.</p><p>You are not compared with anyone else.</p></div>
+<div class="box"><h3 style="margin-top:0">How sure is this?</h3><p>This is a trial version. The 50 statements in chapter 1 are well tested. The other 132 questions are new and have not been tested on people yet.</p><p>We only say a story holds or slips when 7 or 8 of your 8 choices point the same way. Someone tapping at random would still get there about once in every 14 themes. So read this as something to think about, not as proof.</p><p>You are not compared with anyone else.</p></div>
 <div class="box"><h3 style="margin-top:0">Sharing</h3><p>Nothing has been shared, and this version cannot send answers anywhere. If sharing is added later, it will be anonymous, off unless you say yes, and you will be able to change your mind.</p></div>
 <button class="go" data-go="review">Check or change my answers</button>
 <div class="row"><button class="txt" data-go="choices">Your choices</button><button class="txt" data-go="about">How this works</button></div>
@@ -149,7 +152,7 @@ a{color:inherit}
 <p>It is not a medical test, it does not diagnose anything, and it does not match people with each other. Please do not use it to make decisions about someone's job or care. If something is weighing on you, talk to someone you trust or a health professional.</p>
 <h3>How the scores work</h3>
 <p>Each trait has 10 statements, rated 1 to 5. Some are worded the opposite way, so those are turned around, and the 10 are averaged. Below 2.5 leans one way, above 3.5 leans the other, and the rest is in between. You are not compared with other people. No AI reads your answers.</p><p>We checked the scoring on public answers from 15,637 adults. They are used only for testing, never to rate you. All 50 statements counted in the right direction and grouped into the five traits. </p><h3>How we look for mixed answers</h3><p>Some statements ask nearly the same thing from opposite sides. If you agree with both, we show you the pair and ask which is closer to the truth. A mixed pair is not a lie. It can mean the answer depends on the situation, or that a statement was unclear.</p>
-<h3>How the Full version works</h3><p>It covers 12 themes. For each one you rate 3 statements about yourself. Later you answer 8 questions on the same theme, mixed in with the others. We compare the two. If 7 or 8 of the 8 go one way, we say so and show you every answer. If not, we say it is not settled.</p><p>Someone who taps at random would still reach 7 of 8 in about 1 theme in 14, and some questions may pull everyone the same way. That is why you have the last word on each one.</p><p>When you say what you would do, that is still something you say. No test can watch what you really do.</p>
+<h3>How the Full version works</h3><p>It covers 12 themes. For each one you rate 3 statements about yourself. Later you answer 8 questions on the same theme, mixed in with the others. We compare the two. If 7 or 8 of the 8 go one way, we say so and show you every answer. With 6 of 8 we call it leaning, but not sure. With less, it is not settled.</p><p>Someone who taps at random would still reach 7 of 8 in about 1 theme in 14, and some questions may pull everyone the same way. That is why you have the last word on each one.</p><p>When you say what you would do, that is still something you say. No test can watch what you really do.</p>
 <h3>Where the statements come from</h3>
 <p>The first 50 are the Big Five statements from the <a href="https://ipip.ori.org/new_ipip-50-item-scale.htm">International Personality Item Pool</a>, which is free for anyone to use. We only added "I" at the start and short notes on harder words. The other 132 questions and all result descriptions are our own. They have not been tested yet.</p>
 <h3>Your answers and your privacy</h3>
@@ -225,9 +228,9 @@ const THEMES=[
  show:[["You send a warm message. They read it and do not answer all day.","Assume they are busy and forget about it","Read my message again to see how it sounded"],
  ["Friends post photos of a dinner you did not know about.","Think nothing of it","Wonder why nobody told me"],
  ["You like someone and cannot tell if they like you.","Ask, and find out","Wait for a clearer sign"],
- ["You apply for something and get a short no.","Try the next one that same day","Take some days before I try again"],
+ ["You apply for something and get a short no.","Try the next one that same day","Take a few days, then try again"],
  ["Someone close is quieter than usual with you.","Guess that they are tired","Think back over what I said"],
- ["The last time someone turned you down, how long did you think about it?","A day or less","Longer than a day"],
+ ["The last time someone turned you down, what did you do next?","Got on with something else","Went over it in my mind"],
  ["The last time you wanted to ask for a favor, what happened?","I asked","I held back, or hinted"],
  ["The last time someone cancelled on you, what was your first thought?","These things happen","Maybe they did not want to come"]]},
 {name:"Control",ends:["Lets others lead","Takes the wheel"],
@@ -248,23 +251,23 @@ const THEMES=[
  ask:["Whose opinion do you care about more than you admit?","Are you more independent than you give yourself credit for?"],
  show:[["You love an outfit. A friend raises an eyebrow at it.","Wear it anyway","Change before we go out"],
  ["You post something you are proud of. Few people react.","Forget about it","Look again later to see who reacted"],
- ["You do a good job and nobody mentions it.","Leave it. I know it was good","Find a way to bring it up"],
+ ["You do a good job and nobody mentions it.","Leave it. I know it was good","Let someone know how it went"],
  ["Everyone in the group loves a show that bored you.","Say that it bored me","Find something nice to say about it"],
  ["Two jobs. You prefer one, your family admires the other.","Take the one I prefer","Lean toward the one they admire"],
- ["The last important thing you bought: did you ask what others thought?","Not before I bought it","Yes, before I bought it"],
- ["When did you last say yes to something you did not want to do?","More than a month ago","Within the last month"],
+ ["The last important thing you bought: what settled it?","My own view","What people I trust said"],
+ ["The last invitation you did not feel like: what did you do?","Said no","Went, so nobody would be let down"],
  ["The last time someone praised you, what happened after?","I soon forgot about it","I thought about it again later"]]},
 {name:"Being wrong",ends:["Owns it","Explains it"],
  say:["I admit it when I am wrong.","I say sorry without adding reasons.","-When something goes wrong, it is usually not my doing."],
  said:["you admit it when you are wrong","things that go wrong are usually not your doing"],chose:["to own your part","to explain, or let it drop"],
  ask:["Do you admit it out loud, or only to yourself?","Do you take more of the blame than you notice?"],
- show:[["You miss a deadline, for a real reason.","Say sorry and give a new date","Explain what caused the delay"],
+ show:[["You miss a deadline, for a real reason.","Say sorry and give a new date","Explain what happened, so they understand"],
  ["You argue about a fact, look it up, and they were right.","Go back and tell them","Let the subject rest"],
- ["Someone says you hurt them. You did not mean to.","Say sorry first","Explain what I meant first"],
+ ["Someone says you hurt them. You did not mean to.","Say sorry first","Clear up what I meant first"],
  ["You break something small at a friend's home. Nobody saw.","Tell them straight away","Find a way to put it right quietly"],
- ["A shared project fails. You had a part in it.","Say what I got wrong","Say what went wrong overall"],
+ ["A shared project fails. You had a part in it.","Say what I got wrong","Say what we could all do better"],
  ["Your last argument with someone close: who said sorry first?","I did","They did, or nobody did"],
- ["The last time your advice turned out wrong, what did you do?","Told them I had been wrong","Said nothing about it"],
+ ["The last time your advice turned out wrong, what did you do?","Told them I had been wrong","Helped them fix it, without mentioning it"],
  ["The last time someone criticized you, what did you do first?","Asked them to tell me more","Gave my side of it"]]},
 {name:"Knowing yourself",ends:["Clear to self","Still a surprise"],
  say:["I know exactly why I do the things I do.","What others say about me rarely surprises me.","-I often do not understand my own reactions."],
@@ -284,11 +287,11 @@ const THEMES=[
  ask:["Do you count the decision as the first half of the work?","Are you harder on yourself about this than your record deserves?"],
  show:[["You planned to exercise this evening. It starts to rain.","Find a way to do it anyway","Move it to another day"],
  ["You have two weeks for a task that takes three days.","Start this week","Start when it gets closer"],
- ["You promised to help a friend move. Something better comes up that day.","Help with the move","Ask if another day would work"],
- ["You are halfway through a course and it has become dull.","Finish it","Stop, and use the time better"],
- ["It is late, and one small job is left.","Do it now","Leave it for tomorrow"],
+ ["You promised to help a friend move. Something better comes up that day.","Help with the move","Tell them, and offer another day"],
+ ["You are halfway through a course and it has become dull.","Finish it","Stop, and use the time for something better"],
+ ["It is late, and one small job is left.","Do it now","Rest, and do it fresh tomorrow"],
  ["The last goal you set yourself for a month or more: what happened?","I kept it up","It faded"],
- ["The last book or course you chose for yourself: where is it now?","Finished, or on track","Not finished"],
+ ["The last book or course you chose for yourself: where is it now?","Finished, or on track","I moved on to something else"],
  ["The last thing you said you would send someone: when did they get it?","When I said they would","Later, or not yet"]]},
 {name:"Someone who agrees, or argues",ends:["Easy company","Pushes back"],
  say:["I want someone who is easy to get along with.","I like people who agree with me on most things.","-I enjoy people who argue with me."],
@@ -354,16 +357,19 @@ const CH=[["How you see yourself","50 short statements. Rate how well each one d
 ["What you have done","24 questions about things that already happened. Think of the last real time, even if it was not your best day."],
 ["Who you choose","32 choices between people. Go with the pull, not with the sensible answer."]];
 const START=CH.map((_,c)=>Q.findIndex(q=>q.ch===c)),SIZE=CH.map((_,c)=>Q.filter(q=>q.ch===c).length);
+// Questions reworded on 24 December 2026 as [theme, number]. Old answers to them are not reused.
+const REWORDED=[[2,3],[2,5],[4,2],[4,5],[4,6],[5,0],[5,2],[5,4],[5,6],[7,2],[7,3],[7,4],[7,6]],VER=2;
 const say=i=>Q[i].text,answer=i=>{const x=S.a[i];return !x?"Not answered yet":!Q[i].opt?LABEL[x-1]:x===3?SKIP:Q[i].opt[x-1]};
 const blank=()=>({a:Array(ALL).fill(0),p:{},g:{},i:0,full:false});
 let S={...blank(),view:"start",from:"start",edit:false},keep=true,gone=null,timer=0,lock=0;
 const size=()=>S.full?ALL:N,count=()=>S.a.slice(0,size()).filter(Boolean).length,any=()=>S.a.some(Boolean),hole=()=>S.a.slice(0,size()).indexOf(0);
-const data=()=>({a:S.a.slice(),p:{...S.p},g:{...S.g},i:S.i,full:S.full});
+const data=()=>({a:S.a.slice(),p:{...S.p},g:{...S.g},i:S.i,full:S.full,v:VER});
 function save(){try{if(!keep){localStorage.removeItem(KEY);localStorage.setItem(KEY+"-keep","no")}else{localStorage.removeItem(KEY+"-keep");any()?localStorage.setItem(KEY,JSON.stringify(data())):localStorage.removeItem(KEY)}}catch(e){}}
 function load(s){ // also reads answers saved by the first Quick version, which had 50
  if(!s||!Array.isArray(s.a)||![N,ALL].includes(s.a.length))return;
  const a=[...s.a,...Array(ALL-s.a.length).fill(0)];
  if(!a.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=(Q[i].opt?3:5)))return;
+ if(s.v!==VER&&s.a.length===ALL)Q.forEach((q,i)=>{if(q.opt&&a[i]&&REWORDED.some(([t,j])=>t===q.t&&j===q.j)){a[i]=0;S.patch=true}});
  S.a=a;S.full=s.full===true;for(const [x,y] of PAIRS)if(s.p&&[x,y].includes(s.p[x]))S.p[x]=s.p[x];
  for(let t=0;t<12;t++)if(s.g&&[1,2,3].includes(s.g[t]))S.g[t]=s.g[t];
  S.i=Math.min(size()-1,Math.max(0,s.i|0))}
@@ -376,8 +382,8 @@ const clash=()=>PAIRS.filter(([a,b,d])=>S.a[a]>3&&S.a[b]>3||d&&S.a[a]<3&&S.a[b]<
 const most=(a,ks)=>Math.max(...ks.map(k=>a.filter(x=>x===k).length));
 // The rule. lean: which side they say (needs 11+ of 15, or 7 or less). A or B wins the choices with 7 or 8 of 8.
 function judge(t){const s=[],c=[];Q.forEach((q,i)=>{if(q.t===t)(q.say?s:c).push(i)});
- const sum=s.reduce((n,i)=>n+(Q[i].rev?6-S.a[i]:S.a[i]),0),lean=sum>=11?0:sum<=7?1:-1,n=[1,2].map(k=>c.filter(i=>S.a[i]===k).length),won=n[0]>=7?0:n[1]>=7?1:-1;
- return{t,s,c,sum,lean,n,won,kind:won<0?"open":lean<0?"unsaid":lean===won?"holds":"gap"}}
+ const sum=s.reduce((n,i)=>n+(Q[i].rev?6-S.a[i]:S.a[i]),0),lean=sum>=11?0:sum<=7?1:-1,n=[1,2].map(k=>c.filter(i=>S.a[i]===k).length),won=n[0]>=7?0:n[1]>=7?1:-1,tip=n[0]===6?0:n[1]===6?1:-1;
+ return{t,s,c,sum,lean,n,won,tip,kind:won<0?tip<0?"open":"lean":lean<0?"unsaid":lean===won?"holds":"gap"}}
 function pairBox(){const cl=clash();$("mixnone").hidden=!!cl.length;$("mixsome").hidden=!cl.length;
  $("mix").replaceChildren(...cl.map(([a,b])=>{const x=el("div","",null,"pair"),both=S.a[a]>3;el("p",`You ${both?"agreed":"disagreed"} with both of these. Which is closer to the truth?`,x);const hn=HINT[a]||HINT[b];if(hn)el("small",hn,x);
   [a,b].forEach(i=>{const z=el("button",say(i),x);z.setAttribute("aria-pressed",S.p[a]===i);z.onclick=()=>{S.p[a]===i?delete S.p[a]:S.p[a]=i;save();const k=[...$("mix").querySelectorAll("button")].indexOf(z);pairBox();$("mix").querySelectorAll("button")[k].focus()}});
@@ -391,11 +397,12 @@ function proof(j,b){const d=el("details","",b);el("summary","See the 11 answers 
 function card(j,redraw){const T=THEMES[j.t],b=el("div","",null,"box find");el("h3",T.name,b);const n=j.n[j.won];
  if(j.kind==="gap"){el("p","",b).append(el("b","You said"),` ${T.said[j.lean]}.`);el("p","",b).append(el("b","You chose"),` ${T.chose[j.won]}, ${n} of 8 times.`);el("p",T.ask[j.lean],b,"ask");
   el("p","Which is closer to the truth?",b,"q2");const w=el("div","",b,"three");w.setAttribute("role","group");["What I said","What I chose","It depends"].forEach((l,k)=>{const z=el("button",l,w);z.id=`g${j.t}-${k}`;z.setAttribute("aria-pressed",S.g[j.t]===k+1);z.onclick=()=>{S.g[j.t]===k+1?delete S.g[j.t]:S.g[j.t]=k+1;save();[...w.children].forEach((y,m)=>y.setAttribute("aria-pressed",S.g[j.t]===m+1))}})}
+ else if(j.kind==="lean")el("p",`You chose ${T.chose[j.tip]}, 6 of 8 times. `+(j.lean<0?"Your statements did not lean either way.":j.lean===j.tip?`That fits what you said: ${T.said[j.lean]}.`:`But you said ${T.said[j.lean]}.`),b);
  else if(j.kind==="holds"){el("p",`You said ${T.said[j.lean]}, and you chose ${T.chose[j.won]}, ${n} of 8 times.`,b)}
  else el("p",`Your statements did not lean either way. But you chose ${T.chose[j.won]}, ${n} of 8 times.`,b);
  proof(j,b);return b}
 const draw={
-start(){const n=count(),done=n===size();$("start").textContent=!any()?"Begin":done?"See my result":`Continue from question ${hole()+1}`;$("fresh").hidden=!any();$("startfull").hidden=S.full||!done;$("quickres").hidden=!S.full||done||S.a.slice(0,N).includes(0)},
+start(){const n=count(),done=n===size();$("start").textContent=!any()?"Begin":done?"See my result":`Continue from question ${hole()+1}`;$("fresh").hidden=!any();$("patched").hidden=!S.patch;$("startfull").hidden=S.full||!done;$("quickres").hidden=!S.full||done||S.a.slice(0,N).includes(0)},
 intro(){},choose(){},
 chapter(){const c=Q[S.i].ch;$("chn").textContent=`Chapter ${c+1} of 5`;$("cht").textContent=CH[c][0];$("chp").textContent=CH[c][1];
  $("chd").textContent=c?`${START[c]} of ${ALL} questions done. This is a good place to rest. `+(keep?"Your answers are kept on this device, so you can close the page and come back.":"Keeping answers is off, so they are lost if you close the page."):"";$("chd").hidden=!c;
@@ -407,17 +414,17 @@ quiz(){const q=Q[S.i],o=q.opt;$("count").textContent=S.full?`Chapter ${q.ch+1} o
  $("back").hidden=S.edit||!S.i;$("next").textContent=S.edit?"Done":S.i===size()-1?"See my result":"Next";$("next").style.visibility=S.a[S.i]?"":"hidden"},
 result(){const same=most(S.a.slice(0,N),[1,2,3,4,5])>=45,cl=clash();$("same").hidden=!same&&cl.length<4;$("sametxt").textContent=same?"You gave nearly the same answer to almost every statement, including opposite ones, so the scores below do not say much.":"Many of your answers disagree with each other. Check them before trusting these scores.";
  drawTraits();$("slotq").append($("traits"),$("mixbox"));$("mixbox").hidden=same;pairBox()},
-full(){const J=THEMES.map((_,t)=>judge(t)),of=k=>J.filter(j=>j.kind===k),g=of("gap"),h=of("holds"),u=of("unsaid"),o=of("open");
+full(){const J=THEMES.map((_,t)=>judge(t)),of=k=>J.filter(j=>j.kind===k),g=of("gap"),h=of("holds"),u=of("unsaid"),o=of("open"),l=of("lean");
  const picks=S.a.slice(86),pos=picks.map((x,k)=>x===3?3:Q[86+k].flip?3-x:x),careless=most(S.a.slice(0,N),[1,2,3,4,5])>=45||most(S.a.slice(N,86),[1,2,3,4,5])>=33||most(pos,[1,2])>=80,skips=picks.filter(x=>x===3).length;
  $("fwarn").hidden=!careless&&clash().length<4&&skips<32;$("fwarntxt").textContent=careless?"You gave nearly the same answer over and over, or kept tapping the same button, so this report does not say much.":skips>=32?`You chose "${SKIP}" ${skips} times, so many themes could not be settled.`:"Many of your answers in chapter 1 disagree with each other. Read this report with care.";
- $("fsum").textContent=`We looked at 12 themes. In ${g.length} of them, what you said and what you chose came apart. In ${h.length}, your story held.`+(u.length?` In ${u.length}, your choices showed something you had not claimed.`:"")+(o.length?` ${o.length} ${o.length===1?"is":"are"} not settled.`:"");
+ $("fsum").textContent=`We looked at 12 themes. In ${g.length} of them, what you said and what you chose came apart. In ${h.length}, your story held.`+(u.length?` In ${u.length}, your choices showed something you had not claimed.`:"")+(l.length?` In ${l.length}, you leaned one way, but not clearly.`:"")+(o.length?` ${o.length} ${o.length===1?"is":"are"} not settled.`:"");$("fmost").hidden=o.length+l.length<9||!$("fwarn").hidden;
  $("map").replaceChildren(...J.map(j=>{const T=THEMES[j.t],r=el("div","",null,"mrow"),tot=j.n[0]+j.n[1];el("b",T.name,r);const tr=el("div","",r,"mtrack"),L=4+(15-j.sum)/12*92,R=tot?4+j.n[1]/tot*92:null;
   if(j.kind==="gap"){const ln=el("u","",tr);ln.style.left=Math.min(L,R)+"%";ln.style.width=Math.abs(L-R)+"%"}
   el("i","",tr,"sd").style.left=L+"%";if(R!==null)el("i","",tr,"ch").style.left=R+"%";tr.setAttribute("role","img");tr.setAttribute("aria-label",`From ${T.ends[0]} to ${T.ends[1]}. Your statements scored ${j.sum} of 15 toward ${T.ends[0]}. Your choices: ${j.n[0]} for ${T.ends[0]}, ${j.n[1]} for ${T.ends[1]}.`);
   const e=el("div","",r,"ends");el("small",T.ends[0],e);el("small",T.ends[1],e);return r}));
- const fill=(id,list)=>{$(id+"box").hidden=!list.length;$(id).replaceChildren(...list.map(j=>card(j)))};fill("gaps",g);fill("unsaid",u);fill("holds",h);$("nogap").hidden=!!g.length;
+ const fill=(id,list)=>{$(id+"box").hidden=!list.length;$(id).replaceChildren(...list.map(j=>card(j)))};fill("gaps",g);fill("unsaid",u);fill("holds",h);fill("leans",l);$("nogap").hidden=!!g.length;
  const pull=J.filter(j=>j.t>7&&j.won>=0);$("pullnone").hidden=!!pull.length;$("pullsome").hidden=!pull.length;$("pulls").replaceChildren(...pull.map(j=>{const li=el("li","");li.append(el("b",THEMES[j.t].chose[j.won].replace(/^t/,"T")),` (${j.n[j.won]} of 8)`);if(j.kind==="gap")li.append(`, though you said ${THEMES[j.t].said[j.lean]}`);return li}));
- $("openbox").hidden=!o.length;$("open").replaceChildren(...o.map(j=>{const b=el("div","",null,"trait");el("h3",THEMES[j.t].name,b);const sk=8-j.n[0]-j.n[1];el("p",`${THEMES[j.t].ends[0]} ${j.n[0]}, ${THEMES[j.t].ends[1]} ${j.n[1]}`+(sk?`, neither ${sk}`:"")+(Math.max(...j.n)===6?". It leans one way, but not clearly enough to say.":"."),b);proof(j,b);return b}));
+ $("openbox").hidden=!o.length;$("open").replaceChildren(...o.map(j=>{const b=el("div","",null,"trait");el("h3",THEMES[j.t].name,b);const sk=8-j.n[0]-j.n[1];el("p",`${THEMES[j.t].ends[0]} ${j.n[0]}, ${THEMES[j.t].ends[1]} ${j.n[1]}`+(sk?`, neither ${sk}`:"")+".",b);proof(j,b);return b}));
  drawTraits();$("slotf").append($("traits"),$("mixbox"));$("mixbox").hidden=false;pairBox()},
 review(){const n=size();$("list").replaceChildren();for(let i=0;i<n;i++){if(S.full&&i===START[Q[i].ch])el("h3",CH[Q[i].ch][0],$("list"));const b=el("button","",$("list"));el("span",say(i),b);el("b",answer(i),b);b.onclick=()=>{S.i=i;S.edit=true;show("quiz")}}},
 choices(){$("keep").setAttribute("aria-checked",keep);$("keep").textContent=keep?"On":"Off";$("keeptxt").textContent=keep?"You can close this page and come back later. Anyone using this browser could see them.":"Nothing is kept. If you close or reload this page, your answers are gone.";$("del").disabled=!any();$("del").textContent=any()?"Delete my answers":"Nothing to delete"},
@@ -433,10 +440,10 @@ function up(){if(lock){clearTimeout(lock);lock=0}if(S.edit){S.edit=false;return 
 let held=false;function guard(){if(S.view!=="start"&&!held)try{history.pushState({unmask:1},"");held=true}catch(e){}}
 addEventListener("popstate",()=>{held=false;if(S.view!=="start")up()});
 function go(){S.edit=false;const c=START.indexOf(S.i);show(S.full&&c>=0&&!S.a[S.i]?"chapter":"quiz")}
-function forward(){if(S.edit){S.edit=false;return show("review")}if(S.i<size()-1){S.i++;save();go()}else show(done())}
+function forward(){if(S.edit){S.edit=false;return show("review")}if(S.patch){S.i=hole();if(S.i<0){S.patch=false;S.i=ALL-1;save();return show(done())}save();return show("quiz")}if(S.i<size()-1){S.i++;save();go()}else show(done())}
 function pick(k){if(lock)return;closeUndo();if(S.a[S.i]!==k){const q=Q[S.i];if(q.t!==undefined)delete S.g[q.t];for(const [a,b] of PAIRS)if(a===S.i||b===S.i)delete S.p[a]}S.a[S.i]=k;save();draw.quiz();lift();if(!S.edit){lock=setTimeout(()=>{lock=0;if(S.view==="quiz"&&!S.edit)forward()},260)}}
 function closeUndo(){clearTimeout(timer);gone=null;$("toast").hidden=true}
-function wipe(){gone=data();Object.assign(S,blank(),{edit:false,from:"start"});save();$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(closeUndo,10000)}
+function wipe(){S.patch=false;gone=data();Object.assign(S,blank(),{edit:false,from:"start"});save();$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(closeUndo,10000)}
 function deeper(){S.full=true;S.i=hole()<0?ALL-1:hole();save();hole()<0?show("full"):go()}
 $("start").onclick=()=>{if(!any())return show("intro");if(hole()<0)return show(done());S.i=hole();go()};
 $("startfull").onclick=$("deeper").onclick=$("pfull").onclick=deeper;

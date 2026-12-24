@@ -88,7 +88,7 @@ For each theme in the Full version:
 2. **Show:** 8 linked questions spread through later chapters, where they choose or
    describe what they did. They are not told which theme a question belongs to.
 3. **Count:** report a gap only if 7 or 8 of the 8 go against what they said.
-   6 is called mixed. 5 or fewer is not mentioned.
+   6 is shown as "leaning, but not sure". 5 or fewer is not settled.
 4. **Prove:** show the statements and the 8 answers side by side.
 5. **Ask:** "Which is closer to the truth?" The person has the last word.
 

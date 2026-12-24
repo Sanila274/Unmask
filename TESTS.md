@@ -68,6 +68,30 @@ change an answer, delete, undo, 320 px phone, dark mode.
 sounds better, the report will show a slip that is about our wording, not about them.
 Only real testers can show this.
 
+## Simulated people, 24 December 2026
+
+Everything here is **simulated**. It shows how the rule behaves, not how real people answer.
+4,000 made-up people per row, run through the app's own code: `node tests/simulate.js`
+
+| Made-up person | Slip shown | Holds | Leaning | Not settled |
+|---|---|---|---|---|
+| Honest, acts to type 80% of the time | 0.0% of themes | 38% | 31% | 30% |
+| Honest, acts to type 90% of the time | 0.0% | 65% | 23% | 10% |
+| Really slips, 80% of the time | 38% | 0.0% | 31% | 30% |
+| Really slips, 90% of the time | 66% | 0.0% | 23% | 10% |
+| No real lean, but claims one | 2.5% | 2.4% | 18% | 77% |
+| No real lean, and 80% of people pick the nicer answer | 19% | 19% | 31% | 30% |
+
+Someone with no real lean anywhere still has a 26% chance of at least one false slip.
+
+What changed because of this:
+
+- **Too strict.** 6 of 8 is now shown as "Leaning, but not sure" instead of nothing.
+- **Nicer answers cause false slips.** 13 questions were reworded where one side sounded better
+  or where most people would give the same answer. This was judged by reading, not by data.
+- **Unclear reports.** If 9 or more themes are unclear, the report says so. This showed for all
+  simulated random tappers, but also for 24% of honest people who act to type 80% of the time.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
