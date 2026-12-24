@@ -2,7 +2,7 @@
 // Run: node tests/simulate.js
 const h=require("fs").readFileSync(__dirname+"/../en/index.html","utf8"),s=h.slice(h.lastIndexOf("<script>")+8,h.lastIndexOf("</script>"));
 const code=s.slice(s.indexOf("const ITEMS="),s.indexOf("function pairBox"));
-const {S,Q,judge,clash,THEMES}=new Function("document",code+";return{S,Q,judge,clash,THEMES}")({getElementById(){}});
+const {S,Q,judge,clash,THEMES,soul,mask,list,BASE}=new Function("document",code+";return{S,Q,judge,clash,THEMES,soul,mask,list,BASE}")({getElementById(){}});
 let seed=20261224;const R=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pct=(a,b)=>(100*a/b).toFixed(1).padStart(5)+"%",P=4000;
 // say: 0 or 1 = side they claim. pB(theme): chance of choosing side B on each choice. skip: chance of "Neither fits"
@@ -26,3 +26,13 @@ console.log("F. CARELESS TAPPING: how many themes stay unclear?");
 const o=(l,r)=>console.log("  "+l.padEnd(38),"9 or more of 12 not clear:",pct(r.opens.filter(x=>x>=9).length,r.n));
 {const c={opens:[],n:P};for(let k=0;k<P;k++){S.a=Q.map(q=>1+Math.floor(R()*(q.opt?3:5)));c.opens.push(THEMES.filter((_,t)=>judge(t).won<0).length)}o("random tapping",c)}
 for(const k of[.7,.8,.9])o(`honest, act on it ${k*100}%`,run(coin,(t,c)=>c?k:1-k));
+
+console.log("G. THE FACES. Each made-up person has a real side on both lines, and says the same as they do.");
+for(const k of[.5,.6,.7,.8,.9]){let ok=0,wrong=0,between=0,first=0,q=0,slip=0,n=P;const LB={1:[0,0],11:[0,1],0:[1,0],3:[1,1]};
+ for(let r=0;r<n;r++){const side=[R()<.5?0:1,R()<.5?0:1];S.full=true;
+  S.a=Q.map(x=>{const f=x.t===undefined?(x.x===undefined?null:[x.x,0]):LB[x.t];if(!f)return x.opt?1+Math.floor(R()*2):1+Math.floor(R()*5);
+   const sd=side[f[0]]^f[1];if(x.say){const agree=(sd===0)!==x.rev,y=R()<k;const up=agree===y,z=R();return up?(z<.5?5:z<.85?4:3):(z<.5?1:z<.85?2:3)}return R()<.05?3:(R()<k?sd:1-sd)+1});
+  q+=list().length-BASE;const o=[soul(0),soul(1)],m=[mask(0),mask(1)];first+=o[0].clear&&o[1].clear;
+  if(o.some(x=>x.side<0))between++;else if(o.every((x,i)=>x.side===side[i]))ok++;else wrong++;
+  slip+=o.some((x,i)=>x.side>=0&&m[i].side>=0&&x.side!==m[i].side)}
+ console.log(`  acts to type ${k*100}%: clear without extras ${pct(first,n)}, right soul ${pct(ok,n)}, wrong ${pct(wrong,n)}, between ${pct(between,n)}, mask and soul clash (false) ${pct(slip,n)}, extra questions ${(q/n).toFixed(1)}`)}

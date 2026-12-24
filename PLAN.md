@@ -26,7 +26,7 @@ It is not medical, does not diagnose, and does not match people with each other.
 | | Quick | Full |
 |---|---|---|
 | Purpose | Big Five check | The whole test |
-| Questions | 50 | 182 |
+| Questions | 50 | 182, plus up to 22 for people in the middle |
 | Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 5 chapters |
 | Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
 | Contradictions | Only between opposite statements | Between saying and choosing |
@@ -97,6 +97,26 @@ Over 12 themes that is still about 1 person in 3 with one false gap, so a gap is
 always worded as "you said this, you chose that", never as proof.
 
 This replaces two earlier rules based on group scores (see TESTS.md).
+
+## The faces
+
+Decided 24 December 2026. The result is a pair: the **mask** (the face someone describes)
+and the **soul** (the face they choose). If both match, they are "Unmasked".
+
+| | Steers | Lets things be |
+|---|---|---|
+| **Toward people** | Flame | Harbor |
+| **Own space** | Compass | Moon |
+
+- **Toward people or own space:** closeness, and independent or devoted.
+- **Steers or lets be:** conflict and control.
+- Mask: 6 statements for each line. Soul: 16 choices for each line.
+- A line is clear with a lead of 8 choices (12 to 4). For statements, an average of 3.67 or more, or 2.33 or less.
+- **In the middle:** one extra round, only for that line: 8 new choices, or 3 new statements.
+  Then a lead of 10 (17 to 7) settles it. If not, the result is "between". Never a second extra round.
+- The extra round does not say why it is there, but the About page explains it.
+- The other 8 themes add detail in three groups: the mirror, honesty, drive.
+- The names are labels. No face is better, and they are not for matching people.
 
 The report has five parts: where the story slips, what they did not say, who they keep
 choosing, where the story holds, and what is not settled.

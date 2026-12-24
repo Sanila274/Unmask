@@ -92,10 +92,31 @@ What changed because of this:
 - **Unclear reports.** If 9 or more themes are unclear, the report says so. This showed for all
   simulated random tappers, but also for 24% of honest people who act to type 80% of the time.
 
+## The faces, 24 December 2026
+
+All **simulated**. The app matched a separate calculation on 880 answer sets, including all
+12 mask and soul pairs and all 4 "Unmasked" results, with 0 differences.
+
+4,000 made-up people per row, each with a real side on both lines:
+
+| They act to type | Clear without extras | Right soul in the end | Between | Wrong soul | Mask and soul clash by mistake |
+|---|---|---|---|---|---|
+| 60% of the time | 2% | 4% | 96% | 0.1% | 4.1% |
+| 70% | 13% | 27% | 73% | 0.0% | 3.9% |
+| 80% | 50% | 76% | 24% | 0.0% | 1.4% |
+| 90% | 93% | 99% | 1% | 0.0% | 0.2% |
+
+So the faces are rarely wrong, but people with a mild lean will mostly get "between".
+Found and fixed on the way: "Neither fits" was pushing people to the middle, so the rule
+now counts the lead between the two sides.
+
+Whether closeness goes with devotion, and conflict with control, is our own reasoning.
+Real answers have to show it.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
-- The 132 new questions of the Full version.
+- The 132 new questions of the Full version, the 22 extra ones, and the four faces.
 - Any language except English.
 - Whether the 7 opposite pairs feel like real contradictions to people. The "seldom feel blue"
   pair may clash because the words are hard, not because the person is.

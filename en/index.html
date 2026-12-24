@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Unmask</title>
-<meta name="claude:search" content="Unmask, a personality test for adults that puts what you say next to what you choose. The Quick version has 50 statements; the Full version adds 132 choices in five chapters. You answer one at a time while a blindfold on a brain slowly lifts, then see five trait scores, the answers behind each one, and the places where two of your own answers disagree. Everything stays on the device. Lilac and purple, with light and dark modes. Also: personality quiz, OCEAN test, IPIP questionnaire.">
+<meta name="claude:search" content="Unmask, a personality test for adults that puts what you say next to what you choose. The Quick version has 50 statements; the Full version adds 132 more in five chapters and ends with a mask and soul pair. You answer one at a time while a blindfold on a brain slowly lifts, then see five trait scores, the answers behind each one, and the places where two of your own answers disagree. Everything stays on the device. Lilac and purple, with light and dark modes. Also: personality quiz, OCEAN test, IPIP questionnaire.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ECE7FB,#141021);--card:light-dark(#fff,#221B38);--ink:light-dark(#1D1830,#F4F1FB);--soft:light-dark(#554D70,#BDB4D6);--brain:light-dark(#5A4B9C,#A79AE6);--soul:light-dark(#D9772B,#FFB454);--line:light-dark(#C9BFEA,#443A66);--btn:light-dark(#46388A,#C4B9F5);--on:light-dark(#fff,#1A1430)}
@@ -60,7 +60,7 @@ a{color:inherit}
 <style>.ver{display:block;width:100%;text-align:left;padding:18px 20px;margin:0 0 14px}.ver b{display:block;font-size:22px}.ver span{display:block;margin-top:4px}.ver.go{font-weight:400}</style>
 <h2 tabindex="-1">How far do you want to go?</h2>
 <button class="ver" id="pquick"><b>Quick</b><span>50 statements, about 5 to 8 minutes.</span><span>Five parts of how you describe yourself. The blindfold lifts at one corner.</span></button>
-<button class="ver go" id="pfull"><b>Full</b><span>182 questions in 5 chapters, about 30 to 45 minutes. You can stop between chapters.</span><span>What you say, next to what you choose. The blindfold comes off.</span></button>
+<button class="ver go" id="pfull"><b>Full</b><span>182 questions in 5 chapters, sometimes a few more. About 30 to 45 minutes. You can stop between chapters.</span><span>What you say, next to what you choose. The blindfold comes off.</span></button>
 <p class="soft">Not sure? Start with Quick. Your answers carry over if you go on to Full.</p>
 </section>
 
@@ -103,9 +103,16 @@ a{color:inherit}
 </section>
 
 <section id="v-full" hidden>
-<style>#v-full .logo{width:230px;margin-bottom:12px}#v-full .cloth{transition:transform 2s ease-in,opacity .7s ease 1.4s}#v-full>h2:first-of-type{text-align:center}#v-full h2.sec{font-size:26px;margin:34px 0 12px}.mrow{padding:12px 0;border-top:1px solid var(--line)}.mtrack{position:relative;height:6px;border-radius:3px;background:var(--line);margin:14px 0 10px}.mtrack u{position:absolute;top:0;height:6px;background:var(--brain)}.mtrack i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%)}.sd{background:var(--card);border:4px solid var(--brain)}.ch{background:var(--soul);width:14px!important;height:14px!important}.key{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}.key span{display:flex;gap:8px;align-items:center}.key i{display:inline-block;width:20px;height:20px;border-radius:50%}.find h3{margin-top:0}.find p{margin-bottom:8px}.ask{font-size:19px;font-weight:600;margin:14px 0}.q2{color:var(--soft)}.three{display:grid;gap:8px}.three button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on);font-weight:700}.cap{font-weight:700;color:var(--soft)}#open .trait{border-top:1px solid var(--line);padding-top:14px}#pulls{padding-left:20px}#pulls li{margin-bottom:8px}</style>
+<style>#v-full .logo{width:230px;margin-bottom:12px}#v-full .cloth{transition:transform 2s ease-in,opacity .7s ease 1.4s}#v-full>h2:first-of-type{text-align:center}#v-full h2.sec{font-size:26px;margin:34px 0 12px}.mrow{padding:12px 0;border-top:1px solid var(--line)}.mtrack{position:relative;height:6px;border-radius:3px;background:var(--line);margin:14px 0 10px}.mtrack u{position:absolute;top:0;height:6px;background:var(--brain)}.mtrack i{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%)}.sd{background:var(--card);border:4px solid var(--brain)}.ch{background:var(--soul);width:14px!important;height:14px!important}.key{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}.key span{display:flex;gap:8px;align-items:center}.key i{display:inline-block;width:20px;height:20px;border-radius:50%}.find h3{margin-top:0}.find p{margin-bottom:8px}.ask{font-size:19px;font-weight:600;margin:14px 0}.q2{color:var(--soft)}.three{display:grid;gap:8px}.three button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on);font-weight:700}.cap{font-weight:700;color:var(--soft)}#grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1;max-width:320px;margin:0 auto 14px;border-radius:16px;overflow:hidden;gap:3px;background:var(--card)}#grid b{background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--soft)}#grid i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}#grid .sd{width:28px;height:28px}#grid .ch{width:18px!important;height:18px!important}#fdesc h3{margin-top:18px}#fdesc h3::first-letter{text-transform:uppercase}#fmore{padding-left:20px;margin:0 0 14px}.ch,.key .ch{border:0}#open .trait{border-top:1px solid var(--line);padding-top:14px}#pulls{padding-left:20px}#pulls li{margin-bottom:8px}</style>
 <svg class="logo" viewBox="2 0 508 440" aria-hidden="true"><path class="brain" fill-rule="evenodd" d="M85.5 336.8L86.1 338.2L86.2 340.1L84.6 346.9L84.0 353.1L84.2 358.2L85.0 363.1L86.8 369.0L89.0 373.9L92.3 379.1L95.7 382.9L96.9 383.0L97.9 382.5L99.2 379.4L100.2 378.1L105.5 373.4L109.9 370.3L114.2 368.0L118.7 366.2L126.7 364.3L131.2 364.0L135.8 364.1L143.7 365.7L152.5 369.3L157.9 372.6L160.4 374.7L161.4 377.2L161.2 379.8L159.7 382.1L157.3 383.3L155.3 383.5L153.7 383.0L147.2 378.9L140.6 376.2L134.8 375.1L129.1 375.1L122.4 376.5L116.8 379.1L112.2 382.1L107.4 386.3L105.4 387.5L104.7 388.5L104.7 389.6L105.4 390.5L109.9 392.8L116.7 395.0L123.6 396.0L125.7 397.2L126.8 398.8L130.0 407.9L133.7 414.3L139.7 421.0L146.4 426.0L152.0 428.8L158.7 431.0L165.9 431.9L169.7 432.0L170.8 431.6L171.5 430.8L171.6 429.7L169.2 421.5L168.9 417.6L169.1 414.0L170.7 407.4L172.2 404.3L174.7 400.5L177.1 397.8L180.6 394.7L188.0 390.4L192.5 388.6L197.4 387.4L206.4 386.5L209.4 387.7L211.2 390.3L211.3 393.4L209.6 396.1L207.1 397.4L202.1 397.7L197.2 398.7L191.4 400.9L185.7 404.8L183.5 407.2L181.8 409.7L180.1 414.3L179.9 418.5L181.0 423.3L183.0 427.6L184.7 428.4L187.8 427.3L190.1 427.5L191.7 428.3L197.7 433.2L203.0 436.2L210.2 438.8L217.1 439.9L224.0 439.8L231.5 438.3L238.0 435.7L243.9 432.1L248.9 427.6L250.0 425.7L250.0 211.8L244.7 210.6L240.4 209.0L232.2 204.7L225.2 198.9L217.6 190.3L218.9 198.2L219.5 214.2L220.4 221.7L222.5 229.2L226.9 237.6L227.5 239.6L227.1 242.2L225.4 244.3L223.0 245.4L220.8 245.4L218.8 244.5L217.3 242.9L214.0 237.2L211.5 231.1L210.0 225.6L209.0 220.0L207.9 199.2L206.8 192.5L205.6 188.5L203.7 184.9L199.1 178.7L197.3 178.2L194.3 180.2L191.9 180.6L184.3 177.8L179.3 176.6L173.1 176.0L167.8 176.2L161.9 177.2L156.8 178.8L151.4 181.4L146.9 184.3L141.5 189.1L136.6 195.4L133.6 200.9L130.8 209.2L129.7 210.8L127.6 212.0L121.9 212.8L117.7 213.8L111.2 216.5L104.1 220.9L98.1 226.6L93.9 232.5L90.8 238.9L88.8 245.9L88.0 253.1L88.2 255.6L89.5 256.7L102.5 256.6L114.1 257.5L122.5 259.3L129.2 262.0L135.7 266.2L141.0 271.6L145.0 277.8L145.5 279.9L145.1 282.0L144.0 283.8L142.2 285.0L140.1 285.5L138.0 285.1L135.8 283.6L130.9 276.8L126.9 273.4L120.4 270.2L112.6 268.4L104.8 267.7L90.2 267.4L89.3 267.8L87.9 269.6L83.7 272.9L77.7 279.8L75.4 283.4L73.2 287.8L70.8 295.9L70.1 300.8L70.0 305.1L71.2 314.1L74.1 322.1L78.8 329.8ZM155.1 212.8L146.5 208.2L144.7 205.6L144.7 202.4L145.4 200.9L146.9 199.5L148.9 198.6L151.5 198.7L159.9 202.7L165.7 207.3L169.3 211.8L171.9 217.6L172.8 224.1L172.5 227.8L171.3 232.6L169.3 237.2L166.5 241.6L163.1 245.8L157.9 250.9L152.8 254.7L150.2 255.5L147.5 254.9L145.5 253.2L144.6 250.8L144.8 248.1L146.0 246.2L153.0 240.5L157.6 235.1L160.6 229.8L161.5 226.8L161.8 224.1L161.1 219.9L158.8 216.0ZM427.1 336.1L430.5 332.9L433.8 328.9L436.6 324.6L438.8 320.1L440.4 315.3L441.4 311.1L442.0 306.0L441.9 301.0L441.4 296.7L440.2 291.7L438.4 287.1L436.5 283.2L431.2 275.9L424.1 269.6L422.7 267.8L421.4 267.4L407.1 267.7L400.6 268.2L394.8 269.3L388.7 271.4L384.2 274.0L380.3 277.6L376.2 283.6L374.4 285.0L372.3 285.5L370.2 285.2L368.3 284.1L366.9 282.0L366.5 279.9L367.0 277.8L371.0 271.6L376.3 266.2L382.8 262.0L389.5 259.3L397.9 257.5L409.5 256.6L422.5 256.7L423.8 255.6L424.0 253.1L423.2 245.9L421.2 238.9L418.1 232.5L413.9 226.6L407.9 220.9L400.8 216.5L394.3 213.8L390.1 212.8L384.4 212.0L382.3 210.8L381.2 209.2L378.4 200.9L375.0 194.8L370.5 189.1L365.1 184.3L360.6 181.4L355.2 178.8L350.1 177.2L344.2 176.2L338.9 176.0L332.7 176.6L327.7 177.8L320.1 180.6L317.7 180.2L314.7 178.2L312.9 178.7L308.3 184.9L306.4 188.5L305.2 192.5L304.1 199.2L303.0 220.0L302.0 225.6L300.5 231.1L298.0 237.2L294.7 242.9L293.2 244.5L291.2 245.4L289.0 245.4L286.6 244.3L284.9 242.2L284.5 239.6L285.1 237.6L289.5 229.2L291.3 223.1L292.4 215.6L293.3 196.2L287.3 202.1L279.7 207.1L271.3 210.6L262.0 212.3L262.0 425.7L263.1 427.6L268.1 432.1L274.1 435.8L280.5 438.3L288.0 439.8L294.9 439.9L301.8 438.8L309.0 436.2L314.3 433.2L320.3 428.3L321.9 427.5L324.2 427.3L327.3 428.4L329.0 427.6L331.0 423.3L332.1 418.5L331.9 414.3L330.2 409.7L328.5 407.2L326.3 404.8L320.6 400.9L314.8 398.7L309.9 397.7L304.9 397.4L302.4 396.1L300.7 393.4L300.8 390.3L302.6 387.7L305.6 386.5L314.6 387.4L319.5 388.6L324.0 390.4L331.4 394.7L334.9 397.8L337.3 400.5L339.8 404.3L341.3 407.4L342.9 414.0L343.1 417.6L342.8 421.5L340.4 429.7L340.5 430.8L341.2 431.6L342.3 432.0L346.1 431.9L353.3 431.0L360.0 428.8L365.7 426.0L372.3 421.0L378.3 414.3L382.0 407.9L385.2 398.8L386.3 397.2L388.4 396.0L395.3 395.0L402.1 392.8L406.6 390.5L407.3 389.6L407.3 388.5L406.6 387.5L404.6 386.3L399.8 382.1L395.2 379.1L389.6 376.5L382.9 375.1L377.2 375.1L371.4 376.2L364.8 378.9L358.3 383.0L356.7 383.5L354.7 383.3L352.3 382.1L350.8 379.8L350.6 377.2L351.6 374.7L354.1 372.6L359.5 369.3L368.3 365.7L376.2 364.1L380.8 364.0L385.3 364.3L393.3 366.2L397.8 368.0L402.1 370.3L406.5 373.4L411.8 378.1L412.8 379.4L414.1 382.5L415.1 383.0L416.3 382.9L419.7 379.1L423.0 373.9L425.2 369.0L427.0 363.3L427.8 358.0L427.9 351.9L427.4 346.7L425.7 339.6L426.1 337.7ZM359.3 211.3L354.9 214.3L352.1 217.5L350.6 220.8L350.2 225.0L351.5 229.9L354.4 235.2L359.0 240.5L366.0 246.2L367.1 248.0L367.5 250.3L366.7 252.8L364.8 254.7L362.4 255.5L359.7 255.0L355.7 252.2L351.3 248.3L346.5 243.0L343.6 238.7L341.3 234.1L339.8 229.4L339.3 225.8L339.4 220.9L340.4 216.4L342.0 212.9L345.1 208.6L350.4 203.9L355.8 200.7L360.9 198.6L364.1 198.9L365.9 200.1L367.1 201.9L367.5 204.0L367.1 206.1L365.1 208.6Z"/><path class="soul" d="M209.9 148.8L211.0 156.1L213.4 163.7L217.1 171.6L221.4 178.6L226.8 185.7L233.1 192.7L238.8 197.0L245.1 200.1L252.0 202.0L259.1 202.5L266.2 201.6L272.0 199.7L278.3 196.3L283.8 191.8L288.3 186.3L291.7 180.0L293.8 173.2L294.5 167.1L294.0 160.0L292.1 153.1L289.6 147.7L286.2 142.8L281.1 137.8L273.5 132.6L272.1 130.7L271.5 128.4L271.7 126.6L272.5 124.9L280.4 113.1L284.7 105.8L287.6 99.9L289.7 94.5L291.5 87.7L292.3 81.8L292.4 75.9L291.6 69.9L290.4 65.2L288.7 60.3L285.9 54.4L282.9 49.3L274.2 37.7L263.0 25.7L261.6 25.5L260.3 26.2L259.6 27.4L259.6 28.8L265.2 36.5L269.6 43.9L272.7 50.6L275.0 58.0L275.8 62.6L275.9 66.7L275.3 70.9L274.1 74.4L272.5 77.4L270.5 80.2L264.5 85.7L256.9 90.8L233.1 104.3L226.4 109.4L220.9 114.7L215.5 122.3L211.9 130.4L209.9 139.6Z"/><path class="cloth" d="M473.0 309.0L472.4 304.9L471.0 301.0L468.9 297.5L466.1 294.4L462.8 292.0L459.1 290.2L455.1 289.2L451.0 289.0L446.9 289.6L443.0 291.0L439.5 293.1L436.4 295.9L434.0 299.2L432.2 302.9L431.2 306.9L431.0 311.0L431.6 315.1L433.0 319.0L435.1 322.5L437.9 325.6L441.2 328.0L444.9 329.8L448.9 330.8L453.0 331.0L457.1 330.4L461.0 329.0L464.5 326.9L467.6 324.1L470.0 320.8L471.8 317.1L472.8 313.1ZM62.3 283.9L60.7 284.6L59.4 285.8L58.5 287.3L58.0 289.1L58.0 333.4L58.3 335.2L59.1 336.8L60.8 338.5L62.5 339.2L80.6 343.4L97.7 346.5L116.1 349.3L145.7 352.6L188.4 355.7L210.7 356.7L244.6 357.5L278.7 357.3L301.3 356.7L345.3 354.4L376.4 351.6L395.9 349.3L414.4 346.5L431.7 343.3L426.8 394.5L426.1 404.7L426.6 406.5L428.6 408.3L433.8 409.7L440.4 410.7L446.9 411.0L453.5 410.5L460.9 409.0L463.8 408.0L465.4 405.9L465.6 404.1L464.0 396.5L462.6 387.2L459.5 353.2L457.0 336.5L451.9 337.0L446.6 336.5L441.5 334.9L436.9 332.4L432.8 329.0L429.5 324.9L427.0 320.2L425.5 315.1L425.0 310.1L425.3 305.9L426.5 301.0L428.3 297.1L431.0 293.0L434.0 289.9L438.0 286.9L442.6 284.7L423.1 288.5L405.3 291.2L386.3 293.5L355.9 296.4L312.6 298.9L290.1 299.6L256.0 300.0L221.9 299.6L199.5 298.9L166.7 297.1L145.8 295.5L106.7 291.2L80.7 287.0L64.7 283.7ZM462.8 335.0L464.9 347.6L466.7 365.9L473.8 376.2L475.8 377.2L478.0 377.0L486.5 371.0L494.4 363.2L502.8 352.3L503.3 350.8L503.0 348.9L502.2 347.6L497.1 342.9L492.6 338.0L477.5 318.9L475.2 323.8L471.9 328.2L468.2 331.6Z"/></svg>
 <h2 tabindex="-1">The blindfold is off</h2>
+<div class="box" id="facebox"><h3 id="ftitle" style="margin:0 0 12px;text-wrap:balance;font-size:26px;line-height:1.15;text-align:center"></h3>
+<div id="grid" role="img"><b>Flame</b><b>Compass</b><b>Harbor</b><b>Moon</b><i class="sd" id="dm"></i><i class="ch" id="ds"></i></div>
+<div class="key" style="justify-content:center"><span><i class="sd"></i>Mask: what you said</span><span><i class="ch"></i>Soul: what you chose</span></div>
+<p class="soft"><small>Left: toward people. Right: own space. Top: steers. Bottom: lets things be.</small></p>
+<div id="fsaid"></div><div id="fdesc"></div>
+<h3>What your choices add</h3><ul id="fmore"></ul>
+<p class="soft"><small>The four names are only labels for the two lines above. No face is better than another, and they do not say who you should be with.</small></p></div>
 <p id="fsum"></p>
 <p id="fwarn" class="box" hidden><b>Not enough evidence.</b> <span id="fwarntxt"></span></p>
 <p id="fmost" class="box" hidden>Most themes did not come out clearly. That happens when your real answer is "it depends", and also when you tap quickly.</p>
@@ -121,7 +128,7 @@ a{color:inherit}
 <div id="openbox"><h2 class="sec">Not settled</h2><div class="box"><p>Your choices went both ways here, so we do not make a claim.</p><div id="open"></div></div></div>
 <h2 class="sec">How you describe yourself</h2>
 <div id="slotf"></div>
-<div class="box"><h3 style="margin-top:0">How sure is this?</h3><p>This is a trial version. The 50 statements in chapter 1 are well tested. The other 132 questions are new and have not been tested on people yet.</p><p>We only say a story holds or slips when 7 or 8 of your 8 choices point the same way. Someone tapping at random would still get there about once in every 14 themes. So read this as something to think about, not as proof.</p><p>You are not compared with anyone else.</p></div>
+<div class="box"><h3 style="margin-top:0">How sure is this?</h3><p>This is a trial version. The 50 statements in chapter 1 are well tested. All the other questions are new and have not been tested on people yet.</p><p>We only say a story holds or slips when 7 or 8 of your 8 choices point the same way. Someone tapping at random would still get there about once in every 14 themes. So read this as something to think about, not as proof.</p><p>You are not compared with anyone else.</p></div>
 <div class="box"><h3 style="margin-top:0">Sharing</h3><p>Nothing has been shared, and this version cannot send answers anywhere. If sharing is added later, it will be anonymous, off unless you say yes, and you will be able to change your mind.</p></div>
 <button class="go" data-go="review">Check or change my answers</button>
 <div class="row"><button class="txt" data-go="choices">Your choices</button><button class="txt" data-go="about">How this works</button></div>
@@ -153,8 +160,9 @@ a{color:inherit}
 <h3>How the scores work</h3>
 <p>Each trait has 10 statements, rated 1 to 5. Some are worded the opposite way, so those are turned around, and the 10 are averaged. Below 2.5 leans one way, above 3.5 leans the other, and the rest is in between. You are not compared with other people. No AI reads your answers.</p><p>We checked the scoring on public answers from 15,637 adults. They are used only for testing, never to rate you. All 50 statements counted in the right direction and grouped into the five traits. </p><h3>How we look for mixed answers</h3><p>Some statements ask nearly the same thing from opposite sides. If you agree with both, we show you the pair and ask which is closer to the truth. A mixed pair is not a lie. It can mean the answer depends on the situation, or that a statement was unclear.</p>
 <h3>How the Full version works</h3><p>It covers 12 themes. For each one you rate 3 statements about yourself. Later you answer 8 questions on the same theme, mixed in with the others. We compare the two. If 7 or 8 of the 8 go one way, we say so and show you every answer. With 6 of 8 we call it leaning, but not sure. With less, it is not settled.</p><p>Someone who taps at random would still reach 7 of 8 in about 1 theme in 14, and some questions may pull everyone the same way. That is why you have the last word on each one.</p><p>When you say what you would do, that is still something you say. No test can watch what you really do.</p>
+<h3>The four faces</h3><p>Two lines make the faces: toward people or own space, and steering or letting things be. Each line rests on 6 statements and 16 choices. The mask is the face you describe. The soul is the face you choose.</p><p>If a line comes out in the middle, you get a few more questions on it, once. If it is still in the middle, we say "between" and do not pick for you.</p><p>The names Flame, Harbor, Compass and Moon are only labels. Psychologists have long described people by how warm and how dominant they are with others, and our two lines are close to that. The faces themselves are ours and have not been tested.</p>
 <h3>Where the statements come from</h3>
-<p>The first 50 are the Big Five statements from the <a href="https://ipip.ori.org/new_ipip-50-item-scale.htm">International Personality Item Pool</a>, which is free for anyone to use. We only added "I" at the start and short notes on harder words. The other 132 questions and all result descriptions are our own. They have not been tested yet.</p>
+<p>The first 50 are the Big Five statements from the <a href="https://ipip.ori.org/new_ipip-50-item-scale.htm">International Personality Item Pool</a>, which is free for anyone to use. We only added "I" at the start and short notes on harder words. All other questions and all result descriptions are our own. They have not been tested yet.</p>
 <h3>Your answers and your privacy</h3>
 <ul><li>Unmask does not send your answers anywhere.</li><li>They are kept in this browser so you can stop and come back. Anyone who uses this browser could see them.</li><li>You can switch that off, change any answer, or delete everything, at any time.</li><li>If anonymous sharing is added later, we will ask first. It will start off, and you will be able to change your decision.</li></ul>
 <div class="row"><button data-go="choices">Your choices</button><button data-go="back">Back</button></div>
@@ -341,6 +349,38 @@ const THEMES=[
  ["They have a close friend you hardly know.","Good. They should have their own people","I would want to be part of that soon"],
  ["Which would bother you more in someone close?","They need me for everything","They never seem to need me"],
  ["In your closest relationships so far, what did you like most?","The freedom we gave each other","How much we needed each other"]]}];
+// The two lines behind the faces. Line 0: toward people (A) or own space (B). Line 1: steers (A) or lets things be (B).
+// from: [theme, 1 if that theme's side A is this line's side B]. extra: asked only if a person lands in the middle.
+const LINES=[
+{ends:["Toward people","Own space"],from:[[1,0],[11,1]],said:["you like to be close to people","you need your own space"],chose:["closeness","your own space"],
+ say:["I feel more alive with people I love than on my own.","-I recover best when I am alone.","I want the people I love to know almost everything about me."],
+ show:[["You move to a new city. What do you look for first?","People to spend evenings with","A place that feels like my own"],
+ ["Someone close wants to stay with you for two weeks.","Good. I like having them around","A few days is better for me"],
+ ["You see something beautiful on a walk alone.","Wish someone were there to see it","Enjoy having it to myself"],
+ ["Something good happens to you.","Tell someone at once","Keep it to myself for a while"],
+ ["You and someone close are both free tonight, with no plans.","Call them","Enjoy a quiet evening at home"],
+ ["Which would you like better with family or close friends?","Living in the same building","Living in the same city, a good walk apart"],
+ ["Think of your last long trip. Which part did you enjoy more?","The time with others","The time on my own"],
+ ["The last time you had a whole day to yourself, how did you feel by evening?","Ready for company","Ready for another day like it"]]},
+{ends:["Steers","Lets things be"],from:[[0,0],[3,1]],said:["you speak up and take the lead","you let things be"],chose:["to step in","to let things be"],
+ say:["If nobody leads, I will.","I say what I want, even if others want something else.","-I would rather adapt than push for my way."],
+ show:[["A meeting goes around in circles.","Say what I think we should decide","Let it run. Someone will close it"],
+ ["You eat out with friends, and nobody can choose a place.","Pick one","Wait until someone picks"],
+ ["Someone steps ahead of you in a line.","Tell them there is a line","Let them go. It is one person"],
+ ["A friend keeps making the same mistake.","Tell them what I see","Be there, and let them find out"],
+ ["A new group has no leader yet.","Start getting things moving","See who steps forward"],
+ ["The room is too cold for you. Others seem fine.","Ask to change it","Put on a jacket"],
+ ["Your last holiday with others: who chose most of what you did?","Mostly me","Mostly the others"],
+ ["The last time two people you know argued, what did you do?","Stepped in","Stayed out of it"]]}];
+// FACES[line 0 side][line 1 side]
+const FACES=[[["Flame","Close and direct. Moves toward people, speaks up, and takes the lead.","Gives warmth and clarity. Can leave little room for others."],
+ ["Harbor","Close and calm. Moves toward people, and lets things be.","Gives ease and safety. What they want can go unsaid."]],
+ [["Compass","Independent and direct. Keeps their own space, and sets the direction.","Gives honesty and direction. Can seem hard to reach."],
+ ["Moon","Independent and calm. Keeps their own space, and lets others be.","Gives room and quiet. Others may not know what they feel."]]];
+// The other 8 themes, in three groups, with how side A and side B are worded when 7 or 8 choices agree.
+const GROUPS=[["The mirror",{4:["goes by their own opinion","cares what others think"],2:["lets a no go","holds on to a no"]}],
+ ["Honesty",{5:["owns mistakes","explains mistakes"],6:["can explain their own reactions","is still surprised by their own reactions"],10:["wants the blunt truth","wants gentle words"]}],
+ ["Drive",{7:["finishes things","keeps plans loose"],9:["is drawn to steady people","is drawn to exciting people"],8:["likes easy company","likes people who push back"]}]];
 const KEY="unmask-en-quick-1",$=i=>document.getElementById(i),N=ITEMS.length;
 // One list of every question. 0-49: the Big Five. 50-85: say. Then the choices, chapter by chapter.
 // Neighbors never share a theme, and which side is shown first is balanced within each theme.
@@ -350,29 +390,43 @@ for(let k=0;k<36;k++){const t=k*5%12,j=(Math.floor(k/12)+t)%3,s=THEMES[t].say[j]
 for(let k=0;k<40;k++){const t=k*3%8;add(2,t,(Math.floor(k/8)+t)%5)}
 for(let k=0;k<24;k++){const t=k*5%8;add(3,t,5+(Math.floor(k/8)+t)%3)}
 for(let k=0;k<32;k++){const t=k*3%4;add(4,8+t,(Math.floor(k/4)+t*2)%8)}
+const BASE=Q.length; // everything after this is the extra round. g: 0-1 choices, 2-3 statements, for line 0 or 1
+for(let j=0;j<3;j++)for(let x=0;x<2;x++){const s=LINES[x].say[j];Q.push({ch:5,x,g:2+x,say:1,rev:s[0]==="-",text:s.replace(/^-/,""),hint:""})}
+for(let j=0;j<8;j++)for(let x=0;x<2;x++){const s=LINES[x].show[j];Q.push({ch:5,x,g:x,text:s[0],opt:[s[1],s[2]],flip:(j+x)%2})}
 const ALL=Q.length,SKIP="Neither fits";
 const CH=[["How you see yourself","50 short statements. Rate how well each one describes you."],
 ["What you say matters to you","36 statements about you, and about the people you want near you."],
 ["What you would do","40 small situations. Pick the one you would really do, not the one you should do. If both could happen, pick the likelier one."],
 ["What you have done","24 questions about things that already happened. Think of the last real time, even if it was not your best day."],
-["Who you choose","32 choices between people. Go with the pull, not with the sensible answer."]];
-const START=CH.map((_,c)=>Q.findIndex(q=>q.ch===c)),SIZE=CH.map((_,c)=>Q.filter(q=>q.ch===c).length);
+["Who you choose","32 choices between people. Go with the pull, not with the sensible answer."],
+["A few more questions","These help us settle your result. Answer them the same way as before."]];
 // Questions reworded on 24 December 2026 as [theme, number]. Old answers to them are not reused.
 const REWORDED=[[2,3],[2,5],[4,2],[4,5],[4,6],[5,0],[5,2],[5,4],[5,6],[7,2],[7,3],[7,4],[7,6]],VER=2;
 const say=i=>Q[i].text,answer=i=>{const x=S.a[i];return !x?"Not answered yet":!Q[i].opt?LABEL[x-1]:x===3?SKIP:Q[i].opt[x-1]};
 const blank=()=>({a:Array(ALL).fill(0),p:{},g:{},i:0,full:false});
 let S={...blank(),view:"start",from:"start",edit:false},keep=true,gone=null,timer=0,lock=0;
-const size=()=>S.full?ALL:N,count=()=>S.a.slice(0,size()).filter(Boolean).length,any=()=>S.a.some(Boolean),hole=()=>S.a.slice(0,size()).indexOf(0);
+// A line of a face. c: choices toward side A and B. The first 16 settle it with a lead of 8 (12 to 4). Else 8 more are asked,
+// and a lead of 10 (17 to 7) settles it. Counting the lead keeps "Neither fits" from pushing anyone to the middle.
+function soul(x){const n=[0,0],m=[0,0];Q.forEach((q,i)=>{const v=S.a[i]-1;if(!q.opt||v<0||v>1)return;const f=LINES[x].from.find(y=>y[0]===q.t);if(f)n[f[1]?1-v:v]++;else if(q.g===x)m[v]++});
+ if(Math.abs(n[0]-n[1])>=8)return{side:n[0]>n[1]?0:1,n,clear:true};const s=[n[0]+m[0],n[1]+m[1]];return{side:s[0]-s[1]>=10?0:s[1]-s[0]>=10?1:-1,n:s,clear:false}}
+// The same for what they said: 6 statements settle it at an average of 3.67 (or 2.33), else 3 more are asked.
+function mask(x){let n=0,k=0,m=0,l=0;Q.forEach((q,i)=>{const v=S.a[i];if(!q.say||!v)return;const f=LINES[x].from.find(y=>y[0]===q.t),r=q.rev?6-v:v;if(f){n+=f[1]?6-r:r;k++}else if(q.g===2+x){m+=r;l++}});
+ if(n>=22||n<=14)return{side:n>=22?0:1,at:(n/k-1)/4,clear:true};return{side:l<3?-1:n+m>=33?0:n+m<=21?1:-1,at:((n+m)/(k+l)-1)/4,clear:false}}
+// Which questions this person gets: 50, or 182, plus an extra group only for a line that is still in the middle.
+function list(){const out=[];for(let i=0;i<(S.full?BASE:N);i++)out.push(i);if(!S.full||S.a.slice(0,BASE).includes(0))return out;
+ const need=[!soul(0).clear,!soul(1).clear,!mask(0).clear,!mask(1).clear];for(let i=BASE;i<ALL;i++)if(need[Q[i].g])out.push(i);return out}
+const size=()=>list().length,count=()=>list().filter(i=>S.a[i]).length,any=()=>S.a.some(Boolean),hole=()=>{const h=list().find(i=>!S.a[i]);return h===undefined?-1:h};
+const chapter=c=>list().filter(i=>Q[i].ch===c);
 const data=()=>({a:S.a.slice(),p:{...S.p},g:{...S.g},i:S.i,full:S.full,v:VER});
 function save(){try{if(!keep){localStorage.removeItem(KEY);localStorage.setItem(KEY+"-keep","no")}else{localStorage.removeItem(KEY+"-keep");any()?localStorage.setItem(KEY,JSON.stringify(data())):localStorage.removeItem(KEY)}}catch(e){}}
 function load(s){ // also reads answers saved by the first Quick version, which had 50
- if(!s||!Array.isArray(s.a)||![N,ALL].includes(s.a.length))return;
+ if(!s||!Array.isArray(s.a)||![N,BASE,ALL].includes(s.a.length))return;
  const a=[...s.a,...Array(ALL-s.a.length).fill(0)];
  if(!a.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=(Q[i].opt?3:5)))return;
- if(s.v!==VER&&s.a.length===ALL)Q.forEach((q,i)=>{if(q.opt&&a[i]&&REWORDED.some(([t,j])=>t===q.t&&j===q.j)){a[i]=0;S.patch=true}});
+ if(s.v!==VER&&s.a.length>N)Q.forEach((q,i)=>{if(q.opt&&a[i]&&REWORDED.some(([t,j])=>t===q.t&&j===q.j)){a[i]=0;S.patch=true}});
  S.a=a;S.full=s.full===true;for(const [x,y] of PAIRS)if(s.p&&[x,y].includes(s.p[x]))S.p[x]=s.p[x];
  for(let t=0;t<12;t++)if(s.g&&[1,2,3].includes(s.g[t]))S.g[t]=s.g[t];
- S.i=Math.min(size()-1,Math.max(0,s.i|0))}
+ S.i=list().includes(s.i)?s.i:0}
 function el(tag,text,parent,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent&&parent.append(e);return e}
 function lift(){const f=count()/size(),off=S.view==="full"||S.view==="start"&&S.full&&f===1;
  document.querySelectorAll(".cloth").forEach(c=>{c.style.transform=off?"translate(-40px,300px) rotate(-50deg)":S.full?`translateY(${f*34}px) rotate(${-f*24}deg)`:`rotate(${f*13}deg)`;c.style.opacity=off?0:1});
@@ -401,23 +455,38 @@ function card(j,redraw){const T=THEMES[j.t],b=el("div","",null,"box find");el("h
  else if(j.kind==="holds"){el("p",`You said ${T.said[j.lean]}, and you chose ${T.chose[j.won]}, ${n} of 8 times.`,b)}
  else el("p",`Your statements did not lean either way. But you chose ${T.chose[j.won]}, ${n} of 8 times.`,b);
  proof(j,b);return b}
+// The pair: the face they say (mask) and the face they choose (soul).
+function pair(){const M=[mask(0),mask(1)],O=[soul(0),soul(1)];
+ const name=([a,b])=>a.side>=0&&b.side>=0?FACES[a.side][b.side][0]:a.side>=0?`between ${FACES[a.side][0][0]} and ${FACES[a.side][1][0]}`:b.side>=0?`between ${FACES[0][b.side][0]} and ${FACES[1][b.side][0]}`:"between all four faces";
+ const whole=l=>l.every(x=>x.side>=0),m=name(M),o=name(O),same=whole(M)&&m===o;
+ return{M,O,m,o,same,title:same?`Unmasked: ${o}`:whole(M)&&whole(O)?`${m} mask, ${o} soul`:`Mask: ${m}. Soul: ${o}.`}}
+function about2(l){const [a,b]=l;if(a.side>=0&&b.side>=0){const f=FACES[a.side][b.side];return[f[1],f[2]]}
+ if(a.side<0&&b.side<0)return["Neither line settled. This may change with the person and the moment."];
+ return a.side<0?[(b.side?"Lets things be.":"Direct, and takes the lead.")+" How close they let people come depends on the person."]:[(a.side?"Keeps their own space.":"Moves toward people.")+" Whether they steer or let things be depends on the moment."]}
+function drawFace(J){const P=pair();$("ftitle").textContent=P.title;
+ $("fsaid").replaceChildren(...LINES.map((L,x)=>{const p=el("p",""),m=P.M[x],o=P.O[x];p.append(el("b","You said"),` ${m.side<0?"both sides about equally":L.said[m.side]}. `,el("b","You chose"),o.side<0?` both, ${o.n[0]} and ${o.n[1]} times.`:` ${L.chose[o.side]}, ${o.n[o.side]} of ${o.clear?16:24} times.`);return p}));
+ const at=(v)=>10+(1-v)*80,pos=(id,a,b)=>{$(id).style.left=at(a)+"%";$(id).style.top=at(b)+"%"},sh=n=>n[0]+n[1]?n[0]/(n[0]+n[1]):.5;
+ pos("dm",P.M[0].at,P.M[1].at);pos("ds",sh(P.O[0].n),sh(P.O[1].n));$("grid").setAttribute("aria-label",`Mask: ${P.m}. Soul: ${P.o}.`);
+ const d=$("fdesc");d.replaceChildren();[[P.same?"":"The mask: "+P.m,P.M],["The soul: "+P.o,P.O]].forEach(([h,l],k)=>{if(P.same&&!k)return;el("h3",P.same?P.o:h,d);about2(l).forEach(t=>el("p",t,d))});
+ $("fmore").replaceChildren(...GROUPS.map(([g,ts])=>{const f=Object.keys(ts).filter(t=>J[t].won>=0).map(t=>ts[t][J[t].won]),li=el("li","");li.append(el("b",g+": "),f.length?f.join(", ")+".":"not settled.");return li}))}
 const draw={
-start(){const n=count(),done=n===size();$("start").textContent=!any()?"Begin":done?"See my result":`Continue from question ${hole()+1}`;$("fresh").hidden=!any();$("patched").hidden=!S.patch;$("startfull").hidden=S.full||!done;$("quickres").hidden=!S.full||done||S.a.slice(0,N).includes(0)},
+start(){const n=count(),done=n===size();$("start").textContent=!any()?"Begin":done?"See my result":S.full&&hole()>=BASE?"A few more questions":`Continue from question ${hole()+1}`;$("fresh").hidden=!any();$("patched").hidden=!S.patch;$("startfull").hidden=S.full||!done;$("quickres").hidden=!S.full||done||S.a.slice(0,N).includes(0)},
 intro(){},choose(){},
-chapter(){const c=Q[S.i].ch;$("chn").textContent=`Chapter ${c+1} of 5`;$("cht").textContent=CH[c][0];$("chp").textContent=CH[c][1];
- $("chd").textContent=c?`${START[c]} of ${ALL} questions done. This is a good place to rest. `+(keep?"Your answers are kept on this device, so you can close the page and come back.":"Keeping answers is off, so they are lost if you close the page."):"";$("chd").hidden=!c;
- $("dots").replaceChildren(...CH.map((x,k)=>el("i","",null,k<c?"done":k===c?"now":"")))},
-quiz(){const q=Q[S.i],o=q.opt;$("count").textContent=S.full?`Chapter ${q.ch+1} of 5: ${S.i-START[q.ch]+1} of ${SIZE[q.ch]}`:`Question ${S.i+1} of ${N}`;$("q").textContent=q.text;$("q").className=o?"long":"";$("hint").textContent=q.hint||"";$("hint").hidden=!!o;
- const list=o?[...(q.flip?[2,1]:[1,2]).map(v=>[v,o[v-1]]),[3,SKIP]]:LABEL.map((l,k)=>[k+1,l]);
- $("opts").replaceChildren(...list.map(([v,l])=>{const b=el("button",l,null,v===3&&o?"skip":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",S.a[S.i]===v);b.onclick=()=>pick(v);return b}));
+chapter(){const c=Q[S.i].ch;$("chn").textContent=c===5?"Last step":`Chapter ${c+1} of 5`;$("cht").textContent=CH[c][0];$("chp").textContent=CH[c][1];
+ $("chgo").textContent=c===5?"Continue":"Start this chapter";$("chd").textContent=c===5?`${chapter(5).length} short questions, about ${Math.max(1,Math.round(chapter(5).length/5))} minutes.`:c?`${chapter(c)[0]} of ${BASE} questions done. This is a good place to rest. `+(keep?"Your answers are kept on this device, so you can close the page and come back.":"Keeping answers is off, so they are lost if you close the page."):"";$("chd").hidden=!c;
+ $("dots").replaceChildren(...CH.slice(0,5).map((x,k)=>el("i","",null,k<c?"done":k===c?"now":"")))},
+quiz(){const q=Q[S.i],o=q.opt,L=list(),cs=chapter(q.ch);$("count").textContent=S.full?`${q.ch===5?"Last step":`Chapter ${q.ch+1} of 5`}: ${cs.indexOf(S.i)+1} of ${cs.length}`:`Question ${S.i+1} of ${N}`;$("q").textContent=q.text;$("q").className=o?"long":"";$("hint").textContent=q.hint||"";$("hint").hidden=!!o;
+ const opts=o?[...(q.flip?[2,1]:[1,2]).map(v=>[v,o[v-1]]),[3,SKIP]]:LABEL.map((l,k)=>[k+1,l]);
+ $("opts").replaceChildren(...opts.map(([v,l])=>{const b=el("button",l,null,v===3&&o?"skip":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",S.a[S.i]===v);b.onclick=()=>pick(v);return b}));
  $("tip").textContent=q.ch===2?"What you would really do, not what you should do.":q.ch===3?"Think of the last real time.":q.ch===4?"Go with the pull, not with the sensible answer.":"Answer as you generally are now, not as you wish to be.";
- $("back").hidden=S.edit||!S.i;$("next").textContent=S.edit?"Done":S.i===size()-1?"See my result":"Next";$("next").style.visibility=S.a[S.i]?"":"hidden"},
+ $("back").hidden=S.edit||!S.i;$("next").textContent=S.edit?"Done":S.i===L[L.length-1]&&S.i!==BASE-1?"See my result":"Next";$("next").style.visibility=S.a[S.i]?"":"hidden"},
 result(){const same=most(S.a.slice(0,N),[1,2,3,4,5])>=45,cl=clash();$("same").hidden=!same&&cl.length<4;$("sametxt").textContent=same?"You gave nearly the same answer to almost every statement, including opposite ones, so the scores below do not say much.":"Many of your answers disagree with each other. Check them before trusting these scores.";
  drawTraits();$("slotq").append($("traits"),$("mixbox"));$("mixbox").hidden=same;pairBox()},
 full(){const J=THEMES.map((_,t)=>judge(t)),of=k=>J.filter(j=>j.kind===k),g=of("gap"),h=of("holds"),u=of("unsaid"),o=of("open"),l=of("lean");
- const picks=S.a.slice(86),pos=picks.map((x,k)=>x===3?3:Q[86+k].flip?3-x:x),careless=most(S.a.slice(0,N),[1,2,3,4,5])>=45||most(S.a.slice(N,86),[1,2,3,4,5])>=33||most(pos,[1,2])>=80,skips=picks.filter(x=>x===3).length;
+ const picks=S.a.slice(86,BASE),pos=picks.map((x,k)=>x===3?3:Q[86+k].flip?3-x:x),careless=most(S.a.slice(0,N),[1,2,3,4,5])>=45||most(S.a.slice(N,86),[1,2,3,4,5])>=33||most(pos,[1,2])>=80,skips=picks.filter(x=>x===3).length;
  $("fwarn").hidden=!careless&&clash().length<4&&skips<32;$("fwarntxt").textContent=careless?"You gave nearly the same answer over and over, or kept tapping the same button, so this report does not say much.":skips>=32?`You chose "${SKIP}" ${skips} times, so many themes could not be settled.`:"Many of your answers in chapter 1 disagree with each other. Read this report with care.";
  $("fsum").textContent=`We looked at 12 themes. In ${g.length} of them, what you said and what you chose came apart. In ${h.length}, your story held.`+(u.length?` In ${u.length}, your choices showed something you had not claimed.`:"")+(l.length?` In ${l.length}, you leaned one way, but not clearly.`:"")+(o.length?` ${o.length} ${o.length===1?"is":"are"} not settled.`:"");$("fmost").hidden=o.length+l.length<9||!$("fwarn").hidden;
+ drawFace(J);
  $("map").replaceChildren(...J.map(j=>{const T=THEMES[j.t],r=el("div","",null,"mrow"),tot=j.n[0]+j.n[1];el("b",T.name,r);const tr=el("div","",r,"mtrack"),L=4+(15-j.sum)/12*92,R=tot?4+j.n[1]/tot*92:null;
   if(j.kind==="gap"){const ln=el("u","",tr);ln.style.left=Math.min(L,R)+"%";ln.style.width=Math.abs(L-R)+"%"}
   el("i","",tr,"sd").style.left=L+"%";if(R!==null)el("i","",tr,"ch").style.left=R+"%";tr.setAttribute("role","img");tr.setAttribute("aria-label",`From ${T.ends[0]} to ${T.ends[1]}. Your statements scored ${j.sum} of 15 toward ${T.ends[0]}. Your choices: ${j.n[0]} for ${T.ends[0]}, ${j.n[1]} for ${T.ends[1]}.`);
@@ -426,7 +495,7 @@ full(){const J=THEMES.map((_,t)=>judge(t)),of=k=>J.filter(j=>j.kind===k),g=of("g
  const pull=J.filter(j=>j.t>7&&j.won>=0);$("pullnone").hidden=!!pull.length;$("pullsome").hidden=!pull.length;$("pulls").replaceChildren(...pull.map(j=>{const li=el("li","");li.append(el("b",THEMES[j.t].chose[j.won].replace(/^t/,"T")),` (${j.n[j.won]} of 8)`);if(j.kind==="gap")li.append(`, though you said ${THEMES[j.t].said[j.lean]}`);return li}));
  $("openbox").hidden=!o.length;$("open").replaceChildren(...o.map(j=>{const b=el("div","",null,"trait");el("h3",THEMES[j.t].name,b);const sk=8-j.n[0]-j.n[1];el("p",`${THEMES[j.t].ends[0]} ${j.n[0]}, ${THEMES[j.t].ends[1]} ${j.n[1]}`+(sk?`, neither ${sk}`:"")+".",b);proof(j,b);return b}));
  drawTraits();$("slotf").append($("traits"),$("mixbox"));$("mixbox").hidden=false;pairBox()},
-review(){const n=size();$("list").replaceChildren();for(let i=0;i<n;i++){if(S.full&&i===START[Q[i].ch])el("h3",CH[Q[i].ch][0],$("list"));const b=el("button","",$("list"));el("span",say(i),b);el("b",answer(i),b);b.onclick=()=>{S.i=i;S.edit=true;show("quiz")}}},
+review(){$("list").replaceChildren();for(const i of list()){if(S.full&&i===chapter(Q[i].ch)[0])el("h3",CH[Q[i].ch][0],$("list"));const b=el("button","",$("list"));el("span",say(i),b);el("b",answer(i),b);b.onclick=()=>{S.i=i;S.edit=true;show("quiz")}}},
 choices(){$("keep").setAttribute("aria-checked",keep);$("keep").textContent=keep?"On":"Off";$("keeptxt").textContent=keep?"You can close this page and come back later. Anyone using this browser could see them.":"Nothing is kept. If you close or reload this page, your answers are gone.";$("del").disabled=!any();$("del").textContent=any()?"Delete my answers":"Nothing to delete"},
 about(){}};
 const done=()=>S.full?"full":"result",side=["about","choices","review"];
@@ -439,19 +508,19 @@ function up(){if(lock){clearTimeout(lock);lock=0}if(S.edit){S.edit=false;return 
  const v=S.view;show(v==="review"?done():side.includes(v)?S.from:v==="choose"&&!any()?"intro":"start")}
 let held=false;function guard(){if(S.view!=="start"&&!held)try{history.pushState({unmask:1},"");held=true}catch(e){}}
 addEventListener("popstate",()=>{held=false;if(S.view!=="start")up()});
-function go(){S.edit=false;const c=START.indexOf(S.i);show(S.full&&c>=0&&!S.a[S.i]?"chapter":"quiz")}
-function forward(){if(S.edit){S.edit=false;return show("review")}if(S.patch){S.i=hole();if(S.i<0){S.patch=false;S.i=ALL-1;save();return show(done())}save();return show("quiz")}if(S.i<size()-1){S.i++;save();go()}else show(done())}
+function go(){S.edit=false;show(S.full&&chapter(Q[S.i].ch)[0]===S.i&&!S.a[S.i]?"chapter":"quiz")}
+function forward(){if(S.edit){S.edit=false;return show("review")}if(S.patch){S.i=hole();if(S.i<0||S.i>=BASE)S.patch=false;if(S.i<0){S.i=BASE-1;save();return show(done())}save();return go()}const nx=list().find(i=>i>S.i);if(nx!==undefined){S.i=nx;save();go()}else show(done())}
 function pick(k){if(lock)return;closeUndo();if(S.a[S.i]!==k){const q=Q[S.i];if(q.t!==undefined)delete S.g[q.t];for(const [a,b] of PAIRS)if(a===S.i||b===S.i)delete S.p[a]}S.a[S.i]=k;save();draw.quiz();lift();if(!S.edit){lock=setTimeout(()=>{lock=0;if(S.view==="quiz"&&!S.edit)forward()},260)}}
 function closeUndo(){clearTimeout(timer);gone=null;$("toast").hidden=true}
 function wipe(){S.patch=false;gone=data();Object.assign(S,blank(),{edit:false,from:"start"});save();$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(closeUndo,10000)}
-function deeper(){S.full=true;S.i=hole()<0?ALL-1:hole();save();hole()<0?show("full"):go()}
+function deeper(){S.full=true;S.i=hole()<0?BASE-1:hole();save();hole()<0?show("full"):go()}
 $("start").onclick=()=>{if(!any())return show("intro");if(hole()<0)return show(done());S.i=hole();go()};
 $("startfull").onclick=$("deeper").onclick=$("pfull").onclick=deeper;
 $("ready").onclick=()=>show("choose");
 $("pquick").onclick=()=>{S.full=false;S.i=0;show("quiz")};
 $("chgo").onclick=()=>show("quiz");
 $("fresh").onclick=()=>{wipe();show("start")};
-$("back").onclick=()=>{if(lock||!S.i)return;S.i--;save();show("quiz")};
+$("back").onclick=()=>{if(lock||!S.i)return;S.i=list().filter(i=>i<S.i).pop();save();show("quiz")};
 $("next").onclick=()=>{if(!lock)forward()};
 $("up").onclick=up;
 $("quickres").onclick=()=>{S.full=false;show("result")};
