@@ -11,7 +11,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif}
-#top{width:100%;max-width:620px;margin:0 auto;padding:10px 20px 0}#up{min-height:44px;padding:6px 18px 6px 12px;border-radius:22px}#up span{font-size:22px;line-height:1}
+#lang{min-height:44px;padding:6px 16px;border-radius:22px;display:flex;gap:8px;align-items:center}#top{display:flex;justify-content:space-between;width:100%;max-width:620px;margin:0 auto;padding:10px 20px 0}#up{min-height:44px;padding:6px 18px 6px 12px;border-radius:22px}#up span{font-size:22px;line-height:1}
 main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:20px 20px 32px}
 h1,h2{line-height:1.1;margin:0 0 12px;text-wrap:balance}h1{position:relative;width:max-content;margin-inline:auto!important}.beta{position:absolute;left:calc(100% + 8px);top:4px;font-size:14px;line-height:1;font-weight:700;padding:5px 9px;border-radius:12px;background:var(--btn);color:var(--on)}h1{font-size:44px;margin-top:8px}h2{font-size:32px}h3{font-size:19px;margin:24px 0 4px}
 h1:focus,h2:focus{outline:0}
@@ -29,7 +29,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<div id="top" hidden><button id="up"><span aria-hidden="true">&#8249;</span> Back</button></div>
+<div id="top" hidden><button id="up"><span aria-hidden="true">&#8249;</span> Back</button><button id="lang" lang="en"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>English</span></button></div>
 <main>
 
 <section id="v-start">
@@ -178,8 +178,9 @@ a{color:inherit}
 </section>
 </main>
 
-<style>footer{text-align:center;padding:10px 16px 26px;border-top:1px solid var(--line)}footer p{margin:0}#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 10px 8px 18px;display:flex;align-items:center;justify-content:space-between}#toast button{background:none;border:0;font-weight:700;text-decoration:underline}</style>
+<style>footer{text-align:center;padding:10px 16px 26px;border-top:1px solid var(--line)}footer p{margin:0}#leave{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;border:2px solid var(--btn)}#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 10px 8px 18px;display:flex;align-items:center;justify-content:space-between}#toast button{background:none;border:0;font-weight:700;text-decoration:underline}</style>
 <footer><button class="txt" data-go="about">About</button> &nbsp; <button class="txt" data-go="choices">Your choices</button><p>Sanila.N.K.</p></footer>
+<div id="leave" class="box" role="alertdialog" aria-label="Leave this page" hidden><p>Keeping answers is off. If you go to the language page now, your answers are lost.</p><div class="row"><button id="stay">Stay</button><button id="leavego">Leave</button></div></div>
 <div id="toast" role="status" hidden><span>Answers deleted.</span><button id="undo">Undo</button></div>
 
 <script>
@@ -508,11 +509,13 @@ choices(){$("keep").setAttribute("aria-checked",keep);$("keep").textContent=keep
 about(){}};
 const done=()=>S.full?"full":"result",side=["about","choices","review"];
 function show(v,focus=true){if((v==="result"||v==="full")){v=done();if(hole()>=0){v="quiz";S.i=hole();S.edit=false}}
- S.view=v;document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+v);$("top").hidden=v==="start";draw[v]();
+ S.view=v;document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!=="v-"+v);$("top").hidden=v==="start"&&!HOME;$("lang").hidden=v!=="start"||!HOME;$("leave").hidden=true;draw[v]();
  if(v==="full"){S.view="";lift();void document.body.offsetWidth;S.view=v;setTimeout(lift,350)}else lift();
  if(focus){scrollTo(0,0);const h=$("v-"+v).querySelector("h1,h2");h&&h.focus({preventScroll:true})}guard()}
 // The page's own Back, and the phone's: each goes one page up inside Unmask.
-function up(){if(lock){clearTimeout(lock);lock=0}if(S.edit){S.edit=false;return show("review")}
+// The language page sits one folder up. It is missing when this page runs on its own.
+const HOME=/\/en\/(index\.html)?$/.test(location.pathname),languages=()=>{if(!keep&&any()){$("leave").hidden=false;$("stay").focus()}else location.href="../"};
+function up(){if(S.view==="start")return HOME&&languages();if(lock){clearTimeout(lock);lock=0}if(S.edit){S.edit=false;return show("review")}
  const v=S.view;show(v==="review"?done():side.includes(v)?S.from:v==="choose"&&!any()?"intro":"start")}
 let held=false;function guard(){if(S.view!=="start"&&!held)try{history.pushState({unmask:1},"");held=true}catch(e){}}
 addEventListener("popstate",()=>{held=false;if(S.view!=="start")up()});
@@ -531,7 +534,7 @@ $("fresh").onclick=()=>{wipe();show("start")};
 $("back").onclick=()=>{if(lock||!S.i)return;S.i=list().filter(i=>i<S.i).pop();save();show("quiz")};
 $("next").onclick=()=>{if(!lock)forward()};
 $("up").onclick=up;
-$("quickres").onclick=()=>{S.full=false;show("result")};
+$("quickres").onclick=()=>{S.full=false;show("result")};$("lang").onclick=languages;$("leavego").onclick=()=>{location.href="../"};$("stay").onclick=()=>{$("leave").hidden=true;$("lang").focus()};
 $("keep").onclick=()=>{keep=!keep;save();draw.choices()};
 $("del").onclick=()=>{wipe();draw.choices();lift()};
 $("undo").onclick=()=>{if(gone){Object.assign(S,gone);save()}closeUndo();show(S.view)};
@@ -539,7 +542,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!
  if(lock){clearTimeout(lock);lock=0}if(S.edit){S.edit=false;S.from="review"}else if(!side.includes(S.view))S.from=S.view;show(g)});
 document.addEventListener("keydown",e=>{if(S.view==="quiz"&&/^[1-5]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const b=$("opts").children[e.key-1];b&&b.click()}});
 try{keep=localStorage.getItem(KEY+"-keep")!=="no";if(keep)load(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
-show("start",false);
+show(location.hash==="#about"?"about":"start",false);
 }
 </script>
 </body>
