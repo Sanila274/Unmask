@@ -146,11 +146,25 @@ each. Only English is open; Chinese is shown as not ready yet.
 
 ## The falling blindfold
 
-Decided: the blindfold in the logo loosens as the person moves through the test.
+The blindfold loosens as the person moves through the test. The end is a screen of its own,
+shown once when a test is finished, before the results. It can be watched again from the results.
 
-- Full: a little looser after each chapter, and it falls when the results open.
-- Quick (suggested): it only lifts at one corner, because Quick cannot show hidden sides.
-- If the phone is set to reduce motion, show still pictures instead.
+- Full: the blindfold slips, falls off slowly, the soul glows, then the mask and soul appear.
+- Quick: one corner lifts and a little light gets in, because Quick cannot show hidden sides.
+- If the phone is set to reduce motion, the same steps show as still pictures.
+
+## The picture to share
+
+People can save a picture of their result. It is drawn on their device, shows the result but
+no answers, and goes only where they send it. Choices: 6 themes, 6 borders, 3 shapes and an
+optional name, which is not saved. Every picture carries the site address, "Beta. For curiosity,
+not a medical test." and Sanila.N.K.
+
+## Later, not yet
+
+- A middle version of about 90 questions.
+- A friend answers about you, next to what you say and what you choose.
+- A feedback button on each result.
 
 ## Sharing answers
 

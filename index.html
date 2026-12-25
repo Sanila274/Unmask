@@ -6,7 +6,10 @@
 <meta name="description" content="Unmask, a personality test for adults. Choose your language.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ECE7FB,#141021);--card:light-dark(#fff,#221B38);--ink:light-dark(#1D1830,#F4F1FB);--soft:light-dark(#554D70,#BDB4D6);--brain:light-dark(#5A4B9C,#A79AE6);--soul:light-dark(#D9772B,#FFB454);--line:light-dark(#C9BFEA,#443A66);--btn:light-dark(#46388A,#C4B9F5);--on:light-dark(#fff,#1A1430)}
+:root{color-scheme:light dark;--bg:#ECE7FB;--card:#fff;--ink:#1D1830;--soft:#554D70;--brain:#5A4B9C;--soul:#D9772B;--line:#C9BFEA;--btn:#46388A;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141021;--card:#221B38;--ink:#F4F1FB;--soft:#BDB4D6;--brain:#A79AE6;--soul:#FFB454;--line:#443A66;--btn:#C4B9F5;--on:#1A1430}}
+:root[data-theme=light]{--bg:#ECE7FB;--card:#fff;--ink:#1D1830;--soft:#554D70;--brain:#5A4B9C;--soul:#D9772B;--line:#C9BFEA;--btn:#46388A;--on:#fff}
+:root[data-theme=dark]{--bg:#141021;--card:#221B38;--ink:#F4F1FB;--soft:#BDB4D6;--brain:#A79AE6;--soul:#FFB454;--line:#443A66;--btn:#C4B9F5;--on:#1A1430}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}

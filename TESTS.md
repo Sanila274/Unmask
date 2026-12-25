@@ -113,6 +113,15 @@ now counts the lead between the two sides.
 Whether closeness goes with devotion, and conflict with control, is our own reasoning.
 Real answers have to show it.
 
+## Reveal, picture and colours, 25 December 2026
+
+- Testers said the blindfold did not fall. It did in Full, but fast and behind the results, and
+  never in Quick. It now has its own screen. Checked step by step in Full, Quick and reduced motion.
+- Pictures: all 6 themes, 6 borders and 3 shapes drawn; the longest results and names fit.
+- Colours no longer need a browser from 2024 or newer.
+- **Only tested in the Chrome engine.** Safari on iPhone and in-app browsers such as WeChat
+  still need a check on a real phone.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
