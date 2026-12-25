@@ -8,4 +8,10 @@ It runs in the browser, needs no server, and sends no answers anywhere.
 - `PLAN.md`: what we are building and what is decided
 - `TESTS.md`: what was tested, what failed and what changed
 
+## Changing the face pictures
+
+They are in `en/img/`: `flame.svg`, `harbor.svg`, `compass.svg`, `moon.svg`. They are first drafts.
+Square pictures work best, with the subject in the middle, because "between" results show
+only the middle half. To use PNG or JPG files, also change `.svg` in the `pic` function in `en/index.html`.
+
 Sanila.N.K.

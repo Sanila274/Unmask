@@ -128,6 +128,9 @@ choosing, where the story holds, and what is not settled.
 - Situations are adapted to the culture, not translated word for word.
 - Order: English, then Chinese, then others.
 
+**Tutorial:** 7 short animated slides with an example result (`en/#tour`), opened from the language
+page and the first page. It ends with the short disclaimers and a link to the full About page.
+
 **Language page:** `index.html` is the first page. It lists the languages and has a short About in
 each. Only English is open; Chinese is shown as not ready yet.
 
