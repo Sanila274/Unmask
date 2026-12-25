@@ -26,7 +26,7 @@ It is not medical, does not diagnose, and does not match people with each other.
 | | Quick | Full |
 |---|---|---|
 | Purpose | Big Five check | The whole test |
-| Questions | 50 | 182, plus up to 22 for people in the middle |
+| Questions | 50 | 182, plus up to 33 for people in the middle |
 | Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 5 chapters |
 | Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
 | Contradictions | Only between opposite statements | Between saying and choosing |
@@ -100,22 +100,27 @@ This replaces two earlier rules based on group scores (see TESTS.md).
 
 ## The faces
 
-Decided 24 December 2026. The result is a pair: the **mask** (the face someone describes)
-and the **soul** (the face they choose). If both match, they are "Unmasked".
+Eight faces since 25 December 2026 (four before). The result is a pair: the **mask** (the face
+someone describes) and the **soul** (the face they choose). That makes 64 pairs; in 8 of them
+both match, and the person is "Unmasked".
 
-| | Steers | Lets things be |
+| | Own view | Others' view matters |
 |---|---|---|
-| **Toward people** | Flame | Harbor |
-| **Own space** | Compass | Moon |
+| **Toward people, steers** | Flame | Bell |
+| **Toward people, lets be** | Harbor | Mirror |
+| **Own space, steers** | Compass | Lighthouse |
+| **Own space, lets be** | Moon | Tide |
 
 - **Toward people or own space:** closeness, and independent or devoted.
 - **Steers or lets be:** conflict and control.
-- Mask: 6 statements for each line. Soul: 16 choices for each line.
-- A line is clear with a lead of 8 choices (12 to 4). For statements, an average of 3.67 or more, or 2.33 or less.
-- **In the middle:** one extra round, only for that line: 8 new choices, or 3 new statements.
-  Then a lead of 10 (17 to 7) settles it. If not, the result is "between". Never a second extra round.
-- The extra round does not say why it is there, but the About page explains it.
-- The other 8 themes add detail in three groups: the mirror, honesty, drive.
+- **Own view or others' view:** approval and rejection.
+- Each line: 6 statements for the mask, 16 choices for the soul.
+- **Clear:** a lead of 8 choices (12 to 4), or statements averaging 3.67 or more, or 2.33 or less.
+- **In the middle:** one extra round for that line only (8 choices, or 3 statements). Then:
+  - a lead of 10 is clear, 4 to 9 is **light** ("Light Harbor"), less is **even** ("between Harbor and Mirror").
+  - for the 9 statements, 33 of 45 is clear, 30 is light (and the same on the other side).
+- Never a second extra round. The other 6 themes add detail: honesty and drive.
+- The long meaning of each face is its own section on the About page (`en/#faces`), apart from the disclaimer.
 - The names are labels. No face is better, and they are not for matching people.
 
 The report has five parts: where the story slips, what they did not say, who they keep

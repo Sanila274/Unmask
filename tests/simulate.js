@@ -27,12 +27,13 @@ const o=(l,r)=>console.log("  "+l.padEnd(38),"9 or more of 12 not clear:",pct(r.
 {const c={opens:[],n:P};for(let k=0;k<P;k++){S.a=Q.map(q=>1+Math.floor(R()*(q.opt?3:5)));c.opens.push(THEMES.filter((_,t)=>judge(t).won<0).length)}o("random tapping",c)}
 for(const k of[.7,.8,.9])o(`honest, act on it ${k*100}%`,run(coin,(t,c)=>c?k:1-k));
 
-console.log("G. THE FACES. Each made-up person has a real side on both lines, and says the same as they do.");
-for(const k of[.5,.6,.7,.8,.9]){let ok=0,wrong=0,between=0,first=0,q=0,slip=0,n=P;const LB={1:[0,0],11:[0,1],0:[1,0],3:[1,1]};
- for(let r=0;r<n;r++){const side=[R()<.5?0:1,R()<.5?0:1];S.full=true;
+console.log("G. THE FACES. Each made-up person has a real side on all three lines, and says the same as they do.");
+const LB={1:[0,0],11:[0,1],0:[1,0],3:[1,1],4:[2,0],2:[2,0]};
+for(const k of[.5,.6,.7,.8,.9]){let clear=0,light=0,wrong=0,even=0,q=0,clash=0,n=P;
+ for(let r=0;r<n;r++){const side=[0,1,2].map(()=>R()<.5?0:1);S.full=true;
   S.a=Q.map(x=>{const f=x.t===undefined?(x.x===undefined?null:[x.x,0]):LB[x.t];if(!f)return x.opt?1+Math.floor(R()*2):1+Math.floor(R()*5);
    const sd=side[f[0]]^f[1];if(x.say){const agree=(sd===0)!==x.rev,y=R()<k;const up=agree===y,z=R();return up?(z<.5?5:z<.85?4:3):(z<.5?1:z<.85?2:3)}return R()<.05?3:(R()<k?sd:1-sd)+1});
-  q+=list().length-BASE;const o=[soul(0),soul(1)],m=[mask(0),mask(1)];first+=o[0].clear&&o[1].clear;
-  if(o.some(x=>x.side<0))between++;else if(o.every((x,i)=>x.side===side[i]))ok++;else wrong++;
-  slip+=o.some((x,i)=>x.side>=0&&m[i].side>=0&&x.side!==m[i].side)}
- console.log(`  acts to type ${k*100}%: clear without extras ${pct(first,n)}, right soul ${pct(ok,n)}, wrong ${pct(wrong,n)}, between ${pct(between,n)}, mask and soul clash (false) ${pct(slip,n)}, extra questions ${(q/n).toFixed(1)}`)}
+  q+=list().length-BASE;const o=[0,1,2].map(soul),m=[0,1,2].map(mask);
+  if(o.some(x=>x.side<0))even++;else if(o.some((x,i)=>x.side!==side[i]))wrong++;else o.every(x=>x.level===2)?clear++:light++;
+  clash+=o.every(x=>x.side>=0)&&m.every(x=>x.side>=0)&&o.some((x,i)=>x.side!==m[i].side)}
+ console.log(`  acts to type ${k*100}%: right and clear ${pct(clear,n)}, right but light ${pct(light,n)}, even ${pct(even,n)}, wrong ${pct(wrong,n)}, mask and soul differ by mistake ${pct(clash,n)}, extra questions ${(q/n).toFixed(1)}`)}

@@ -122,10 +122,28 @@ Real answers have to show it.
 - **Only tested in the Chrome engine.** Safari on iPhone and in-app browsers such as WeChat
   still need a check on a real phone.
 
+## Eight faces, 25 December 2026
+
+All **simulated**. The app matched a separate calculation on 1,360 answer sets, including all
+56 mixed pairs and all 8 "Unmasked" results, with 0 differences. This replaces the four-face numbers above.
+
+| They act to type | Right and clear | Right but light | Even | Wrong soul | Mask and soul differ by mistake | Extra questions |
+|---|---|---|---|---|---|---|
+| 60% of the time | 0.7% | 21% | 74% | 5.2% | 5.1% | 26 |
+| 70% | 15% | 58% | 27% | 0.5% | 8.5% | 20 |
+| 80% | 67% | 31% | 2.0% | 0.1% | 4.0% | 10 |
+| 90% | 99% | 1.5% | 0.0% | 0.0% | 0.3% | 2 |
+
+The "light" level is why more people get a face than with four faces. The price: people with no
+real lean at all still get a wrong or light face about 1 time in 10.
+
+Whether approval and rejection belong on one line is our own reasoning. So are the long
+descriptions. Real answers have to show it.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
-- The 132 new questions of the Full version, the 22 extra ones, and the four faces.
+- The 132 new questions of the Full version, the 33 extra ones, and the eight faces.
 - Any language except English.
 - Whether the 7 opposite pairs feel like real contradictions to people. The "seldom feel blue"
   pair may clash because the words are hard, not because the person is.

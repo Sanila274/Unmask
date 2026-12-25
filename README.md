@@ -10,7 +10,8 @@ It runs in the browser, needs no server, and sends no answers anywhere.
 
 ## Changing the face pictures
 
-They are in `en/img/`: `flame.svg`, `harbor.svg`, `compass.svg`, `moon.svg`. They are first drafts.
+They are in `en/img/`, one file for each face: `flame.svg`, `bell.svg`, `harbor.svg`, `mirror.svg`,
+`compass.svg`, `lighthouse.svg`, `moon.svg`, `tide.svg`. They are first drafts.
 Square pictures work best, with the subject in the middle, because "between" results show
 only the middle half. To use PNG or JPG files, also change `.svg` in the `pic` function in `en/index.html`.
 
