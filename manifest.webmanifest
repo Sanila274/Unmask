@@ -1,0 +1,30 @@
+{
+ "name": "Unmask",
+ "short_name": "Unmask",
+ "description": "A personality test for adults (beta). What you say, next to what you choose.",
+ "id": "/Unmask/",
+ "start_url": "./en/",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#141021",
+ "theme_color": "#141021",
+ "lang": "en",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -106,18 +106,26 @@ both match, and the person is "Unmasked".
 
 | | Own view | Others' view matters |
 |---|---|---|
-| **Toward people, steers** | Flame | Bell |
-| **Toward people, lets be** | Harbor | Mirror |
-| **Own space, steers** | Compass | Lighthouse |
-| **Own space, lets be** | Moon | Tide |
+| **Toward people, steers** | Firestarter (Flame) | Herald (Bell) |
+| **Toward people, lets be** | Keeper (Harbor) | Shapeshifter (Mirror) |
+| **Own space, steers** | Pathfinder (Compass) | Beacon (Lighthouse) |
+| **Own space, lets be** | Stargazer (Moon) | Listener (Tide) |
 
+New names since 27 December 2026. The old names are now each face's sign, and its picture.
+
+- **How far apart:** no mask, thin mask (one line), half mask (two), full mask (all three), with a
+  sentence on what each difference means.
+- **Split lines:** if the two themes behind a line clearly point opposite ways, the line is even. If only
+  one goes the other way, the results say so.
+- **The faces page** (`en/#faces`): reached from the language page, the first page, the results, the
+  tutorial and About. Hidden during the questions, so nobody checks a face while answering.
 - **Toward people or own space:** closeness, and independent or devoted.
 - **Steers or lets be:** conflict and control.
 - **Own view or others' view:** approval and rejection.
 - Each line: 6 statements for the mask, 16 choices for the soul.
 - **Clear:** a lead of 8 choices (12 to 4), or statements averaging 3.67 or more, or 2.33 or less.
 - **In the middle:** one extra round for that line only (8 choices, or 3 statements). Then:
-  - a lead of 10 is clear, 4 to 9 is **light** ("Light Harbor"), less is **even** ("between Harbor and Mirror").
+  - a lead of 10 is clear, 4 to 9 is **light** ("Light Keeper"), less is **even** ("between Keeper and Shapeshifter").
   - for the 9 statements, 33 of 45 is clear, 30 is light (and the same on the other side).
 - Never a second extra round. The other 6 themes add detail: honesty and drive.
 - The long meaning of each face is its own section on the About page (`en/#faces`), apart from the disclaimer.
@@ -165,8 +173,16 @@ no answers, and goes only where they send it. Choices: 6 themes, 6 borders, 3 sh
 optional name, which is not saved. Every picture carries the site address, "Beta. For curiosity,
 not a medical test." and Sanila.N.K.
 
+## Home screen
+
+`manifest.webmanifest` and `icons/` let people put Unmask on their home screen. It opens in English,
+full screen, and needs the internet.
+
 ## Later, not yet
 
+- **How close is the person?** Some questions do not say, and the honest answer depends on it: conflict 1, 4
+  and 6, rejection 1, 3 and 5, control 2, 3 and 8, being wrong 3 and 8, knowing yourself 2 and 5, blunt or gentle 2 and 4.
+  Seven questions that did not say who at all were fixed on 27 December.
 - A middle version of about 90 questions.
 - A friend answers about you, next to what you say and what you choose.
 - A feedback button on each result.

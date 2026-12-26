@@ -140,6 +140,18 @@ real lean at all still get a wrong or light face about 1 time in 10.
 Whether approval and rejection belong on one line is our own reasoning. So are the long
 descriptions. Real answers have to show it.
 
+## Full check, 27 December 2026
+
+- **Results contradicted themselves.** A theme could say "you chose closeness" while the face said
+  "own space". With simulated people whose 12 themes have nothing to do with each other (the worst
+  case), this happened in 42-83% of reports. Split lines now count as even, which leaves 8-14%, and
+  each of those is now explained in the results.
+- **Seven questions said "they" or "someone" without saying who.** Reworded; the answers mean the same,
+  so saved answers are kept.
+- **Random tapping:** 3,600 random taps in 8 runs, with reloads and the phone's back button. No errors,
+  never a blank page, nothing wider than the screen.
+- **Scoring:** 1,360 simulated answer sets matched a separate calculation, 0 differences.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
