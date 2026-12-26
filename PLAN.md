@@ -181,7 +181,7 @@ full screen, and needs the internet.
 ## Later, not yet
 
 - **How close is the person?** Some questions do not say, and the honest answer depends on it: conflict 1, 4
-  and 6, rejection 1, 3 and 5, control 2, 3 and 8, being wrong 3 and 8, knowing yourself 2 and 5, blunt or gentle 2 and 4.
+  and 6, rejection 3 and 5, control 2, 3 and 8, being wrong 3 and 8, knowing yourself 2 and 5, blunt or gentle 2 and 4.
   Seven questions that did not say who at all were fixed on 27 December.
 - A middle version of about 90 questions.
 - A friend answers about you, next to what you say and what you choose.
