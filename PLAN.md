@@ -26,7 +26,7 @@ It is not medical, does not diagnose, and does not match people with each other.
 | | Quick | Full |
 |---|---|---|
 | Purpose | Big Five check | The whole test |
-| Questions | 50 | 182, plus up to 33 for people in the middle |
+| Questions | 50 | 182, plus up to 33 for people in the middle, plus 44 for people who choose Go deeper |
 | Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 5 chapters |
 | Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
 | Contradictions | Only between opposite statements | Between saying and choosing |
@@ -48,6 +48,16 @@ Changed from the first plan: chapter 1 was going to be 116 questions. We kept th
 were tested on real answers, so the extra time goes to the new part instead.
 
 Every choice question also has "Neither fits", which counts for neither side.
+
+### Go deeper (optional, after the results)
+
+44 more questions on four everyday themes, 3 statements and 8 choices each: **worry**, **trust**,
+**acting fast**, **good enough**. They follow the same rule as the other themes and do not change
+the mask or the soul.
+
+Fixed rules: everyday habits only. Nothing about sleep, appetite, low mood, panic, voices or self-harm.
+No condition is named, hinted at or screened for, in the app or behind the scenes. The app says so
+before the chapter and on the About page.
 
 ### The 12 themes
 

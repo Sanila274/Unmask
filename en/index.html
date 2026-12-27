@@ -51,6 +51,7 @@ a{color:inherit}
 <button id="tour" data-go="tour" style="width:100%;margin-bottom:10px">See how it works</button>
 <button class="go" id="start">Begin</button>
 <button id="startfull" hidden style="width:100%;margin-top:10px">Go deeper: the Full version</button>
+<button class="txt" id="seefull" hidden>See my results without it</button>
 <button class="txt" data-go="faces">Meet the eight faces</button>
 <button class="txt" id="quickres" hidden>See my Quick result</button>
 <button class="txt" id="inst" hidden>Add to Home Screen</button>
@@ -214,6 +215,8 @@ a{color:inherit}
 <div class="box"><h3 style="margin-top:0">What stood out</h3><ol id="top3"></ol><p id="nogap" class="soft">No theme clearly went against what you said.</p></div>
 <button class="go" data-go="card">Make a picture to share</button>
 <button data-go="faces" style="width:100%;margin-top:10px">What all eight faces mean</button>
+<div class="box" id="deepbox"><h2 tabindex="-1" style="margin-top:0">Going deeper</h2><ul id="deep4"></ul><p class="soft">The answers behind each one are in the lists below.</p></div>
+<div class="box" id="more4"><h3 style="margin-top:0">Want to go deeper?</h3><p>Four more everyday themes: worry, trust, acting fast, and when good is good enough. 44 questions, about 8 minutes. Your mask and soul stay the same.</p><button id="godeep">Go deeper</button></div>
 <h2 class="sec">See more</h2>
 <details class="box more"><summary>Your faces explained</summary><div class="key"><span><i class="sd"></i>Mask: what you said</span><span><i class="ch"></i>Soul: what you chose</span></div>
 <div id="lines"></div><div id="fsaid"></div>
@@ -225,7 +228,7 @@ a{color:inherit}
 <details class="box more" id="holdsbox"><summary>Where your story holds <small id="holdsn"></small></summary><div id="holds"></div></details>
 <details class="box more" id="leansbox"><summary>Leaning, but not sure <small id="leansn"></small></summary><p>6 of 8 choices went one way. That can easily happen by chance, so take these lightly.</p><div id="leans"></div></details>
 <details class="box more" id="openbox"><summary>Not settled <small id="openn"></small></summary><p>Your choices went both ways here, so we do not make a claim.</p><div id="open"></div></details>
-<details class="box more"><summary>All 12 themes on one map</summary><p id="fsum"></p><div class="key"><span><i class="sd"></i>What you said</span><span><i class="ch"></i>What you chose</span></div><p class="soft">A dark line joins them where they clearly came apart.</p><div id="map"></div></details>
+<details class="box more"><summary>All your themes on one map</summary><p id="fsum"></p><div class="key"><span><i class="sd"></i>What you said</span><span><i class="ch"></i>What you chose</span></div><p class="soft">A dark line joins them where they clearly came apart.</p><div id="map"></div></details>
 <details class="box more"><summary>How you describe yourself (Big Five)</summary><div id="slotf"></div></details>
 <details class="box more"><summary>How sure is this?</summary><p>This is a trial version. The 50 statements in chapter 1 are well tested. All the other questions are new and have not been tested on people yet.</p><p>We only say a story holds or slips when 7 or 8 of your 8 choices point the same way. Someone tapping at random would still get there about once in every 14 themes. So read this as something to think about, not as proof.</p><p>You are not compared with anyone else.</p></details>
 <p class="soft"><small>Nothing has been shared, and Unmask cannot send your answers anywhere. If sharing answers is added later, it will be anonymous, off unless you say yes, and you will be able to change your mind.</small></p>
@@ -277,6 +280,7 @@ a{color:inherit}
 <p>It is new. Apart from the 50 Big Five statements, nothing in it has been tested on people yet, so nobody knows how well it works.</p>
 <p>Please do not use it to make decisions about health, work, relationships or other people. It does not match people with each other.</p>
 <p>If something is weighing on you, talk to someone you trust or a health professional.</p></div>
+<h3>Go deeper</h3><p>After the Full version you can choose four more themes: worry, trust, acting fast, and when good is good enough. They ask about everyday habits that everyone has more or less of. They do not ask about symptoms, they do not screen for any condition, and a result says nothing about your health. They do not change your mask or soul.</p>
 <h3>How the faces are worked out</h3><p>Each line rests on 6 statements and 16 choices. If a line comes out in the middle, you get a few more questions on it, once. If its two themes clearly point opposite ways, we call the line even. The first two lines are close to something psychologists have long described: how warm and how dominant people are with others. The third is about whose opinion counts.</p>
 <h3>How the scores work</h3>
 <p>Each trait has 10 statements, rated 1 to 5. Some are worded the opposite way, so those are turned around, and the 10 are averaged. Below 2.5 leans one way, above 3.5 leans the other, and the rest is in between. You are not compared with other people. No AI reads your answers.</p><p>We checked the scoring on public answers from 15,637 adults. They are used only for testing, never to rate you. All 50 statements counted in the right direction and grouped into the five traits. </p><h3>How we look for mixed answers</h3><p>Some statements ask nearly the same thing from opposite sides. If you agree with both, we show you the pair and ask which is closer to the truth. A mixed pair is not a lie. It can mean the answer depends on the situation, or that a statement was unclear.</p>
@@ -327,7 +331,7 @@ const TRAITS=[
 ["Conscientiousness","Loose","Organized","You mostly describe yourself as loose about order, chores and schedules.","You describe yourself as organized about some things and loose about others.","You mostly describe yourself as prepared and orderly, and quick to finish what needs doing."],
 ["Emotional steadiness","Easily stirred","Steady","You mostly describe yourself as feeling stress and mood changes easily.","You describe yourself as steady in some ways and easily stirred in others.","You mostly describe yourself as calm, with moods that do not swing much."],
 ["Imagination and ideas","Practical","Imaginative","You mostly describe yourself as preferring concrete things to abstract ideas.","You describe yourself as drawn to ideas in some ways and practical in others.","You mostly describe yourself as full of ideas and at home with abstract thinking."]];
-// The 12 themes of the Full version. Every theme has two sides, A and B.
+// The 12 themes of the Full version, and 4 more for "Go deeper". Every theme has two sides, A and B.
 // say: 3 statements (a leading "-" leans to side B). show: 8 pairs [question, side A, side B].
 // Themes 0-7 are about the person: 5 situations, then 3 things they did. Themes 8-11 are about who they choose.
 // said / chose: how the report words side A and side B. ask: [said A but chose B, said B but chose A].
@@ -475,7 +479,56 @@ const THEMES=[
  ["A weekend with someone close. Which sounds better?","Each does their own thing, then dinner together","The whole weekend together"],
  ["Someone close to you has a good friend you hardly know.","Good. They should have their own people","I would want to be part of that soon"],
  ["Which would bother you more in someone close?","They need me for everything","They never seem to need me"],
- ["In your closest relationships so far, what did you like most?","The freedom we gave each other","How much we needed each other"]]}];
+ ["In your closest relationships so far, what did you like most?","The freedom we gave each other","How much we needed each other"]]},
+// 12-15: the optional "Go deeper" chapter. Everyday habits only: nothing about symptoms, and no condition is meant or named.
+{name:"Worry",ends:["Expects it to work","Plans for the worst"],
+ say:["I expect things to work out.","Once something is decided, I stop thinking about it.","-I think about what could go wrong before it happens."],
+ said:["you expect things to work out","you think ahead about what could go wrong"],chose:["to trust that it would be fine","to prepare for what could go wrong"],
+ ask:["Do you prepare so well that you no longer notice you worry?","Do you trust things more than you give yourself credit for?"],
+ show:[["You have a flight at noon. When do you leave home?","With enough time","With enough time for things to go wrong"],
+ ["A close friend is an hour late and does not answer the phone.","Assume they are fine","Start thinking of reasons"],
+ ["You send an important email at work.","Send it and move on","Read it again after sending"],
+ ["You pack for a three-day trip.","What I need","What I need, and some just-in-case things"],
+ ["Your boss or teacher writes: \"Can we talk tomorrow?\"","Leave it until tomorrow","Go over what it could be about"],
+ ["The last big day you had coming up: what was the day before like?","Much like any other day","I kept going over the plan"],
+ ["The last time you made a plan, did you make a second one too?","No, one was enough","Yes, just in case"],
+ ["The last thing that worried you: when did you start thinking about it?","When it was close","Long before"]]},
+{name:"Trust",ends:["Gives trust","Lets people earn it"],
+ say:["I trust people until they give me a reason not to.","Most people mean well.","-People have to earn my trust."],
+ said:["you trust people from the start","people have to earn your trust"],chose:["to trust them","to check first"],
+ ask:["Do you trust people, and check anyway?","Are you more open with people than you tell yourself?"],
+ show:[["A new coworker offers to help with your project.","Say yes and share everything","Start with something small"],
+ ["A neighbor you hardly know asks to borrow a tool.","Hand it over","Ask when I will get it back"],
+ ["A repair shop says it will cost more than planned.","Take their word for it","Ask them to show me why"],
+ ["A friend tells you a story that sounds a little too good.","Enjoy it and believe it","Wonder which part is true"],
+ ["You share a restaurant bill with people you just met.","Split it and pay","Look over the bill first"],
+ ["The last time a stranger was very friendly to you, what did you think?","What a nice person","What do they want?"],
+ ["The last time you lent something to a friend, what did you do?","Forgot about it until it came back","Kept track of it"],
+ ["The last time someone new asked you something personal, what did you do?","Answered openly","Kept it general"]]},
+{name:"Acting fast",ends:["Acts first","Thinks first"],
+ say:["I decide quickly.","I would rather try something than plan it.","-I think things over before I act."],
+ said:["you decide quickly","you think things over first"],chose:["to go for it","to take your time"],
+ ask:["Do you decide fast in your head, and slowly in real life?","Does your careful side show up mostly in how you tell it afterwards?"],
+ show:[["You see something you love in a shop. It is not cheap, but you can afford it.","Buy it","Go home and think about it"],
+ ["A friend calls: a free place on a weekend trip, leaving in two hours.","Start packing","Say maybe next time"],
+ ["You unpack a new device.","Switch it on and try","Look at the instructions first"],
+ ["In a talk with friends, a strong answer comes to your mind.","Say it","Wait, and see if it still fits"],
+ ["You get an idea for changing your room.","Start moving things","Measure and plan"],
+ ["Your last bigger purchase: how long did you think about it?","A day or less","Longer than a day"],
+ ["The last message you wrote while annoyed: what did you do with it?","Sent it","Waited, or changed it"],
+ ["The last time you took up something new, how did it begin?","I just started","I read about it or asked around first"]]},
+{name:"Good enough",ends:["Good enough","Has to be right"],
+ say:["Good enough is good enough for me.","I can leave a small mistake alone.","-I keep working on something until it is right."],
+ said:["good enough is enough for you","you keep going until it is right"],chose:["to call it done","to make it better"],
+ ask:["Do you say good enough, and then go back to fix it?","Are your standards kinder than you describe them?"],
+ show:[["You finish a report for work or school. It is fine, not great.","Hand it in","Give it one more evening"],
+ ["You notice a small spelling mistake in a message you sent to a friend.","Leave it","Send a correction"],
+ ["You cook for friends, and one dish comes out so-so.","Serve it as it is","Fix it first, or say something about it"],
+ ["You hang a picture. It is slightly off.","Leave it. It looks fine","Take it down and do it again"],
+ ["You tidy up before a close friend visits. How far do you go?","Until it looks all right","Until it looks the way I like it"],
+ ["The last thing you made or wrote: how often did you go back to it?","Once or not at all","Several times"],
+ ["The last time you learned something new, when did you show it to others?","While I was still bad at it","When I could do it well"],
+ ["The last time you got a good result, what did you notice first?","That it went well","What could have been better"]]}];
 // The three lines behind the faces. Line 0: toward people (A) or own space (B). Line 1: steers (A) or lets things be (B).
 // Line 2: own view (A) or others' view matters (B).
 // from: [theme, 1 if that theme's side A is this line's side B]. extra: asked only if a person lands in the middle.
@@ -543,7 +596,8 @@ const APART=[["You show people that you are close, but you keep more distance th
 ["You say other people's opinions do not touch you, but they weigh on what you choose.","You worry about what people think, and then you do it your way."]];
 // The other 6 themes, in two groups, with how side A and side B are worded when 7 or 8 choices agree.
 const GROUPS=[["Honesty",{5:["owns mistakes","explains mistakes"],6:["can explain their own reactions","is still surprised by their own reactions"],10:["wants the blunt truth","wants gentle words"]}],
- ["Drive",{7:["finishes things","keeps plans loose"],9:["is drawn to steady people","is drawn to exciting people"],8:["likes easy company","likes people who push back"]}]];
+ ["Drive",{7:["finishes things","keeps plans loose"],9:["is drawn to steady people","is drawn to exciting people"],8:["likes easy company","likes people who push back"]}],
+ ["Deeper",{12:["expects things to work out","plans for the worst"],13:["gives trust early","lets people earn trust"],14:["acts first","thinks first"],15:["is fine with good enough","wants it to be right"]}]];
 const KEY="unmask-en-quick-1",$=i=>document.getElementById(i),N=ITEMS.length;
 // One list of every question. 0-49: the Big Five. 50-85: say. Then the choices, chapter by chapter.
 // Neighbors never share a theme, and which side is shown first is balanced within each theme.
@@ -558,18 +612,22 @@ const addSay=(x,j)=>{const s=LINES[x].say[j];Q.push({ch:5,x,say:1,rev:s[0]==="-"
 for(let j=0;j<3;j++)for(let x=0;x<2;x++)addSay(x,j);
 for(let j=0;j<8;j++)for(let x=0;x<2;x++)addPick(x,j);
 for(let j=0;j<3;j++)addSay(2,j);for(let j=0;j<8;j++)addPick(2,j);
+const EXTRA=Q.length; // from here: "Go deeper", only for people who ask for it
+for(let k=0;k<12;k++){const t=12+k%4,j=(Math.floor(k/4)+t)%3,s=THEMES[t].say[j];Q.push({ch:6,t,say:1,rev:s[0]==="-",text:s.replace(/^-/,""),hint:""})}
+for(let k=0;k<32;k++){const t=k*3%4;add(6,12+t,(Math.floor(k/4)+t*2)%8)}
 const ALL=Q.length,SKIP="Neither fits";
 const CH=[["How you see yourself","50 short statements. Rate how well each one describes you."],
 ["What you say matters to you","36 statements about you, and about the people you want near you."],
 ["What you would do","40 small situations. Pick the one you would really do, not the one you should do. If both could happen, pick the likelier one."],
 ["What you have done","24 questions about things that already happened. Think of the last real time, even if it was not your best day."],
 ["Who you choose","32 choices between people. Go with the pull, not with the sensible answer."],
-["A few more questions","These help us settle your result. Answer them the same way as before."]];
+["A few more questions","These help us settle your result. Answer them the same way as before."],
+["Go deeper","44 questions about everyday habits: worry, trust, acting fast, and when good is good enough. They are about personality. They do not test for any condition."]];
 // Reworded questions whose old answers are not reused, by the version that changed them. [theme, number], or ["x", line, number] in the extra round.
 const REWORDED={2:[[2,3],[2,5],[4,2],[4,5],[4,6],[5,0],[5,2],[5,4],[5,6],[7,2],[7,3],[7,4],[7,6]],
 3:[[0,6],[2,2],[2,5],[2,6],[2,7],[3,1],[3,2],[3,7],[4,7],[5,2],[5,6],[5,7],[6,1],[6,4],[6,5],[7,7],[8,5],[10,3],["x",1,2],["x",2,7]]},VER=3;
 const say=i=>Q[i].text,answer=i=>{const x=S.a[i];return !x?"Not answered yet":!Q[i].opt?LABEL[x-1]:x===3?SKIP:Q[i].opt[x-1]};
-const blank=()=>({a:Array(ALL).fill(0),p:{},g:{},i:0,full:false,r:0,c:{t:"Night",b:"Line",s:"Portrait"}});
+const blank=()=>({a:Array(ALL).fill(0),p:{},g:{},i:0,full:false,deep:false,r:0,c:{t:"Night",b:"Line",s:"Portrait"}});
 let S={...blank(),view:"start",from:"start",edit:false},keep=true,gone=null,timer=0,lock=0;
 // One line of a face, from the choices. level 2 is clear, 1 is light, 0 is even (side -1).
 // 16 choices settle it with a lead of 8 (12 to 4). Else 8 more are asked: a lead of 10 is clear, 4 to 9 is light, less is even.
@@ -585,22 +643,24 @@ function mask(x){let n=0,k=0,m=0,l=0;Q.forEach((q,i)=>{const v=S.a[i];if(!q.say|
  if(n>=22||n<=14)return{side:n>=22?0:1,level:2,at:(n/k-1)/4,clear:true};const d=l<3?0:n+m-27;return{side:Math.abs(d)<3?-1:d>0?0:1,level:Math.abs(d)>=6?2:Math.abs(d)>=3?1:0,at:((n+m)/(k+l)-1)/4,clear:false}}
 // Which questions this person gets: 50, or 182, plus an extra group only for a line that is still in the middle.
 function list(){const out=[];for(let i=0;i<(S.full?BASE:N);i++)out.push(i);if(!S.full||S.a.slice(0,BASE).includes(0))return out;
- const c=[0,1,2].map(x=>!soul(x).clear),s=[0,1,2].map(x=>!mask(x).clear);for(let i=BASE;i<ALL;i++)if((Q[i].say?s:c)[Q[i].x])out.push(i);return out}
+ const c=[0,1,2].map(x=>!soul(x).clear),s=[0,1,2].map(x=>!mask(x).clear);for(let i=BASE;i<EXTRA;i++)if((Q[i].say?s:c)[Q[i].x])out.push(i);
+ if(S.deep&&!out.some(i=>!S.a[i]))for(let i=EXTRA;i<ALL;i++)out.push(i);return out}
+const TS=()=>THEMES.slice(0,S.deep?16:12);
 const size=()=>list().length,count=()=>list().filter(i=>S.a[i]).length,any=()=>S.a.some(Boolean),hole=()=>{const h=list().find(i=>!S.a[i]);return h===undefined?-1:h};
 const chapter=c=>list().filter(i=>Q[i].ch===c);
-const data=()=>({a:S.a.slice(),p:{...S.p},g:{...S.g},i:S.i,full:S.full,v:VER,r:S.r,c:{...S.c}});
+const data=()=>({a:S.a.slice(),p:{...S.p},g:{...S.g},i:S.i,full:S.full,deep:S.deep,v:VER,r:S.r,c:{...S.c}});
 function save(){try{if(!keep){localStorage.removeItem(KEY);localStorage.setItem(KEY+"-keep","no")}else{localStorage.removeItem(KEY+"-keep");any()?localStorage.setItem(KEY,JSON.stringify(data())):localStorage.removeItem(KEY)}}catch(e){}}
 function load(s){ // also reads answers saved by the first Quick version, which had 50
- if(!s||!Array.isArray(s.a)||![N,BASE,204,ALL].includes(s.a.length))return;
+ if(!s||!Array.isArray(s.a)||![N,BASE,204,EXTRA,ALL].includes(s.a.length))return;
  const a=[...s.a,...Array(ALL-s.a.length).fill(0)];
  if(!a.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=(Q[i].opt?3:5)))return;
  const v0=[2,3].includes(s.v)?s.v:1,old=[2,3].filter(v=>v>v0).flatMap(v=>REWORDED[v]);
  if(old.length&&s.a.length>N)Q.forEach((q,i)=>{if(q.opt&&a[i]&&old.some(([t,j,k])=>t==="x"?q.x===j&&LINES[j].show[k][0]===q.text:t===q.t&&j===q.j)){a[i]=0;if(i<BASE)S.patch=true}});
- S.a=a;S.full=s.full===true;S.r=[1,2,3].includes(s.r)?s.r:0;if(okCard(s.c))S.c={t:s.c.t,b:s.c.b,s:s.c.s};for(const [x,y] of PAIRS)if(s.p&&[x,y].includes(s.p[x]))S.p[x]=s.p[x];
- for(let t=0;t<12;t++)if(s.g&&[1,2,3].includes(s.g[t]))S.g[t]=s.g[t];
+ S.a=a;S.full=s.full===true;S.deep=S.full&&s.deep===true;S.r=[1,2,3].includes(s.r)?s.r:0;if(okCard(s.c))S.c={t:s.c.t,b:s.c.b,s:s.c.s};for(const [x,y] of PAIRS)if(s.p&&[x,y].includes(s.p[x]))S.p[x]=s.p[x];
+ for(let t=0;t<16;t++)if(s.g&&[1,2,3].includes(s.g[t]))S.g[t]=s.g[t];
  S.i=list().includes(s.i)?s.i:0}
 function el(tag,text,parent,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent&&parent.append(e);return e}
-function lift(){const f=count()/size(),off=S.view==="start"&&S.full&&f===1;
+function lift(){const f=count()/size(),off=S.deep||S.view==="start"&&S.full&&f===1;
  document.querySelectorAll(".cloth").forEach(c=>{c.style.transform=off?"translate(-40px,300px) rotate(-50deg)":S.full?`translateY(${f*34}px) rotate(${-f*24}deg)`:`rotate(${f*13}deg)`;c.style.opacity=off?0:1});
  document.querySelectorAll(".soul").forEach(c=>c.style.transform=off?"scale(1.18)":"")}
 function score(t){let s=0;for(let i=t;i<N;i+=5)s+=ITEMS[i][0]==="-"?6-S.a[i]:S.a[i];return s/10}
@@ -656,7 +716,7 @@ function drawFace(J){const P=pair();$("ftitle").textContent=P.title;$("fpics").r
  const at=v=>4+(1-v)*92,sh=n=>n[0]+n[1]?n[0]/(n[0]+n[1]):.5;
  $("lines").replaceChildren(...LINES.map((L,x)=>{const r=el("div","",null,"mrow"),tr=el("div","",r,"mtrack"),a=at(P.M[x].at),b=at(sh(P.O[x].n));if(P.M[x].side>=0&&P.O[x].side>=0&&P.M[x].side!==P.O[x].side){const u=el("u","",tr);u.style.left=Math.min(a,b)+"%";u.style.width=Math.abs(a-b)+"%"}el("i","",tr,"sd").style.left=a+"%";el("i","",tr,"ch").style.left=b+"%";tr.setAttribute("role","img");tr.setAttribute("aria-label",`From ${L.ends[0]} to ${L.ends[1]}. Said: ${P.M[x].side<0?"even":L.ends[P.M[x].side]}. Chose: ${P.O[x].side<0?"even":L.ends[P.O[x].side]}.`);const e=el("div","",r,"ends");el("small",L.ends[0],e);el("small",L.ends[1],e);return r}));
  const d=$("fdesc");d.replaceChildren();[["The mask: "+P.m,P.M],[P.same?P.o:"The soul: "+P.o,P.O]].forEach(([h,l],k)=>{if(P.same&&!k)return;el("h3",h,d);about2(l).forEach(t=>el("p",t,d))});
- $("fmore").replaceChildren(...GROUPS.map(([g,ts])=>{const f=Object.keys(ts).filter(t=>J[t].won>=0).map(t=>ts[t][J[t].won]),li=el("li","");li.append(el("b",g+": "),f.length?f.join(", ")+".":"not settled.");return li}))}
+ $("fmore").replaceChildren(...GROUPS.slice(0,S.deep?3:2).map(([g,ts])=>{const f=Object.keys(ts).filter(t=>J[t].won>=0).map(t=>ts[t][J[t].won]),li=el("li","");li.append(el("b",g+": "),f.length?f.join(", ")+".":"not settled.");return li}))}
 // ---- The faces, one by one. Used on their own page and, folded, in About.
 const src=n=>`img/${ALLF.find(f=>f[0]===n)[5].toLowerCase()}.svg`,openFace=n=>{if(S.view!=="faces")go2("faces");const c=$("face-"+n);c.scrollIntoView();c.focus({preventScroll:true})};
 const opposite=n=>{for(const x of[0,1])for(const y of[0,1])for(const z of[0,1])if(FACES[x][y][z][0]===n)return FACES[1-x][1-y][1-z][0]};
@@ -716,37 +776,37 @@ function leaveReveal(){stopReveal();S.r|=bit();save();show(done())}
 const draw={
 reveal,card(){choice("cthemes",Object.keys(THEMES2),"t",true);choice("cborders",BORDERS,"b");choice("cshapes",Object.keys(SHAPES),"s");$("csend").hidden=true;
  drawCard().then(()=>{try{$("csend").hidden=!(cardBlob&&navigator.canShare&&navigator.canShare({files:[fileOf()]}))}catch(e){}$("csave").className=$("csend").hidden?"go":""})},
-start(){const n=count(),done=n===size();$("start").textContent=!any()?"Begin":done?"See my result":S.full&&hole()>=BASE?"A few more questions":`Continue from question ${hole()+1}`;$("fresh").hidden=!any();$("patched").hidden=!S.patch;$("startfull").hidden=S.full||!done;$("quickres").hidden=!S.full||done||S.a.slice(0,N).includes(0)},
+start(){const n=count(),done=n===size();$("start").textContent=!any()?"Begin":done?"See my result":S.full&&hole()>=EXTRA?"Continue Go deeper":S.full&&hole()>=BASE?"A few more questions":`Continue from question ${hole()+1}`;$("seefull").hidden=!(S.deep&&hole()>=EXTRA);$("fresh").hidden=!any();$("patched").hidden=!S.patch;$("startfull").hidden=S.full||!done;$("quickres").hidden=!S.full||done||S.a.slice(0,N).includes(0)},
 tour(){const sl=[...document.querySelectorAll("#v-tour .sl")];$("tbar").replaceChildren(...sl.map((x,k)=>el("i","",null,k<=T?"on":"")));sl.forEach((x,k)=>{x.hidden=k!==T;x.classList.toggle("go1",k===T)});
  if(!$("tex").children.length){$("tex").append(pic(["Keeper"],"Mask: Keeper"),pic(["Pathfinder"],"Soul: Pathfinder"));$("tfour").append(...ALLF.map((f,k)=>{const p=pic([f[0]],f[0]);p.style.setProperty("--d",k);return p}))}
  $("tnext").textContent=T===TN-1?any()?"Back to my test":"Begin":"Next";$("tskip").textContent=T?"Previous":"Skip"},
 intro(){},choose(){},
-chapter(){const c=Q[S.i].ch;$("chn").textContent=c===5?"Last step":`Chapter ${c+1} of 5`;$("cht").textContent=CH[c][0];$("chp").textContent=CH[c][1];
- $("chgo").textContent=c===5?"Continue":"Start this chapter";$("chd").textContent=c===5?`${chapter(5).length} short questions, about ${Math.max(1,Math.round(chapter(5).length/5))} minutes.`:c?`${chapter(c)[0]} of ${BASE} questions done. This is a good place to rest. `+(keep?"Your answers are kept on this device, so you can close the page and come back.":"Keeping answers is off, so they are lost if you close the page."):"";$("chd").hidden=!c;
+chapter(){const c=Q[S.i].ch;$("chn").textContent=c===6?"Optional":c===5?"Last step":`Chapter ${c+1} of 5`;$("cht").textContent=CH[c][0];$("chp").textContent=CH[c][1];
+ $("chgo").textContent=c===5?"Continue":"Start this chapter";$("chd").textContent=c===6?"About 8 minutes. You can stop at any time and go back to your results.":c===5?`${chapter(5).length} short questions, about ${Math.max(1,Math.round(chapter(5).length/5))} minutes.`:c?`${chapter(c)[0]} of ${BASE} questions done. This is a good place to rest. `+(keep?"Your answers are kept on this device, so you can close the page and come back.":"Keeping answers is off, so they are lost if you close the page."):"";$("chd").hidden=!c;
  $("dots").replaceChildren(...CH.slice(0,5).map((x,k)=>el("i","",null,k<c?"done":k===c?"now":"")))},
-quiz(){const q=Q[S.i],o=q.opt,L=list(),cs=chapter(q.ch);$("count").textContent=S.full?`${q.ch===5?"Last step":`Chapter ${q.ch+1} of 5`}: ${cs.indexOf(S.i)+1} of ${cs.length}`:`Question ${S.i+1} of ${N}`;$("q").textContent=q.text;$("q").className=o?"long":"";$("hint").textContent=q.hint||"";$("hint").hidden=!!o;
+quiz(){const q=Q[S.i],o=q.opt,L=list(),cs=chapter(q.ch);$("count").textContent=S.full?`${q.ch===6?"Go deeper":q.ch===5?"Last step":`Chapter ${q.ch+1} of 5`}: ${cs.indexOf(S.i)+1} of ${cs.length}`:`Question ${S.i+1} of ${N}`;$("q").textContent=q.text;$("q").className=o?"long":"";$("hint").textContent=q.hint||"";$("hint").hidden=!!o;
  const opts=o?[...(q.flip?[2,1]:[1,2]).map(v=>[v,o[v-1]]),[3,SKIP]]:LABEL.map((l,k)=>[k+1,l]);
  $("opts").replaceChildren(...opts.map(([v,l])=>{const b=el("button",l,null,v===3&&o?"skip":"");b.setAttribute("role","radio");b.setAttribute("aria-checked",S.a[S.i]===v);b.onclick=()=>pick(v);return b}));
- $("tip").textContent=q.ch===2?"What you would really do, not what you should do.":q.ch===3?"Think of the last real time.":q.ch===4?"Go with the pull, not with the sensible answer.":"Answer as you generally are now, not as you wish to be.";
+ $("tip").textContent=q.ch===2||q.ch===6&&o&&q.j<5?"What you would really do, not what you should do.":q.ch===3||q.ch===6&&o?"Think of the last real time.":q.ch===4?"Go with the pull, not with the sensible answer.":"Answer as you generally are now, not as you wish to be.";
  $("back").hidden=S.edit||!S.i;$("next").textContent=S.edit?"Done":S.i===L[L.length-1]&&S.i!==BASE-1?"See my result":"Next";$("next").style.visibility=S.a[S.i]?"":"hidden"},
 result(){const same=most(S.a.slice(0,N),[1,2,3,4,5])>=45,cl=clash();$("same").hidden=!same&&cl.length<4;$("sametxt").textContent=same?"You gave nearly the same answer to almost every statement, including opposite ones, so the scores below do not say much.":"Many of your answers disagree with each other. Check them before trusting these scores.";
  drawTraits();$("slotq").append($("traits"),$("mixbox"));$("mixbox").hidden=same;pairBox()},
-full(){const J=THEMES.map((_,t)=>judge(t)),of=k=>J.filter(j=>j.kind===k),g=of("gap"),h=of("holds"),u=of("unsaid"),o=of("open"),l=of("lean");
+full(){const J=TS().map((_,t)=>judge(t)),of=k=>J.filter(j=>j.kind===k),g=of("gap"),h=of("holds"),u=of("unsaid"),o=of("open"),l=of("lean");
  const picks=S.a.slice(86,BASE),pos=picks.map((x,k)=>x===3?3:Q[86+k].flip?3-x:x),careless=most(S.a.slice(0,N),[1,2,3,4,5])>=45||most(S.a.slice(N,86),[1,2,3,4,5])>=33||most(pos,[1,2])>=80,skips=picks.filter(x=>x===3).length;
  $("fwarn").hidden=!careless&&clash().length<4&&skips<32;$("fwarntxt").textContent=careless?"You gave nearly the same answer over and over, or kept tapping the same button, so this report does not say much.":skips>=32?`You chose "${SKIP}" ${skips} times, so many themes could not be settled.`:"Many of your answers in chapter 1 disagree with each other. Read this report with care.";
  // what stood out: slips first, then new things, then who they choose, then what holds
  const say3=j=>{const T=THEMES[j.t],n=` (${j.n[j.kind==="lean"?j.tip:j.won]} of 8)`;return j.kind==="gap"?`You said ${T.said[j.lean]}. You chose ${T.chose[j.won]}${n}.`:j.kind==="holds"?`You said ${T.said[j.lean]}, and your choices agree${n}.`:j.kind==="unsaid"?`You did not claim it, but you chose ${T.chose[j.won]}${n}.`:`You leaned toward ${T.ends[j.tip].toLowerCase()}${n}. Not sure.`};
- const pickd=[...g].sort((a,b)=>Math.max(...b.n)-Math.max(...a.n)).concat(u,h.filter(j=>j.t>7),h.filter(j=>j.t<8),l).slice(0,3);
+ const pickd=[...g].sort((a,b)=>Math.max(...b.n)-Math.max(...a.n)).concat(u,h.filter(j=>j.t>7&&j.t<12),h.filter(j=>j.t<8||j.t>11),l).slice(0,3);
  $("top3").replaceChildren(...pickd.map(j=>{const li=el("li","");li.append(el("b",THEMES[j.t].name+". "),say3(j));return li}));if(!pickd.length)el("li","Nothing stood out clearly. Your answers went both ways in every theme.",$("top3"));
  [["gaps",g],["unsaid",u],["holds",h],["leans",l],["open",o]].forEach(([k,x])=>$(k+"n").textContent=`(${x.length})`);
- $("fsum").textContent=`We looked at 12 themes. In ${g.length} of them, what you said and what you chose came apart. In ${h.length}, your story held.`+(u.length?` In ${u.length}, your choices showed something you had not claimed.`:"")+(l.length?` In ${l.length}, you leaned one way, but not clearly.`:"")+(o.length?` ${o.length} ${o.length===1?"is":"are"} not settled.`:"");$("fmost").hidden=o.length+l.length<9||!$("fwarn").hidden;
+ $("fsum").textContent=`We looked at ${J.length} themes. In ${g.length} of them, what you said and what you chose came apart. In ${h.length}, your story held.`+(u.length?` In ${u.length}, your choices showed something you had not claimed.`:"")+(l.length?` In ${l.length}, you leaned one way, but not clearly.`:"")+(o.length?` ${o.length} ${o.length===1?"is":"are"} not settled.`:"");$("fmost").hidden=o.length+l.length<J.length*.75||!$("fwarn").hidden;
  drawFace(J);
  $("map").replaceChildren(...J.map(j=>{const T=THEMES[j.t],r=el("div","",null,"mrow"),tot=j.n[0]+j.n[1];el("b",T.name,r);const tr=el("div","",r,"mtrack"),L=4+(15-j.sum)/12*92,R=tot?4+j.n[1]/tot*92:null;
   if(j.kind==="gap"){const ln=el("u","",tr);ln.style.left=Math.min(L,R)+"%";ln.style.width=Math.abs(L-R)+"%"}
   el("i","",tr,"sd").style.left=L+"%";if(R!==null)el("i","",tr,"ch").style.left=R+"%";tr.setAttribute("role","img");tr.setAttribute("aria-label",`From ${T.ends[0]} to ${T.ends[1]}. Your statements scored ${j.sum} of 15 toward ${T.ends[0]}. Your choices: ${j.n[0]} for ${T.ends[0]}, ${j.n[1]} for ${T.ends[1]}.`);
   const e=el("div","",r,"ends");el("small",T.ends[0],e);el("small",T.ends[1],e);return r}));
  const fill=(id,list)=>{$(id+"box").hidden=!list.length;$(id).replaceChildren(...list.map(j=>card(j)))};fill("gaps",g);fill("unsaid",u);fill("holds",h);fill("leans",l);$("nogap").hidden=!!g.length;
- const pull=J.filter(j=>j.t>7&&j.won>=0);$("pullnone").hidden=!!pull.length;$("pullsome").hidden=!pull.length;$("pulls").replaceChildren(...pull.map(j=>{const li=el("li","");li.append(el("b",THEMES[j.t].chose[j.won].replace(/^t/,"T")),` (${j.n[j.won]} of 8)`);if(j.kind==="gap")li.append(`, though you said ${THEMES[j.t].said[j.lean]}`);return li}));
+ const pull=J.filter(j=>j.t>7&&j.t<12&&j.won>=0);$("more4").hidden=S.deep;$("deepbox").hidden=!S.deep;$("deep4").replaceChildren(...J.slice(12).map(j=>{const li=el("li","");li.append(el("b",THEMES[j.t].name+". "),j.kind==="open"?`Your choices went both ways (${j.n[0]} and ${j.n[1]}). Not settled.`:say3(j));return li}));$("pullnone").hidden=!!pull.length;$("pullsome").hidden=!pull.length;$("pulls").replaceChildren(...pull.map(j=>{const li=el("li","");li.append(el("b",THEMES[j.t].chose[j.won].replace(/^t/,"T")),` (${j.n[j.won]} of 8)`);if(j.kind==="gap")li.append(`, though you said ${THEMES[j.t].said[j.lean]}`);return li}));
  $("openbox").hidden=!o.length;$("open").replaceChildren(...o.map(j=>{const b=el("div","",null,"trait");el("h3",THEMES[j.t].name,b);const sk=8-j.n[0]-j.n[1];el("p",`${THEMES[j.t].ends[0]} ${j.n[0]}, ${THEMES[j.t].ends[1]} ${j.n[1]}`+(sk?`, neither ${sk}`:"")+".",b);proof(j,b);return b}));
  drawTraits();$("slotf").append($("traits"),$("mixbox"));$("mixbox").hidden=false;pairBox()},
 review(){$("list").replaceChildren();const L=list(),first=CH.map((_,c)=>L.find(i=>Q[i].ch===c));for(const i of L){if(S.full&&first.includes(i))el("h3",CH[Q[i].ch][0],$("list"));const b=el("button","",$("list"));el("span",say(i),b);el("b",answer(i),b);b.onclick=()=>{S.i=i;S.edit=true;show("quiz")}}},
@@ -770,7 +830,7 @@ function up(){if(S.view==="start")return HOME&&languages();if(S.view==="tour"&&T
 let held=false;function guard(){if(S.view!=="start"&&!held)try{history.pushState({unmask:1},"");held=true}catch(e){}}
 addEventListener("popstate",()=>{held=false;if(S.view!=="start")up()});
 function go(){S.edit=false;show(S.full&&chapter(Q[S.i].ch)[0]===S.i&&!S.a[S.i]?"chapter":"quiz")}
-function forward(){if(S.edit){S.edit=false;return show("review")}if(S.patch){S.i=hole();if(S.i<0||S.i>=BASE)S.patch=false;if(S.i<0){S.i=BASE-1;save();return show(done())}save();return go()}const nx=list().find(i=>i>S.i);if(nx!==undefined){S.i=nx;save();go()}else show(done())}
+function forward(){if(S.edit){S.edit=false;return show("review")}if(S.patch){S.i=hole();if(S.i<0||S.i>=BASE)S.patch=false;if(S.i<0){S.i=BASE-1;save();return show(done())}save();return go()}const nx=list().find(i=>i>S.i);if(nx!==undefined){S.i=nx;save();go()}else{const d=S.deep&&S.i>=EXTRA;show(done());if(d&&S.view==="full"){$("deepbox").scrollIntoView();$("deepbox").firstChild.focus({preventScroll:true})}}}
 function pick(k){if(lock)return;closeUndo();if(S.a[S.i]!==k){const q=Q[S.i];if(q.t!==undefined)delete S.g[q.t];for(const [a,b] of PAIRS)if(a===S.i||b===S.i)delete S.p[a]}S.a[S.i]=k;save();draw.quiz();lift();if(!S.edit){lock=setTimeout(()=>{lock=0;if(S.view==="quiz"&&!S.edit)forward()},260)}}
 function closeUndo(){clearTimeout(timer);gone=null;$("toast").hidden=true}
 function wipe(){S.patch=false;gone=data();Object.assign(S,blank(),{edit:false,from:"start"});save();$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(closeUndo,10000)}
@@ -779,6 +839,8 @@ function go2(g){if(lock){clearTimeout(lock);lock=0}viaAbout=g==="faces"&&S.view=
 function deeper(){S.full=true;S.i=hole()<0?BASE-1:hole();save();hole()<0?show("full"):go()}
 $("start").onclick=()=>{if(!any())return show("intro");if(hole()<0)return show(done());S.i=hole();go()};
 $("startfull").onclick=$("deeper").onclick=$("pfull").onclick=deeper;
+$("godeep").onclick=()=>{S.deep=true;S.i=hole()<0?EXTRA:hole();save();hole()<0?show("full"):go()};
+$("seefull").onclick=()=>{S.deep=false;save();show("full")};
 $("ready").onclick=()=>show("choose");
 $("pquick").onclick=()=>{S.full=false;S.i=0;show("quiz")};
 $("chgo").onclick=()=>show("quiz");

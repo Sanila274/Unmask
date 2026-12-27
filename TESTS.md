@@ -159,10 +159,34 @@ For 20 of them this could change the answer, so people who already answered are 
 Checked: 18 come back in the main test (the other 2 are in the extra round), the rest of the answers stay, and
 1,360 simulated answer sets still score with 0 differences.
 
+## Go deeper, 27 December 2026
+
+- Four new themes, 44 questions. Played through: all 44 shown once, results open on the new part,
+  mask and soul stay the same.
+- 400 simulated answer sets (1,600 theme results) matched a separate calculation, 0 differences.
+- Answers saved in every older version still load. Stopping halfway and going back to the results works.
+- This shows the scoring works. It does not show that the questions measure worry, trust and so on.
+
+## How to show that the new questions work
+
+This needs real people. Decide the pass marks before looking at the answers. The numbers below are our own
+starting points, not official limits.
+
+| Step | Who | What we look at | Keep a question if |
+|---|---|---|---|
+| 1. Is it clear? | 8-10 people, thinking out loud | Do they read it the way we meant it? | Nobody misreads it |
+| 2. Does it belong? | About 200 people | Does it go with the other 7 in its theme? | Correlation with the rest is 0.20 or more, each side is picked by at least 15%, "Neither fits" is under 20% |
+| 3. Does it last? | 50 or more of them, 2-4 weeks later | Same theme results the second time? | 0.70 or more for each theme |
+| 4. Is it the right thing? | The same 200 | Does it follow free IPIP scales on the same subject? | Clearly related to the matching scale, less to the others |
+| 5. Is the soul real? | 50 or more pairs who know each other well | Does a friend's view match the choices better than the statements? | Choices match at least as well as statements |
+
+Step 5 tests the main idea of Unmask. If friends agree with the statements and not with the choices,
+the soul is not the truer half, and we have to change what the app says.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
-- The 132 new questions of the Full version, the 33 extra ones, and the eight faces.
+- The 132 new questions of the Full version, the 33 extra ones, the 44 in Go deeper, and the eight faces.
 - Any language except English.
 - Whether the 7 opposite pairs feel like real contradictions to people. The "seldom feel blue"
   pair may clash because the words are hard, not because the person is.
