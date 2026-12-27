@@ -2,11 +2,14 @@
 Unmask.   For souls in disguise.
 
 
-A personality test for adults. English, with a Quick (50 questions) and a Full version (182, plus an optional 44 called Go deeper), in `en/index.html`.
+A personality test for adults. English, with a Quick (50 questions) and a Full version (about 200 to 240, chosen from the person's
+answers, plus an optional part called Go deeper), in `en/index.html`.
 It runs in the browser, needs no server, and sends no answers anywhere.
 
 - `PLAN.md`: what we are building and what is decided
 - `TESTS.md`: what was tested, what failed and what changed
+- `tests/`: the checks. `simulate.js` runs made-up people through the app's own rules, `check_rules.py` compares the app with
+  a second copy of the rules (`rules.py`), `validate.py` and `real_answers.py` use public answers from real people
 
 ## Changing the face pictures
 

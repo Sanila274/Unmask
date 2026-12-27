@@ -26,8 +26,8 @@ It is not medical, does not diagnose, and does not match people with each other.
 | | Quick | Full |
 |---|---|---|
 | Purpose | Big Five check | The whole test |
-| Questions | 50 | 182, plus up to 33 for people in the middle, plus 44 for people who choose Go deeper |
-| Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 5 chapters |
+| Questions | 50 | About 200 to 240: 86 are the same for everyone, the rest follow the answers. Go deeper adds about 50 |
+| Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 4 chapters |
 | Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
 | Contradictions | Only between opposite statements | Between saying and choosing |
 
@@ -39,21 +39,43 @@ Tired people answer carelessly, so longer is only better if they can take breaks
 ### Full version, by chapter
 
 1. **How you see yourself** (50): the same Big Five statements as Quick, so answers carry over.
-2. **What you say matters to you** (36): 3 statements for each of 12 themes.
-3. **What you would do** (40): everyday situations, 5 for each of the first 8 themes.
-4. **What you have done** (24): the last real time, 3 for each of the first 8 themes.
-5. **Who you choose** (32): choices between people, 8 for each of the last 4 themes.
-
-Changed from the first plan: chapter 1 was going to be 116 questions. We kept the 50 that
-were tested on real answers, so the extra time goes to the new part instead.
+2. **What you say matters to you** (36): 3 statements for each of 12 themes, and 3 more for a line of the
+   mask that is still in the middle.
+3. **What you choose** (48): 4 small situations on each theme, 2 close to home and 2 out in the world.
+4. **Looking closer** (about 65 to 100): chosen from the answers, by the rules below.
 
 Every choice question also has "Neither fits", which counts for neither side.
 
+### How it decides what to ask (version 2, 27 December 2026)
+
+Fixed rules on the person's own device. No AI, no learning while people use it. The same answers always lead
+to the same questions and the same result.
+
+Every theme has 16 situations: 8 **close to home** (partner, family, friends, own time) and 8 **out in the
+world** (work, school, neighbors, strangers). The next one always comes from the part of life with fewer answers.
+
+| What the choices show | What happens |
+|---|---|
+| 7 of 7, 9 of 10, 11 of 13 or 13 of 16 one way, with at least 2 of 3 in both parts of life | **Clear.** Stop. |
+| 12 of 12, 13 of 14 or 14 of 16 fit "one way at home, the other way outside" | **It depends.** Stop. |
+| At least 6 answers, and even someone who leans strongly would have less than an even chance of settling within 16 | **Not settled**, or "leaning" with 7 of 10 and a lead of 3. Stop. |
+| Four times "Neither fits", or all 16 asked | Stop. |
+| Clear, but against what they said | **Three more statements.** It is only a slip if they still say it (22 of 30, the same average as 11 of 15). |
+| A face line is not clear when one of its two themes is done | 8 more choices on that line. |
+
+The topic that needs most comes first, and the same topic does not come twice within three questions unless
+nothing else is left. Someone who starts again gets the other half of the situations first.
+
+The numbers were not guessed. They come from an exact search over 40,320 simple rules, then a search over
+3,400 whole-test settings with simulated people (see TESTS.md).
+
+**Versions.** The rules never change by themselves. When questions or rules change, raise `EDITION` in
+`en/index.html` and write down what changed. Real answers are used to check a version before the next one.
+
 ### Go deeper (optional, after the results)
 
-44 more questions on four everyday themes, 3 statements and 8 choices each: **worry**, **trust**,
-**acting fast**, **good enough**. They follow the same rule as the other themes and do not change
-the mask or the soul.
+About 50 more questions on four everyday themes: **worry**, **trust**, **acting fast**, **good enough**.
+They follow the same rules as the other themes and do not change the mask or the soul.
 
 Fixed rules: everyday habits only. Nothing about sleep, appetite, low mood, panic, voices or self-harm.
 No condition is named, hinted at or screened for, in the app or behind the scenes. The app says so
@@ -95,16 +117,16 @@ ever compared with themselves, never with a group.
 For each theme in the Full version:
 
 1. **Say:** at least 3 statements, clearly leaning one way.
-2. **Show:** 8 linked questions spread through later chapters, where they choose or
-   describe what they did. They are not told which theme a question belongs to.
-3. **Count:** report a gap only if 7 or 8 of the 8 go against what they said.
-   6 is shown as "leaning, but not sure". 5 or fewer is not settled.
-4. **Prove:** show the statements and the 8 answers side by side.
-5. **Ask:** "Which is closer to the truth?" The person has the last word.
+2. **Show:** linked situations spread through the later chapters, where they choose or describe what they did.
+   They are not told which theme a question belongs to.
+3. **Settle:** the choices must be clear by the rules above, and point the other way.
+4. **Check:** three more statements. If the person no longer clearly says it, it is not a slip.
+5. **Prove:** show the statements and all the choices side by side.
+6. **Ask:** "Which is closer to the truth?" The person has the last word.
 
-Why 7 of 8: someone who picks at random would reach it 3.5% of the time per theme.
-Over 12 themes that is still about 1 person in 3 with one false gap, so a gap is
-always worded as "you said this, you chose that", never as proof.
+The choices are judged the same way whether they agree with the person or not. Someone who picks at random gets a
+clear theme 4% of the time (7% in version 1), so a gap is always worded as "you said this, you chose that",
+never as proof.
 
 This replaces two earlier rules based on group scores (see TESTS.md).
 
@@ -132,22 +154,23 @@ New names since 27 December 2026. The old names are now each face's sign, and it
 - **Toward people or own space:** closeness, and independent or devoted.
 - **Steers or lets be:** conflict and control.
 - **Own view or others' view:** approval and rejection.
-- Each line: 6 statements for the mask, 16 choices for the soul.
-- **Clear:** a lead of 8 choices (12 to 4), or statements averaging 3.67 or more, or 2.33 or less.
-- **In the middle:** one extra round for that line only (8 choices, or 3 statements). Then:
-  - a lead of 10 is clear, 4 to 9 is **light** ("Light Keeper"), less is **even** ("between Keeper and Shapeshifter").
-  - for the 9 statements, 33 of 45 is clear, 30 is light (and the same on the other side).
-- Never a second extra round. The other 6 themes add detail: honesty and drive.
+- Each line: at least 6 statements for the mask, usually 16 to 30 choices for the soul.
+- **Soul:** the lead is compared with the number of choices. Clear: at least 2 times its square root (12 to 4, 17 to 7,
+  21 to 9). **Light** ("Light Keeper"): at least 0.8 times (10 to 6, 14 to 10). Less is **even** ("between Keeper and Shapeshifter").
+- **Mask:** clear at an average of 3.67 or more, or 2.33 or less. Light from 3.33 or 2.67.
+- **Not clear:** one extra round for that line only (8 choices, or 3 statements). Never a second one.
+- The other 6 themes add detail: honesty and drive.
 - The long meaning of each face is its own section on the About page (`en/#faces`), apart from the disclaimer.
 - The names are labels. No face is better, and they are not for matching people.
 
-The report has five parts: where the story slips, what they did not say, who they keep
+The report has six parts: where the story slips, where it depends, what they did not say, who they keep
 choosing, where the story holds, and what is not settled.
 
 ## Writing questions
 
 Always say who the person is: a close friend, a coworker, a neighbor, a stranger. "Someone" alone
-makes the honest answer "it depends". Mix the kinds within a theme. When a wording change could change
+makes the honest answer "it depends". Mix the kinds within a theme, and write as many for home as for the world outside. Both sides must
+be answers a decent person could give: if most people would pick the same one, the question tells us little. When a wording change could change
 an answer, add it to `REWORDED` in `en/index.html`, so people are asked again.
 
 ## Languages
@@ -167,9 +190,9 @@ each. Only English is open; Chinese is shown as not ready yet.
 
 1. Agree this plan.
 2. Quick version in English. **Built and tested: `en/index.html`.**
-3. Full version in English. **Built, not yet tested on people.**
+3. Full version in English. **Built, now adaptive (version 2), not yet tested on people.**
 4. Try them on about 30 people and fix confusing questions.
-5. Test on a few hundred people: reliability, and whether people can pick their own
+5. Test on a few hundred people: which questions pull everyone one way, reliability, and whether people can pick their own
    report over a stranger's.
 6. Chinese, then other languages, each tested again.
 

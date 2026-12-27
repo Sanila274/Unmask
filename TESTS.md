@@ -49,6 +49,8 @@ clickers (and flags 0.6% of real people). A stronger check needed group data and
 Among the real answers, 45% of people had at least one clashing pair. The app shows the
 pair and asks which is closer to the truth. Checked on 401 answer sets: 0 differences.
 
+*Everything from here to "Go deeper" describes version 1, with fixed questions.*
+
 ## Full version, 24 December 2026
 
 The code was tested. **The 132 new questions were not tested on people.**
@@ -71,7 +73,7 @@ Only real testers can show this.
 ## Simulated people, 24 December 2026
 
 Everything here is **simulated**. It shows how the rule behaves, not how real people answer.
-4,000 made-up people per row, run through the app's own code: `node tests/simulate.js`
+4,000 made-up people per row, run through the app's own code at the time.
 
 | Made-up person | Slip shown | Holds | Leaning | Not settled |
 |---|---|---|---|---|
@@ -167,6 +169,79 @@ Checked: 18 come back in the main test (the other 2 are in the extra round), the
 - Answers saved in every older version still load. Stopping halfway and going back to the results works.
 - This shows the scoring works. It does not show that the questions measure worry, trust and so on.
 
+## Version 2: the adaptive test, 27 December 2026
+
+After the first 134 questions, the answers now decide what comes next (the rules are in PLAN.md).
+
+### How the rules were chosen
+
+- **Exact calculation, no simulation:** every possible path for one theme, over 40,320 simple stopping rules,
+  compared with the best rule that is mathematically possible.
+- **Simulated people:** 3,400 settings for the whole test.
+- **My first idea was wrong.** With a looser "it depends" rule, more than half of those claims would have been false.
+- **Dropped:** asking more statements whenever someone is unclear (it created false slips), and claims such as
+  "clear at home, mixed outside" (real only 60 to 78% of the time). The app shows those counts without a claim.
+
+### Real people: does stopping early work?
+
+Real answers, 15,637 adults, five traits with 10 statements each: `python tests/real_answers.py path/to/big5.rda`
+
+| Rule | Asked | Settled | 3 answers never used agree |
+|---|---|---|---|
+| Fixed: 5 of 6 | 6.0 | 40.9% | 95.6% |
+| Adaptive: 5 of 5, or 6 of 7 | 6.1 | 44.3% | 95.8% |
+
+A small, real gain. The bigger gain is the double-check. When someone's other answers clearly pointed the other way,
+three more statements removed 62% of those first claims, and only 12% of the ones that were right.
+
+### Simulated people: version 1 against version 2
+
+`node tests/simulate.js 2027 120 20`: 21,600 made-up people of nine kinds (ordinary, tired, careless, agreeing with
+everything, mild, often "Neither fits", few with a mask, and two with uneven questions). Averages:
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| Questions | 203 | 222 |
+| Slips that are real | 48% | 67% |
+| Slips that are plainly false | 14% | 6% |
+| Real leans found | 33% | 43% |
+| Clear results that are right | 78% | 83% |
+| "It depends" found, and right | not possible | 20%, 82% |
+| Same clear result a second time | 43% | 54% |
+| A different clear result a second time | 0.1% | 0.5% |
+| Face lines wrong | 2.6% | 2.3% |
+| Whole soul face right | 48% | 48% |
+| People with no lean who still get a claim | 11% | 13% |
+
+In the same format as the older tables (people with a real side who act to type 80% of the time): 51% of themes settle
+correctly, 38% before. At 90%: 84%, 65% before. Tapping at random gives a clear theme 4% of the time, 7% before.
+
+**What did not get better:** the faces. A mild lean needs more answers than one sitting can give.
+
+**The biggest risk.** If our questions pull people as unevenly as real statements often do, only about 3 in 4 clear results
+are right, and asking more does not help (74% before and now). Only real answers can show which questions do this.
+As a first step, all 256 situations were read for balance. About 25 were rewritten because one side sounded nicer, or
+because nearly everyone would answer differently at home than outside. That was judged by reading, **not by data**.
+
+### Does the app do what the rules say?
+
+The rules were written a second time in Python, from the description (`tests/rules.py`).
+
+| Check | Result |
+|---|---|
+| Next question and result, step by step, 600 simulated people, 139,729 questions | 0 differences |
+| Results page in the browser, 400 simulated people | 0 differences |
+| One complete run by tapping, 220 questions | Every question as predicted |
+| 75 answers changed in finished tests | Extra questions come up when needed, results follow |
+| Tests saved by every earlier version (7 kinds) | Answers kept, 36 to 95 more asked in a Full test |
+| Start again | None of the first 48 choices repeat |
+| Random taps, back, changes and reloads: 3,600 in 8 runs, and 2,800 during the follow-ups | No errors, always in step with the rules |
+| All 435 question pages on a 320 px phone | Fit |
+| A phone 6 times slower than the test computer | 3 ms per tap |
+
+Bugs found and fixed on the way: an empty results page, a counter that seemed stuck, two boxes touching, and
+rating buttons that ended below a small screen.
+
 ## How to show that the new questions work
 
 This needs real people. Decide the pass marks before looking at the answers. The numbers below are our own
@@ -175,7 +250,7 @@ starting points, not official limits.
 | Step | Who | What we look at | Keep a question if |
 |---|---|---|---|
 | 1. Is it clear? | 8-10 people, thinking out loud | Do they read it the way we meant it? | Nobody misreads it |
-| 2. Does it belong? | About 200 people | Does it go with the other 7 in its theme? | Correlation with the rest is 0.20 or more, each side is picked by at least 15%, "Neither fits" is under 20% |
+| 2. Does it belong? | About 200 people, half starting with each half of the pool | Does it go with the others in its theme? | Correlation with the rest is 0.20 or more, each side is picked by at least 15%, "Neither fits" is under 20% |
 | 3. Does it last? | 50 or more of them, 2-4 weeks later | Same theme results the second time? | 0.70 or more for each theme |
 | 4. Is it the right thing? | The same 200 | Does it follow free IPIP scales on the same subject? | Clearly related to the matching scale, less to the others |
 | 5. Is the soul real? | 50 or more pairs who know each other well | Does a friend's view match the choices better than the statements? | Choices match at least as well as statements |
@@ -186,7 +261,8 @@ the soul is not the truer half, and we have to change what the app says.
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.
-- The 132 new questions of the Full version, the 33 extra ones, the 44 in Go deeper, and the eight faces.
+- All 256 situations, the 24 extra ones, the 105 statements that are not Big Five, and the eight faces.
+- Whether people find about 220 questions too long, and how long they really take.
 - Any language except English.
 - Whether the 7 opposite pairs feel like real contradictions to people. The "seldom feel blue"
   pair may clash because the words are hard, not because the person is.
