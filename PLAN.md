@@ -149,7 +149,7 @@ New names since 27 December 2026. The old names are now each face's sign, and it
   sentence on what each difference means.
 - **Split lines:** if the two themes behind a line clearly point opposite ways, the line is even. If only
   one goes the other way, the results say so.
-- **The faces page** (`en/#faces`): reached from the language page, the first page, the results, the
+- **The faces page** (`en/#faces`): reached from the first page, the Me page, the results, the
   tutorial and About. Hidden during the questions, so nobody checks a face while answering.
 - **Toward people or own space:** closeness, and independent or devoted.
 - **Steers or lets be:** conflict and control.
@@ -180,11 +180,21 @@ an answer, add it to `REWORDED` in `en/index.html`, so people are asked again.
 - Situations are adapted to the culture, not translated word for word.
 - Order: English, then Chinese, then others.
 
-**Tutorial:** 7 short animated slides with an example result (`en/#tour`), opened from the language
-page and the first page. It ends with the short disclaimers and a link to the full About page.
+**Tutorial:** 7 short animated slides with an example result (`en/#tour`), opened from the first page and the
+Me page. It ends with the short disclaimers and a link to the full About page.
 
-**Language page:** `index.html` is the first page. It lists the languages and has a short About in
-each. Only English is open; Chinese is shown as not ready yet.
+**English only for now** (28 December 2026). The language button, the language page and all Chinese text were
+taken out until another language is properly ready. `index.html` sends people straight to `en/`.
+
+## The Me page
+
+`en/#me`, from the button at the top of every page. It has the latest result or how far the person is, a history
+of finished tests that can be opened again (for reading only) or removed, colors (auto, light, dark), text size,
+animations, keeping answers on or off, a backup file to move to another phone, a new test, and delete everything
+(with 10 seconds to undo).
+
+There are no accounts, because there is no server. So there is no log out, and "delete everything" takes the place
+of "delete account". History keeps the answers of each run, so that runs could be added together later.
 
 ## Order of work
 

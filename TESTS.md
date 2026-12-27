@@ -242,6 +242,14 @@ The rules were written a second time in Python, from the description (`tests/rul
 Bugs found and fixed on the way: an empty results page, a counter that seemed stuck, two boxes touching, and
 rating buttons that ended below a small screen.
 
+## The Me page, 28 December 2026
+
+Tested in the browser: colors, text size and animations stay after a reload and win over the phone's own setting;
+history, opening an old result without touching the current test, remove and undo; backup moved to a second device,
+a wrong file refused; delete everything leaves nothing stored; dark mode changed in the middle of a question; keeping
+turned off; every page at 320 px with large text. Not tested on a real iPhone or inside WeChat, where saving a
+backup file may be blocked.
+
 ## How to show that the new questions work
 
 This needs real people. Decide the pass marks before looking at the answers. The numbers below are our own
