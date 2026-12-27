@@ -55,7 +55,7 @@ a{color:inherit}
 <button class="txt" id="quickres" hidden>See my Quick result</button>
 <button class="txt" id="inst" hidden>Add to Home Screen</button>
 <div id="insthelp" class="box" style="text-align:left" hidden><p><b>iPhone:</b> open this page in Safari, tap Share, then <b>Add to Home Screen</b>.</p><p><b>Android:</b> open it in Chrome, tap the three dots, then <b>Add to Home screen</b>.</p><p>Inside WeChat or another app, open the page in your browser first.</p><p class="soft"><small>On iPhone the icon keeps its own answers. A test you started in Safari does not carry over.</small></p></div>
-<p id="patched" class="soft" hidden style="margin-top:14px">Some questions were reworded to be fairer. We only ask you those again.</p>
+<p id="patched" class="soft" hidden style="margin-top:14px">Some questions were reworded to be clearer. We only ask you those again.</p>
 <button class="txt" id="fresh" hidden>Start again from question 1</button>
 </section>
 
@@ -336,13 +336,13 @@ const THEMES=[
  say:["When something bothers me, I say it.","I would rather have an awkward talk than leave a problem alone.","-I keep quiet about problems to keep the peace."],
  said:["you speak up when something bothers you","you keep quiet to keep the peace"],chose:["to bring it up","to wait, or let it pass"],
  ask:["Do you have the talk in your head, and then feel as if you had it?","Do others find you more direct than you think you are?"],
- show:[["A friend arrives 40 minutes late, again, and acts as if nothing happened.","Tell them the lateness bothers me","Enjoy the evening and leave it"],
- ["Someone at work presents your idea as their own.","Talk to them about it afterwards","Let it go, and remember it next time"],
+ show:[["A close friend arrives 40 minutes late, again, and acts as if nothing happened.","Tell them the lateness bothers me","Enjoy the evening and leave it"],
+ ["A coworker presents your idea as their own.","Talk to them about it afterwards","Let it go, and remember it next time"],
  ["Someone close makes a joke about you that stings. Others laugh.","Tell them later that it hurt","Laugh it off. They meant no harm"],
- ["A neighbor plays loud music two nights in a row.","Knock and ask them to turn it down","Give it another night or two"],
+ ["A neighbor you hardly know plays loud music two nights in a row.","Knock and ask them to turn it down","Give it another night or two"],
  ["A relative says something at dinner that you strongly disagree with.","Say that I see it differently","Move the talk to something else"],
  ["The last time someone close let you down, what did you do first?","Told them","Kept it to myself"],
- ["Think of the last message that annoyed you. What did you do?","Said what annoyed me","Answered as normal, or waited"],
+ ["Think of the last message from a friend or relative that annoyed you. What did you do?","Said what annoyed me","Answered as normal, or waited"],
  ["The last time an order or a service was wrong, what did you do?","Pointed it out","Accepted it"]]},
 {name:"Closeness",ends:["Close","Own space"],
  say:["I like to share everything with the people I love.","I feel best when someone close is near.","-I need a lot of space, even from people I love."],
@@ -361,25 +361,25 @@ const THEMES=[
  said:["a no does not bother you for long","you worry about people losing interest"],chose:["to shrug it off","to look for what it meant"],
  ask:["Do you move on, or do you just stop showing it?","Do you handle a no better than you expect to?"],
  show:[["You send a friend a warm message. They read it and do not answer all day.","Assume they are busy and forget about it","Read my message again to see how it sounded"],
- ["Friends post photos of a dinner you did not know about.","Think nothing of it","Wonder why nobody told me"],
- ["You like someone and cannot tell if they like you.","Ask, and find out","Wait for a clearer sign"],
+ ["Close friends post photos of a dinner you did not know about.","Think nothing of it","Wonder why nobody told me"],
+ ["You have met someone a few times. You like them, and cannot tell if they like you.","Ask, and find out","Wait for a clearer sign"],
  ["You apply for something and get a short no.","Try the next one that same day","Take a few days, then try again"],
  ["Someone close is quieter than usual with you.","Guess that they are tired","Think back over what I said"],
- ["The last time someone turned you down, what did you do next?","Got on with something else","Went over it in my mind"],
- ["The last time you wanted to ask for a favor, what happened?","I asked","I held back, or hinted"],
- ["The last time someone cancelled on you, what was your first thought?","These things happen","Maybe they did not want to come"]]},
+ ["The last time someone you wanted in your life turned you down, what did you do next?","Got on with something else","Went over it in my mind"],
+ ["The last time you wanted to ask a friend for a favor, what happened?","I asked","I held back, or hinted"],
+ ["The last time a friend cancelled on you, what was your first thought?","These things happen","Maybe they did not want to come"]]},
 {name:"Control",ends:["Lets others lead","Takes the wheel"],
  say:["I am happy to let other people decide.","I stay relaxed when plans change.","-I like things done my way."],
  said:["you are happy to let others decide","you like things done your way"],chose:["to let it run","to step in"],
  ask:["Are you easygoing until it starts going wrong?","Do you trust other people more than you say?"],
  show:[["A group trip needs planning.","Join whatever the others plan","Make the plan myself"],
- ["Someone cooks in your kitchen and does it differently.","Leave them to it","Show them how I do it"],
- ["You gave someone a task. A week later you have heard nothing.","Trust that it is in hand","Check how it is going"],
- ["You are a passenger, and the driver takes a slower road.","Enjoy the ride","Mention the faster road"],
+ ["A friend cooks in your kitchen and does it differently.","Leave them to it","Show them how I do it"],
+ ["You gave a coworker a task. A week later you have heard nothing.","Trust that it is in hand","Check how it is going"],
+ ["A friend is driving you, and takes a slower road.","Enjoy the ride","Mention the faster road"],
  ["Your friends pick a film you would not have picked.","Go along and watch it","Suggest one I think is better"],
  ["The last time you did something in a group, who organized it?","Mostly someone else","Mostly me"],
  ["The last time a plan changed at the last minute, what did you do?","Went with the change","Worked on fixing the plan"],
- ["The last time someone did a job their own way, what did you do?","Left it as it was","Corrected it, or redid some of it"]]},
+ ["The last time someone at home did a chore their own way, what did you do?","Left it as it was","Corrected it, or redid some of it"]]},
 {name:"Approval",ends:["Own judge","Wants to be liked"],
  say:["I do not care much what people think of me.","I do what I think is right, even if nobody approves.","-It matters to me that people like me."],
  said:["you do not care much what people think","it matters to you that people like you"],chose:["to go by your own opinion","to check it against other people's"],
@@ -391,29 +391,29 @@ const THEMES=[
  ["Two jobs. You prefer one, your family admires the other.","Take the one I prefer","Lean toward the one they admire"],
  ["The last important thing you bought: what settled it?","My own view","What people I trust said"],
  ["The last invitation you did not want to accept: what did you do?","Said no","Went, so nobody would be let down"],
- ["The last time someone praised you, what happened after?","I soon forgot about it","I thought about it again later"]]},
+ ["The last time someone you respect praised you, what happened after?","I soon forgot about it","I thought about it again later"]]},
 {name:"Being wrong",ends:["Owns it","Explains it"],
  say:["I admit it when I am wrong.","I say sorry without adding reasons.","-When something goes wrong, it is usually not my doing."],
  said:["you admit it when you are wrong","things that go wrong are usually not your doing"],chose:["to own your part","to explain, or let it drop"],
  ask:["Do you admit it out loud, or only to yourself?","Do you take more of the blame than you notice?"],
  show:[["You miss a deadline, for a real reason.","Say sorry and give a new date","Explain what happened, so they understand"],
  ["You argue with a friend about a fact, look it up, and they were right.","Go back and tell them","Let the subject rest"],
- ["Someone says you hurt them. You did not mean to.","Say sorry first","Clear up what I meant first"],
+ ["A close friend says you hurt them. You did not mean to.","Say sorry first","Clear up what I meant first"],
  ["You break something small at a friend's home. Nobody saw.","Tell them straight away","Find a way to put it right quietly"],
  ["A shared project fails. You had a part in it.","Say what I got wrong","Say what we could all do better"],
  ["Your last argument with someone close: who said sorry first?","I did","They did, or nobody did"],
- ["The last time your advice turned out wrong, what did you do?","Told them I had been wrong","Helped them fix it, without mentioning it"],
- ["The last time someone criticized you, what did you do first?","Asked them to tell me more","Gave my side of it"]]},
+ ["The last time your advice to a friend turned out wrong, what did you do?","Told them I had been wrong","Helped them fix it, without mentioning it"],
+ ["The last time someone you know well criticized you, what did you do first?","Asked them to tell me more","Gave my side of it"]]},
 {name:"Knowing yourself",ends:["Clear to self","Still a surprise"],
  say:["I know exactly why I do the things I do.","What others say about me rarely surprises me.","-I often do not understand my own reactions."],
  said:["you know exactly why you do things","you often do not understand your reactions"],chose:["the answer of someone who can explain it","the answer of someone who is not sure why"],
  ask:["Is your explanation the reason, or a story that came after?","Do you understand yourself better than you think?"],
  show:[["A friend says you seemed angry last night.","I would know at once if it was true","I would have to think back"],
- ["You snap at someone over something small.","I know what it was really about","I wonder where that came from"],
- ["Someone asks what you want from the next five years.","I could answer now","I would find it hard to say"],
+ ["You snap at someone close over something small.","I know what it was really about","I wonder where that came from"],
+ ["A friend asks what you want from the next five years.","I could answer now","I would find it hard to say"],
  ["There is one task you keep putting off.","I know what I am avoiding","I cannot say why it is always that one"],
- ["You meet someone and dislike them at once.","I can name what bothers me","It is a feeling I cannot explain"],
- ["The last time someone described you, how well did it match your own view?","Very closely","Only partly"],
+ ["You meet someone new and dislike them at once.","I can name what bothers me","It is a feeling I cannot explain"],
+ ["The last time a friend described you, how well did it match your own view?","Very closely","Only partly"],
  ["Look back at your last big choice. Were your reasons the real ones?","Yes","Not all of them"],
  ["The last time you cried or got very angry, did you see it coming?","Yes","No, it surprised me"]]},
 {name:"Following through",ends:["Finishes","Keeps it loose"],
@@ -427,7 +427,7 @@ const THEMES=[
  ["It is late, and one small job is left.","Do it now","Rest, and do it fresh tomorrow"],
  ["The last goal you set yourself for a month or more: what happened?","I kept it up","It faded"],
  ["The last book or course you chose for yourself: where is it now?","Finished, or on track","I moved on to something else"],
- ["The last thing you said you would send someone: when did they get it?","When I said they would","Later, or not yet"]]},
+ ["The last thing you said you would send a friend or coworker: when did they get it?","When I said they would","Later, or not yet"]]},
 {name:"Someone who agrees, or argues",ends:["Easy company","Pushes back"],
  say:["I want someone who is easy to get along with.","I like people who agree with me on most things.","-I enjoy people who argue with me."],
  said:["you want someone easy, who mostly agrees with you","you enjoy people who argue with you"],chose:["the easy company","the one who pushes back"],
@@ -437,14 +437,14 @@ const THEMES=[
  ["One free seat on a long drive. Who gets it?","A calm friend who likes my music","A friend who debates everything"],
  ["Two people want to join your project.","The one who keeps things smooth","The one who questions how we do it"],
  ["Which evening sounds better?","Easy talk and a lot of laughing","A heated talk about something that matters"],
- ["Someone proves you wrong in front of others. How do you feel about them?","I like them a little less, for now","I like them a little more"],
+ ["A friend proves you wrong in front of others. How do you feel about them?","I like them a little less, for now","I like them a little more"],
  ["Think of the people you have liked most. What were they like?","Mostly gentle and agreeable","Mostly strong-minded"],
  ["What would bother you more in someone close?","They start too many arguments","They never have their own opinion"]]},
 {name:"Someone steady, or exciting",ends:["Steady","Exciting"],
  say:["I want someone reliable more than someone exciting.","I look for calm people.","-I am drawn to people who are hard to predict."],
  said:["you want someone calm and reliable","you are drawn to people who are hard to predict"],chose:["the steady one","the exciting one"],
  ask:["Do you say steady because you have learned to, not because you feel it?","Do you enjoy the exciting ones, but rest with the steady ones?"],
- show:[["Two people ask you out for Friday.","\"I booked the place you like\"","\"Be ready at 7. I won't say where we're going\""],
+ show:[["Two friends each have a plan for your Friday. Whose do you take?","\"I booked the place you like\"","\"Be ready at 7. I won't say where we're going\""],
  ["Who stays on your mind after you meet?","The one who was warm and easy to read","The one I could not work out"],
  ["Two people write to you. Whose messages do you look forward to?","The one who writes every day","The one who goes quiet, then sends something brilliant"],
  ["Which sounds like a better year with someone?","A home, routines and small trips","Three moves and a hundred stories"],
@@ -459,7 +459,7 @@ const THEMES=[
  show:[["You made something, and it is not very good. Who do you show the next one to?","The one who told me what was wrong","The one who found something to praise"],
  ["You say something wrong in front of others. What should a friend do?","Correct me right there","Tell me later, alone"],
  ["After a big loss, who do you want beside you?","Someone who tells me what I could not see","Someone who stays and listens"],
- ["Someone turns you down. Which would you rather hear?","\"I'm not interested\"","\"This is a bad time for me\""],
+ ["Someone you like turns you down. Which would you rather hear?","\"I'm not interested\"","\"This is a bad time for me\""],
  ["Which teacher would you choose?","Exact and open about my faults","Kind and careful with criticism"],
  ["A friend has doubts about someone you love.","Say it now","Wait until I ask"],
  ["Who did you last go to for advice?","Someone known for being frank","Someone known for being kind"],
@@ -494,7 +494,7 @@ const LINES=[
  say:["If nobody leads, I will.","I say what I want, even if others want something else.","-I would rather adapt than push for my way."],
  show:[["A meeting goes around in circles.","Say what I think we should decide","Let it run. Someone will close it"],
  ["You eat out with friends, and nobody can choose a place.","Pick one","Wait until someone picks"],
- ["Someone steps ahead of you in a line.","Tell them there is a line","Let them go. It is one person"],
+ ["A stranger steps ahead of you in a line.","Tell them there is a line","Let them go. It is one person"],
  ["A friend keeps making the same mistake.","Tell them what I see","Be there, and let them find out"],
  ["A new group has no leader yet.","Start getting things moving","See who steps forward"],
  ["The room is too cold for you. Others seem fine.","Ask to change it","Put on a jacket"],
@@ -509,7 +509,7 @@ const LINES=[
  ["Two photos of you. You like one, your friends like the other.","Use the one I like","Use the one they like"],
  ["You walk into a room and the talking stops.","Think nothing of it","Wonder if it was about me"],
  ["The last time your family did not understand a choice you made, what did you do?","Went on with it","Explained until they did"],
- ["The last time someone gave you advice you had not asked for, what did you do?","Kept to my own plan","Thought my plan over again"]]}];
+ ["The last time a friend gave you advice you had not asked for, what did you do?","Kept to my own plan","Thought my plan over again"]]}];
 // FACES[line 0 side][line 1 side][line 2 side]: name, short, one-line gift and cost, long text (means, best, miss), question, sign, why that sign, who you may know.
 // The sign is also the picture's file name in the img folder.
 const FACES=[[[
@@ -565,8 +565,9 @@ const CH=[["How you see yourself","50 short statements. Rate how well each one d
 ["What you have done","24 questions about things that already happened. Think of the last real time, even if it was not your best day."],
 ["Who you choose","32 choices between people. Go with the pull, not with the sensible answer."],
 ["A few more questions","These help us settle your result. Answer them the same way as before."]];
-// Questions reworded on 24 December 2026 as [theme, number]. Old answers to them are not reused.
-const REWORDED=[[2,3],[2,5],[4,2],[4,5],[4,6],[5,0],[5,2],[5,4],[5,6],[7,2],[7,3],[7,4],[7,6]],VER=2;
+// Reworded questions whose old answers are not reused, by the version that changed them. [theme, number], or ["x", line, number] in the extra round.
+const REWORDED={2:[[2,3],[2,5],[4,2],[4,5],[4,6],[5,0],[5,2],[5,4],[5,6],[7,2],[7,3],[7,4],[7,6]],
+3:[[0,6],[2,2],[2,5],[2,6],[2,7],[3,1],[3,2],[3,7],[4,7],[5,2],[5,6],[5,7],[6,1],[6,4],[6,5],[7,7],[8,5],[10,3],["x",1,2],["x",2,7]]},VER=3;
 const say=i=>Q[i].text,answer=i=>{const x=S.a[i];return !x?"Not answered yet":!Q[i].opt?LABEL[x-1]:x===3?SKIP:Q[i].opt[x-1]};
 const blank=()=>({a:Array(ALL).fill(0),p:{},g:{},i:0,full:false,r:0,c:{t:"Night",b:"Line",s:"Portrait"}});
 let S={...blank(),view:"start",from:"start",edit:false},keep=true,gone=null,timer=0,lock=0;
@@ -593,7 +594,8 @@ function load(s){ // also reads answers saved by the first Quick version, which 
  if(!s||!Array.isArray(s.a)||![N,BASE,204,ALL].includes(s.a.length))return;
  const a=[...s.a,...Array(ALL-s.a.length).fill(0)];
  if(!a.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=(Q[i].opt?3:5)))return;
- if(s.v!==VER&&s.a.length>N)Q.forEach((q,i)=>{if(q.opt&&a[i]&&REWORDED.some(([t,j])=>t===q.t&&j===q.j)){a[i]=0;S.patch=true}});
+ const v0=[2,3].includes(s.v)?s.v:1,old=[2,3].filter(v=>v>v0).flatMap(v=>REWORDED[v]);
+ if(old.length&&s.a.length>N)Q.forEach((q,i)=>{if(q.opt&&a[i]&&old.some(([t,j,k])=>t==="x"?q.x===j&&LINES[j].show[k][0]===q.text:t===q.t&&j===q.j)){a[i]=0;if(i<BASE)S.patch=true}});
  S.a=a;S.full=s.full===true;S.r=[1,2,3].includes(s.r)?s.r:0;if(okCard(s.c))S.c={t:s.c.t,b:s.c.b,s:s.c.s};for(const [x,y] of PAIRS)if(s.p&&[x,y].includes(s.p[x]))S.p[x]=s.p[x];
  for(let t=0;t<12;t++)if(s.g&&[1,2,3].includes(s.g[t]))S.g[t]=s.g[t];
  S.i=list().includes(s.i)?s.i:0}

@@ -152,6 +152,13 @@ descriptions. Real answers have to show it.
   never a blank page, nothing wider than the screen.
 - **Scoring:** 1,360 simulated answer sets matched a separate calculation, 0 differences.
 
+## Who is the person? 27 December 2026
+
+27 choice questions now name the person, because the honest answer depends on how close they are.
+For 20 of them this could change the answer, so people who already answered are asked those again.
+Checked: 18 come back in the main test (the other 2 are in the extra round), the rest of the answers stay, and
+1,360 simulated answer sets still score with 0 differences.
+
 ## Not tested yet
 
 - The result descriptions. Nobody has checked whether people recognise themselves.

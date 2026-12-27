@@ -134,6 +134,12 @@ New names since 27 December 2026. The old names are now each face's sign, and it
 The report has five parts: where the story slips, what they did not say, who they keep
 choosing, where the story holds, and what is not settled.
 
+## Writing questions
+
+Always say who the person is: a close friend, a coworker, a neighbor, a stranger. "Someone" alone
+makes the honest answer "it depends". Mix the kinds within a theme. When a wording change could change
+an answer, add it to `REWORDED` in `en/index.html`, so people are asked again.
+
 ## Languages
 
 - The person picks a language at the start. It cannot change mid-test.
@@ -180,9 +186,6 @@ full screen, and needs the internet.
 
 ## Later, not yet
 
-- **How close is the person?** Some questions do not say, and the honest answer depends on it: conflict 1, 4
-  and 6, rejection 3 and 5, control 2, 3 and 8, being wrong 3 and 8, knowing yourself 2 and 5, blunt or gentle 2 and 4.
-  Seven questions that did not say who at all were fixed on 27 December.
 - A middle version of about 90 questions.
 - A friend answers about you, next to what you say and what you choose.
 - A feedback button on each result.
