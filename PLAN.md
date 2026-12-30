@@ -26,9 +26,9 @@ It is not medical, does not diagnose, and does not match people with each other.
 | | Quick | Full |
 |---|---|---|
 | Purpose | Big Five check | The whole test |
-| Questions | 50 | About 200 to 240: 86 are the same for everyone, the rest follow the answers. Go deeper adds about 50 |
-| Time (estimate, to be tested) | 5-8 minutes | 30-45 minutes, in 4 chapters |
-| Result | Five trait scores in plain words | Traits, gaps, blind spots, pulls |
+| Questions | 50 | Usually 160 to 240, about 200 on average, picked from the answers. Go deeper adds about 40 |
+| Time (estimate, to be tested) | 5-8 minutes | 25-40 minutes, in 4 chapters |
+| Result | Five trait scores in plain words | A mask and a soul, each with a main and a second face, and the gaps, blind spots and pulls |
 | Contradictions | Only between opposite statements | Between saying and choosing |
 
 Quick must not claim to find someone's hidden side. It only has self-ratings.
@@ -38,43 +38,48 @@ Tired people answer carelessly, so longer is only better if they can take breaks
 
 ### Full version, by chapter
 
-1. **How you see yourself** (50): the same Big Five statements as Quick, so answers carry over.
-2. **What you say matters to you** (36): 3 statements for each of 12 themes, and 3 more for a line of the
-   mask that is still in the middle.
+1. **How you see yourself** (about 36): the same Big Five statements as Quick, so answers carry over. Five for each trait, and the
+   other five only while they could still change the result.
+2. **What you say matters to you** (about 55): 3 statements for each of 12 themes. Then pairs of descriptions ("Which sounds more like
+   you?") and more statements, only for a line of the mask that is still open.
 3. **What you choose** (48): 4 small situations on each theme, 2 close to home and 2 out in the world.
-4. **Looking closer** (about 65 to 100): chosen from the answers, by the rules below.
+4. **Looking closer** (about 55): chosen from the answers, by the rules below.
+5. **One more round** (only when more than two faces of the soul still fit, up to 30): people can skip it and see all their faces.
 
-Every choice question also has "Neither fits", which counts for neither side.
+Under every option people tap **a bit** or **a lot**. "Neither fits" counts for neither side.
 
-### How it decides what to ask (version 2, 27 December 2026)
+### How it decides what to ask (version 3, 30 December 2026)
 
 Fixed rules on the person's own device. No AI, no learning while people use it. The same answers always lead
 to the same questions and the same result.
 
-Every theme has 16 situations: 8 **close to home** (partner, family, friends, own time) and 8 **out in the
-world** (work, school, neighbors, strangers). The next one always comes from the part of life with fewer answers.
+**One yardstick:** after every answer, how likely is each side? "A lot" counts more than "a bit", and less from someone who says it all the
+time. TESTS.md has the exact numbers, and `tests/rules.py` is a second copy of all rules.
 
-| What the choices show | What happens |
+**Screen first, then only confirm what is open:**
+
+| What the answers show | What happens |
 |---|---|
-| 7 of 7, 9 of 10, 11 of 13 or 13 of 16 one way, with at least 2 of 3 in both parts of life | **Clear.** Stop. |
-| 12 of 12, 13 of 14 or 14 of 16 fit "one way at home, the other way outside" | **It depends.** Stop. |
-| At least 6 answers, and even someone who leans strongly would have less than an even chance of settling within 16 | **Not settled**, or "leaning" with 7 of 10 and a lead of 3. Stop. |
-| Four times "Neither fits", or all 16 asked | Stop. |
+| A theme is 90% sure for one side, in both parts of life, from 6 answers on | **Clear.** Not asked again. |
+| 65% sure for "one way at home, the other way outside" | **It depends.** Not asked again. |
+| Five more answers in one direction could not settle it, 16 situations asked, or four times "Neither fits" | **Not settled**, or "leaning" from 70%. Stop. |
 | Clear, but against what they said | **Three more statements.** It is only a slip if they still say it (22 of 30, the same average as 11 of 15). |
-| A face line is not clear when one of its two themes is done | 8 more choices on that line. |
+| A line of a face is still open | The next question goes to the line where an answer is most likely to change the main face or the first two. |
+| Two lines or more are still under 80% at the end | **One more round.** |
 
 The topic that needs most comes first, and the same topic does not come twice within three questions unless
-nothing else is left. Someone who starts again gets the other half of the situations first.
+nothing else is left. Someone who starts again first gets the questions that are not in their history.
 
-The numbers were not guessed. They come from an exact search over 40,320 simple rules, then a search over
-3,400 whole-test settings with simulated people (see TESTS.md).
+**The pool** (543): 50 Big Five statements, 24 pairs, 141 statements and 328 situations. The six themes behind the faces have 24 situations and
+12 statements each, the other ten have 16 and 6. Half of all situations are **close to home** (partner, family, friends, own time) and
+half **out in the world** (work, school, neighbors, strangers).
 
 **Versions.** The rules never change by themselves. When questions or rules change, raise `EDITION` in
-`en/index.html` and write down what changed. Real answers are used to check a version before the next one.
+`src/engine.js` and write down what changed. Real answers are used to check a version before the next one.
 
 ### Go deeper (optional, after the results)
 
-About 50 more questions on four everyday themes: **worry**, **trust**, **acting fast**, **good enough**.
+About 40 more questions on four everyday themes: **worry**, **trust**, **acting fast**, **good enough**.
 They follow the same rules as the other themes and do not change the mask or the soul.
 
 Fixed rules: everyday habits only. Nothing about sleep, appetite, low mood, panic, voices or self-harm.
@@ -125,7 +130,7 @@ For each theme in the Full version:
 6. **Ask:** "Which is closer to the truth?" The person has the last word.
 
 The choices are judged the same way whether they agree with the person or not. Someone who picks at random gets a
-clear theme 4% of the time (7% in version 1), so a gap is always worded as "you said this, you chose that",
+clear theme 4% of the time, so a gap is always worded as "you said this, you chose that",
 never as proof.
 
 This replaces two earlier rules based on group scores (see TESTS.md).
@@ -145,20 +150,19 @@ both match, and the person is "Unmasked".
 
 New names since 27 December 2026. The old names are now each face's sign, and its picture.
 
-- **How far apart:** no mask, thin mask (one line), half mask (two), full mask (all three), with a
-  sentence on what each difference means.
-- **Split lines:** if the two themes behind a line clearly point opposite ways, the line is even. If only
-  one goes the other way, the results say so.
+- **No mask, thin mask** (one line), **half mask** (two), **full mask** (all three), with a sentence on what each difference means.
+- **Split lines:** if the two themes behind a line clearly point opposite ways, the results say that they pulled apart.
 - **The faces page** (`en/#faces`): reached from the first page, the Me page, the results, the
   tutorial and About. Hidden during the questions, so nobody checks a face while answering.
 - **Toward people or own space:** closeness, and independent or devoted.
 - **Steers or lets be:** conflict and control.
 - **Own view or others' view:** approval and rejection.
-- Each line: at least 6 statements for the mask, usually 16 to 30 choices for the soul.
-- **Soul:** the lead is compared with the number of choices. Clear: at least 2 times its square root (12 to 4, 17 to 7,
-  21 to 9). **Light** ("Light Keeper"): at least 0.8 times (10 to 6, 14 to 10). Less is **even** ("between Keeper and Shapeshifter").
-- **Mask:** clear at an average of 3.67 or more, or 2.33 or less. Light from 3.33 or 2.67.
-- **Not clear:** one extra round for that line only (8 choices, or 3 statements). Never a second one.
+- **Main face:** the likelier side on all three lines.
+- **Second face:** the same, with the least clear line turned the other way. Everyone has one. The results say how close it is.
+- **More than two:** a line is clear from 80%. If a second line is not clear after the extra questions, four faces fit and all four
+  are shown. If no line is clear, all eight. Most people get two; some people really have many.
+- **How far apart** counts only lines that are clear on both sides. If mask and soul are the same two faces in another order, the
+  results say so instead of calling it a mask.
 - The other 6 themes add detail: honesty and drive.
 - The long meaning of each face is its own section on the About page (`en/#faces`), apart from the disclaimer.
 - The names are labels. No face is better, and they are not for matching people.
@@ -171,7 +175,8 @@ choosing, where the story holds, and what is not settled.
 Always say who the person is: a close friend, a coworker, a neighbor, a stranger. "Someone" alone
 makes the honest answer "it depends". Mix the kinds within a theme, and write as many for home as for the world outside. Both sides must
 be answers a decent person could give: if most people would pick the same one, the question tells us little. When a wording change could change
-an answer, add it to `REWORDED` in `en/index.html`, so people are asked again.
+an answer, add it to `REWORDED` in `src/engine.js`, so people are asked again. New questions go at the end of the list: their numbers must
+never change, because saved answers use them.
 
 ## Languages
 
@@ -180,7 +185,7 @@ an answer, add it to `REWORDED` in `en/index.html`, so people are asked again.
 - Situations are adapted to the culture, not translated word for word.
 - Order: English, then Chinese, then others.
 
-**Tutorial:** 7 short animated slides with an example result (`en/#tour`), opened from the first page and the
+**Tutorial:** 8 short animated slides with an example result (`en/#tour`), opened from the first page and the
 Me page. It ends with the short disclaimers and a link to the full About page.
 
 **English only for now** (28 December 2026). The language button, the language page and all Chinese text were
@@ -200,7 +205,7 @@ of "delete account". History keeps the answers of each run, so that runs could b
 
 1. Agree this plan.
 2. Quick version in English. **Built and tested: `en/index.html`.**
-3. Full version in English. **Built, now adaptive (version 2), not yet tested on people.**
+3. Full version in English. **Built, now version 3 with a main and a second face, not yet tested on people.**
 4. Try them on about 30 people and fix confusing questions.
 5. Test on a few hundred people: which questions pull everyone one way, reliability, and whether people can pick their own
    report over a stranger's.
@@ -218,7 +223,7 @@ shown once when a test is finished, before the results. It can be watched again 
 ## The picture to share
 
 People can save a picture of their result. It is drawn on their device, shows the result but
-no answers, and goes only where they send it. Choices: 6 themes, 6 borders, 3 shapes and an
+no answers, and goes only where they send it. The main face is large, the second one sits in its corner. Choices: 6 themes, 6 borders, 3 shapes and an
 optional name, which is not saved. Every picture carries the site address, "Beta. For curiosity,
 not a medical test." and Sanila.N.K.
 

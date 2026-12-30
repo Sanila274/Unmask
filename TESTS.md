@@ -1,5 +1,113 @@
 # Test results
 
+The newest version comes first. Everything marked **simulated** uses made-up people. It shows whether the asking works,
+not whether the questions are good. Only real testers can show that.
+
+## Version 3, 30 December 2026
+
+What is new: everyone gets a main and a second face, answers have a strength ("a bit" or "a lot"), the mask gets pairs of
+descriptions, chapter 1 stops early where a trait is clear, and there are 108 more questions (543 in all: 50 Big Five
+statements, 141 statements, 24 pairs, 328 situations).
+
+### Before and after (simulated)
+
+The same 19,200 made-up people took both versions: 30 for each of the 64 pairs of mask and soul, in ten kinds of people.
+They were made after the rules were final. `node tests/simulate.js 30 202`
+
+| | Version 2 | Version 3 |
+|---|---|---|
+| Questions, average | 222 | 198 |
+| Questions, 9 in 10 people | 205-241 | 164-246 |
+| Right soul is the first or second face | 77% | 82% |
+| Right mask is the first or second face | 67% | 79% |
+| Both | 52% | 66% |
+| Right soul is the first face | 54% | 59% |
+| Right mask is the first face | 45% | 57% |
+| People who are not close to the middle: soul / mask in the first two | 87% / 76% | 92% / 89% |
+| More than two faces shown: soul / mask | 23% / 39% | 12% / 17% |
+| Clear themes that are right | 87% | 89% |
+| "It depends" that is right | 87% | 93% |
+
+Version 2 did not name a first and second face. For the comparison it got its best two.
+
+- **Every outcome can happen.** All 64 pairs were found, and all 24 combinations of first and second face, for the mask and
+  for the soul. The rarest came up 730 times. No face is found much less often than another (soul 80-83%, mask 79-81%).
+  In version 2 the faces that care about others' views were found less often (mask 61-65% against 68-73%).
+- **By kind of person,** right soul / right mask in the first two: ordinary 84 / 82, mild 73 / 70, strong 92 / 90, uneven
+  questions 77 / 79, agrees with everything 85 / 82, careless 76 / 67, tired 82 / 82, always "a lot" 81 / 78, always "a bit"
+  83 / 81, one way at home and another outside 83 / 81.
+- **The odds can be believed.** When the test says 60-70%, it is right 66% of the time; 70-80%: 74%; 80-90%: 82%; 90-100%: 92%.
+- **Length.** Half the people need 193 questions or fewer, 99 in 100 need 267 or fewer. The longest was 303.
+- **Extra round.** About 14% of ordinary people get one, with 14 questions on average and never more than 30.
+- **Many faces.** People who really are in the middle on two or three lines get more than two faces 28% of the time,
+  everyone else 12%. So the test still tells some people "two" when "many" would be truer.
+- **The same person twice,** with other questions the second time: the first face is the same in 52% (mask) and 58% (soul).
+  The first face of test 1 is among the two of test 2 in 76% and 79%. A clear theme is clear again on the same side in 57%, and
+  never on the other side.
+- **Not taking it seriously.** Tapping at random gives a clear theme in 1 of 25 and rarely sets off a warning. Always the same button,
+  always neutral, or agreeing with everything ends with all eight faces and a warning.
+
+What did not get better: real leans are found a little less often (41% against 45%), because the test now stops earlier on
+themes that do not matter for the faces.
+
+### Real answers
+
+`python tests/real_answers.py path/to/big5.rda`, 15,637 adults, no simulated people:
+
+| Check | Result |
+|---|---|
+| Shorter chapter 1: questions asked | 36 of 50 on average, 9 in 10 people between 28 and 43 |
+| Same result (low, middle, high) as with all 50 | 98% |
+| Average difference of a score | 0.15 of 5 |
+| How strongly people answer | One answer with a strength is worth 1.24 without |
+| Three more statements before a slip | Drop 63% of the claims that other answers contradict, 12% of those they confirm |
+
+The limits for chapter 1 were set on one half of these people and checked on the other half (98.3% the same).
+
+### The page itself
+
+- **A second copy of the rules** (`tests/rules.py`, written separately): the same next question 199,238 times and the same results for
+  900 people, 0 differences. Found on the way: when two lines are exactly equal, rounding could decide. Now both copies use nine digits.
+- **In a real browser:** 2 complete run-throughs by tapping, 300 finished tests, 60 answers changed afterwards, the extra round skipped
+  and resumed, Go deeper, a second test, and 5,500 random taps: every title, face, theme, count and list of answers as in `rules.py`.
+- **Saved answers from every earlier version** still load. They keep the old answers and only ask what is new (28 to 138 questions
+  in our tries), or show the result without the new questions.
+- **Second test:** most questions are new. In our tries 7 to 51 of about 160 had been seen before, mostly near the end.
+- All 543 question pages and all other pages fit a phone that is 320 pixels wide, with normal and large text.
+- One tap takes 4 to 6 ms on a simulated phone that is six times slower, at most 22 ms.
+
+**Not tested:** real people, a real iPhone, WeChat.
+
+### The model, in numbers
+
+A theme has a place **v** from -4 (side B) to 4 (side A) in steps of 0.25, and a difference **d** from -1.5 to 1.5: close to home
+the person is at v + d, out in the world at v - d.
+
+- **Before any answer:** v is 80% a bell curve with spread 1.4 and 20% one with spread 0.3. d is 75% spread 0.3 and 25% spread 1.2.
+- **A choice:** someone at place u picks side A with odds S(0.86 u), where S(x) = 1 / (1 + e^-x). "A lot" for A has odds
+  S(0.86 u - h), and for B S(-0.86 u - h). h depends on how often this person taps "a lot": 2.08 times the point of the bell curve
+  that leaves half of that share above it. The share starts as 5 of 10 and is rounded to 5%. "Neither fits" counts for nothing.
+- **A theme** is clear at 90% for A (v above 0.3, and above 0 in both parts of life) or B, from 6 answers on. "It depends" needs 65% for
+  more than 0.3 one way at home and more than 0.3 the other way outside. Asking stops when five more answers in one
+  direction (seven for "it depends") could not settle it, after 16 situations, or after four times "Neither fits".
+- **A line of the soul** is the average of its two themes, which usually agree a little (correlation 0.3), and of up to 8 situations of
+  its own. The odds of side A are the share of the bell curve above 0, with its middle and spread, and 0.1 added to the variance
+  for what the model does not know.
+- **A line of the mask:** a rating counts 0.5 per step of place with a variance of 1.15, a pair 0.75 with a variance of 1.3 ("a lot" is 2,
+  "a bit" 1). Before any answer: spread 1.5, correlation 0.3. 0.2 is added to the variance.
+- **What one more question is worth:** the expected gain in 0.35 times the chance that the first face is right plus 0.65 times the chance
+  that one of the first two is, over the next 6 choices or 3 statements. A line of the soul is asked about while that is above
+  0.0009 and it has fewer than 34 choices. With more than two faces left: above 0.0004 and fewer than 54, at most 30 questions in all. A line of
+  the mask: above 0.0008 (0.0004 with more than two faces) and fewer than 26 answers.
+- **Chapter 1:** after 5 to 9 statements on a trait, stop when the sum is at most 8, 11, 14, 17, 20 or at least 21, 25, 28, 31, 34, or,
+  from 6 on, in the middle: 18, 20-22, 22-26, 24-30.
+
+These numbers were tuned on made-up people. They were not sensitive: changing any of them by a fifth moved the results by about one point.
+
+---
+
+## Version 1 and 2
+
 **Update, 24 December:** the app no longer compares people with a group. The real answers
 below are used only to test the scoring. Fixes 1 to 3 are replaced as described in each.
 

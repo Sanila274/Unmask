@@ -1,0 +1,14 @@
+// prints what simulate.js counted. node report.js raw1.json raw2.json … adds several runs together
+const add=(a,b)=>{if(typeof a==="number")return a+b;if(Array.isArray(a))return a.map((x,i)=>add(x,b[i]));const o={...a};for(const k in b)o[k]=k in o?add(o[k],b[k]):b[k];return o};
+module.exports=(o,E,P)=>{const pc=(a,b)=>(b?100*a/b:0).toFixed(1).padStart(6),NAME=f=>E.FACES[f&1][f>>1&1][f>>2&1][0];
+ const line=(n,m)=>console.log(n.padEnd(34),String(m.n).padStart(6),(m.q/m.n).toFixed(0).padStart(5)," |",pc(m.main[1],m.n),pc(m.two[1],m.n),pc(m.shown[1],m.n),pc(m.more[1],m.n)," |",pc(m.main[0],m.n),pc(m.two[0],m.n),pc(m.shown[0],m.n),pc(m.more[0],m.n)," |",pc(m.both,m.n)," |",pc(m.clearTwo[1],m.clear[1]),pc(m.clearTwo[0],m.clear[0]));
+ const head=" ".repeat(34)+" people  qst  |  soul: first   two  shown  >two |  mask: first   two  shown  >two |  both  | clear people: soul mask";console.log("The right face is the first / one of the first two / one of those shown, in % of made-up people\n"+head);
+ o.kinds.forEach((m,k)=>m.n&&line(P.W[k].n,m));const all=o.kinds.reduce((a,b)=>add(a,b));line("ALL",all);
+ console.log("\nEvery possible pair (mask, soul)");o.combos.forEach((m,c)=>line(`${NAME(c&7)} mask, ${NAME(c>>3)} soul`,m));
+ for(const [z,n] of [[1,"soul"],[0,"mask"]]){const r=o.combos.map(m=>100*m.two[z]/m.n);console.log(`${n} among the first two: lowest pair ${Math.min(...r).toFixed(0)}%, highest ${Math.max(...r).toFixed(0)}%`);const f=Array.from({length:8},(_,i)=>o.combos.filter((_,c)=>(z?c>>3:c&7)===i).reduce((a,b)=>add(a,b)));console.log("   by face:",f.map((m,i)=>`${NAME(i)} ${(100*m.two[z]/m.n).toFixed(0)}`).join(", "))}
+ o.seconds.forEach((s,z)=>console.log(`${z?"soul":"mask"}: ${Object.keys(s).length} different first > second results seen, the rarest ${Math.min(...Object.values(s))} times`));
+ const q=Object.keys(o.Q).map(Number).sort((a,b)=>a-b).flatMap(k=>Array(o.Q[k]).fill(k)),at=p=>q[Math.min(q.length-1,Math.floor(p*q.length))];console.log("\nquestions: 5%",at(.05)," half",at(.5)," 95%",at(.95)," 99%",at(.99)," most",q[q.length-1]);
+ console.log("how sure the test says it is > how often it is right:",Object.keys(o.cal).sort().map(b=>`${b*10}-${b*10+10}%: ${(100*o.cal[b][1]/o.cal[b][0]).toFixed(0)}% (${o.cal[b][0]})`).join("  "));
+ console.log("more than two faces shown: people really in the middle on two or three lines",pc(o.many[1][1],o.many[1][0]),"% , everyone else",pc(o.many[0][1],o.many[0][0]),"%");
+ const t=o.th;console.log(`themes: clear ones right ${pc(t.ok,t.cl)}%, real leans found ${pc(t.found,t.real)}%, "it depends" right ${pc(t.depOk,t.dep)}% (${t.dep}), slips real ${pc(t.slipOk,t.slip)}%, plainly wrong ${pc(t.slipBad,t.slip)}% (${t.slip})`)};
+if(require.main===module){const fs=require("fs");module.exports(process.argv.slice(2).map(f=>JSON.parse(fs.readFileSync(f))).reduce(add),require("./load.js")(process.env.PAGE),require("./people.js"))}

@@ -1,39 +1,21 @@
-// SIMULATED people go through the app's own rules, read from en/index.html. No real answers are used here.
-// node tests/simulate.js [seed] [question sets] [people per set]: compares version 1 (fixed questions) with version 2 (adaptive)
-// on nine kinds of made-up people. The numbers show how the rules behave, not how real people answer.
-const h=require("fs").readFileSync(__dirname+"/../en/index.html","utf8"),src=h.slice(h.lastIndexOf("const ITEMS=["),h.indexOf("const CH=["));
-const E=new Function(src+";return{get S(){return S},set S(v){S=v},Q,CI,SI,XC,XS,THEMES,LINES,BASE,blank,tally,claim,verdict,ended,ahead,leanOf,check,soul,mask,need,hole,togo,judge,topic}")();
-const [seed,sets,ppl]=[+process.argv[2]||50,+process.argv[3]||20,+process.argv[4]||20];
-let s=BigInt(seed)*0x9E3779B97F4A7C15n&0xFFFFFFFFFFFFFFFFn,a0=Number(s&0xFFFFFFFFn)|1,b0=Number(s>>32n)|1;
-const U=()=>{ // xorshift64 in two halves
- let t=a0^(a0<<11);a0=b0;b0=c0;c0=d0;d0=(d0^(d0>>>19)^t^(t>>>8))>>>0;return(d0>>>0)/4294967296};let c0=123456789,d0=362436069;for(let i=0;i<50;i++)U();
-const G=()=>Math.sqrt(-2*Math.log(U()+1e-12))*Math.cos(6.283185307*U()),sg=x=>1/(1+Math.exp(-x));
-const W={realistic:[1.5,1.4,.25,.8,.35,.3,.15,.05,.3],weak:[1,1.2,.2,.8,.35,.3,.25,.05,.3],strong:[2.2,1.6,.25,.8,.35,.3,.1,.05,.3],uneven:[1.5,1.4,.25,1.3,.7,.3,.15,.05,.4],perfect:[1.5,1.4,.25,0,0,.3,.15,0,0],depends:[1.5,1.6,.5,.8,.35,.3,.15,.05,.3]};
-const {Q,LINES,THEMES,CI,SI,XC,XS}=E,flipOf=(x,t)=>LINES[x].from.find(y=>y[0]===t);
-function items(w){const [,,,pull,tpull,,,,dsd]=w,tp=THEMES.map(()=>tpull*G()),sp=THEMES.map(()=>.35*G());return Q.map(q=>q.opt?q.t!==undefined?[tp[q.t]+pull*G(),Math.exp(dsd*G())]:[tpull*G()*.5+pull*G(),1]:q.t!==undefined?[sp[q.t]+.4*G(),Math.exp(.25*G())]:[.45*G(),1])}
-function person(w){const [sd,ds,dshare,,,gap,neu]=w,z=[G(),G(),G()],th=[],de=[],se=[];for(let t=0;t<16;t++){let c=0;for(let x=0;x<3;x++){const f=flipOf(x,t);if(f)c=(f[1]?-1:1)*z[x]}const v=c?.55*c+.835*G():G();th[t]=U()<neu?.15*G():sd*v;de[t]=U()<dshare?ds*G():.25*G();se[t]=U()<gap?sd*G()*1.1-.35*th[t]:th[t]+.4*G()}return{th,de,se,acq:.2*G()}}
-const mean=(x,v)=>LINES[x].from.reduce((n,[t,f])=>n+(f?-1:1)*v[t]/2,0);
-function reply(p,I,w,i){const q=Q[i];if(q.opt){if(U()<w[7])return 3;const m=q.t!==undefined?I[i][1]*(p.th[q.t]+(q.r?-p.de[q.t]:p.de[q.t])):mean(q.x,p.th);return U()<sg(m-I[i][0])?1:2}
- if(q.t===undefined&&q.x===undefined)return 3;const m=q.t!==undefined?p.se[q.t]*I[i][1]:mean(q.x,p.se),v=3+(q.rev?-1:1)*(.5*m+I[i][0])+p.acq+.9*G();return Math.max(1,Math.min(5,Math.round(v)))}
-const side=x=>x>=.5?0:x<=-.5?1:-1;
-const SETTINGS=W;module.exports={E,U,G,W:SETTINGS,items,person,reply,side,mean};
-//            sd  areas share pull theme gap neutral skip dsd | tired careless agree
-const KINDS={'people as I imagine them':[1.5,1.4,.25,.8,.35,.3,.15,.05,.3,0,0,0],'they get tired':[1.5,1.4,.25,.8,.35,.3,.15,.05,.3,.3,0,0],'1 answer in 10 careless':[1.5,1.4,.25,.8,.35,.3,.15,.05,.3,0,.1,0],'they agree with everything':[1.5,1.4,.25,.8,.35,.3,.15,.05,.3,0,0,.6],'badly balanced questions':[1.5,1.4,.25,1.2,1,.3,.15,.05,.5,0,0,0],'most people are mild':[.9,1,.2,.9,.4,.3,.35,.08,.4,0,.03,.1],'often "Neither fits"':[1.5,1.4,.25,.8,.35,.3,.15,.2,.3,0,0,0],'questions as uneven as real statements':[2.2,1.4,.25,1,1.5,.3,.15,.05,.35,0,0,0],'few people have a mask':[1.5,1.4,.25,.8,.35,.08,.15,.05,.3,0,.03,.1]};
-if(require.main===module){
-const answer=(p,I,w,i,k)=>{const q=Q[i],tired=w[9]*Math.max(0,(k-60)/160);if(U()<w[10]+tired)return 1+Math.floor(U()*(q.opt?2:5));if(q.opt)return reply(p,I,w,i);if(q.t===undefined&&q.x===undefined)return 3;const m=q.t!==undefined?p.se[q.t]*I[i][1]:mean(q.x,p.se),v=3+(q.rev?-1:1)*(.5*m+I[i][0])+p.acq+w[11]+.9*G();return Math.max(1,Math.min(5,Math.round(v)))};
-function adaptive(p,I,w,n){E.S={...E.blank(),n,full:true};const S=E.S;for(let i=0;i<50;i++)S.a[i]=3;let k=50;for(;;){const i=E.hole();if(i<0)break;if(i>=E.BASE&&!S.q.includes(i))S.q.push(i);S.a[i]=answer(p,I,w,i,k);k++}return{k,ver:THEMES.map((_,t)=>E.verdict(t)),lean:THEMES.map((_,t)=>E.leanOf(t)),soul:[0,1,2].map(E.soul),mask:[0,1,2].map(E.mask)}}
-// the version before: 3 statements and 8 choices for every theme, clear at 7 of 8; a line asks 8 choices (3 statements) more when it is in the middle
-const oldOrder=[];for(let i=50;i<182;i++)oldOrder.push(i);
-function before(p,I,w){const a={};let k=50;for(const i of oldOrder)a[i]=answer(p,I,w,i,k++);const ver=[],lean=[],cnt=[],sum=[];for(let t=0;t<12;t++){const n=[0,0];for(let j=0;j<8;j++){const v=a[CI[t][j]];if(v<3)n[v-1]++}cnt[t]=n;ver[t]=n[0]>6?'A':n[1]>6?'B':'-';sum[t]=[0,1,2].reduce((z,j)=>z+(Q[SI[t][j]].rev?6-a[SI[t][j]]:a[SI[t][j]]),0);lean[t]=sum[t]>=11?0:sum[t]<=7?1:-1}
- const sp=(x,v)=>{const [c,d]=LINES[x].from.map(([t,f])=>v[t]<0?-1:v[t]^f);return c>=0&&d>=0&&c!==d},sd=ver.map(v=>v==='A'?0:v==='B'?1:-1);
- const soul=[0,1,2].map(x=>{const n=[0,0];for(const [t,f] of LINES[x].from)for(const v of[0,1])n[v^f]+=cnt[t][v];if(sp(x,sd))return{side:-1,level:0};if(Math.abs(n[0]-n[1])>=8)return{side:n[0]>n[1]?0:1,level:2};for(const i of XC[x]){const v=answer(p,I,w,i,k++);if(v<3)n[v-1]++}const d=Math.abs(n[0]-n[1]);return{side:d<4?-1:n[0]>n[1]?0:1,level:d>=10?2:d>=4?1:0}});
- const mask=[0,1,2].map(x=>{let n=0;for(const [t,f] of LINES[x].from)n+=f?18-sum[t]:sum[t];if(sp(x,lean))return{side:-1,level:0};if(n>=22||n<=14)return{side:n>=22?0:1,level:2};for(const i of XS[x]){const v=answer(p,I,w,i,k++);n+=Q[i].rev?6-v:v}const d=n-27;return{side:Math.abs(d)<3?-1:d>0?0:1,level:Math.abs(d)>=6?2:Math.abs(d)>=3?1:0}});return{k,ver,lean,soul,mask}}
-const keys=[['questions','q'],['real leans found, %','found','lean'],['said the opposite of the truth, %','opp','lean'],['clear results that are right, %','clr','cl'],['clear or "depends" for people with no lean, %','fneu','neu'],['"it depends" found, %','fdep','dep'],['"it depends" that is right, %','dcr','dc'],['slips a person','gap'],['slips that are real, %','gapr','gap'],['slips that are plainly false, %','gapbad','gap'],['real slips found, %','gapr','tgap'],['face lines right and clear, %','lc','lt'],['face lines right but light, %','ll','lt'],['face lines left open, %','le','lt'],['face lines wrong, %','lw','lt'],['clear although the line is even, %','evc','ev'],['whole soul face right, %','f3r','f3'],['mask lines right, %','mr','mt'],['mask lines wrong, %','mw','mt'],['second time: same clear result, %','same','rt'],['second time: a different one, %','other','rt']],tot={};
-for(const wn in KINDS){const w=KINDS[wn],M=[{},{}];for(let g=0;g<sets;g++){const I=items(w);for(let h=0;h<ppl;h++){const p=person(w);[[before(p,I,w),before(p,I,w)],[adaptive(p,I,w,0),adaptive(p,I,w,1)]].forEach(([r,r2],z)=>{const m=M[z],ad=(k,v=1)=>m[k]=(m[k]||0)+v;ad('n');ad('q',r.k);
- for(let t=0;t<12;t++){const pc=p.th[t]+p.de[t],pw=p.th[t]-p.de[t],s=side(p.th[t]),A=pc>.2&&pw>.2&&s===0,B=pc<-.2&&pw<-.2&&s===1,AB=pc>=.5&&pw<=-.5,BA=pc<=-.5&&pw>=.5,c=r.ver[t],cl=c==='A'||c==='B',dc=c==='AB'||c==='BA',sv=side(p.se[t]),tg=(A||B)&&sv>=0&&sv!==s;
-  if(A||B){ad('lean');if(c===(A?'A':'B'))ad('found');if(c===(A?'B':'A'))ad('opp')}else if(AB||BA){ad('dep');if(c===(AB?'AB':'BA'))ad('fdep')}else{ad('neu');if(cl||dc)ad('fneu')}if(cl){ad('cl');if(c==='A'?A:B)ad('clr')}if(dc){ad('dc');if(c==='AB'?AB:BA)ad('dcr')}
-  if(tg)ad('tgap');if(cl&&r.lean[t]>=0&&r.lean[t]!==(c==='A'?0:1)){ad('gap');if(tg)ad('gapr');if((A||B)&&sv===s)ad('gapbad')}if(cl||dc){ad('rt');if(r2.ver[t]===c)ad('same');else if(r2.ver[t]!=='-')ad('other')}}
- let f3=true,ok=true;for(let x=0;x<3;x++){const q=mean(x,p.th),u=mean(x,p.se),[a,b]=LINES[x].from.map(([t,f])=>side((f?-1:1)*p.th[t])),sp=a>=0&&b>=0&&a!==b,o=r.soul[x];if(sp||Math.abs(q)<.35)f3=false;if(Math.abs(q)<.15){ad('ev');if(o.level===2)ad('evc')}if(!sp&&Math.abs(q)>=.35){ad('lt');ad(o.side<0?'le':o.side!==(q>0?0:1)?'lw':o.level===2?'lc':'ll')}if(o.side!==(q>0?0:1))ok=false;if(Math.abs(u)>=.35){const z=r.mask[x].side;ad('mt');if(z===(u>0?0:1))ad('mr');else if(z>=0)ad('mw')}}if(f3){ad('f3');if(ok)ad('f3r')}})}}
- console.log('\n'+wn+` (${sets*ppl} people)`);for(const [nm,a,b] of keys){const v=M.map(m=>b?100*(m[a]||0)/(m[b]||1):(m[a]||0)/m.n);console.log('  '+nm.padEnd(46),v.map(x=>x.toFixed(a==='opp'||a==='lw'||a==='gap'||a==='other'?2:1).padStart(8)).join(''));const T=tot[nm]=tot[nm]||[0,0];T[0]+=v[0]/9;T[1]+=v[1]/9}}
-console.log('\nAVERAGE of the nine kinds'.padEnd(49),' before     now');for(const k in tot)console.log('  '+k.padEnd(46),tot[k].map(x=>x.toFixed(2).padStart(8)).join(''));
-}
+// How often does the test find the right faces? SIMULATED people, not real ones. It shows whether the asking works, not whether the questions are good.
+// node simulate.js [people per outcome and kind = 4] [seed = 1] [page]      every possible pair of mask and soul (64), in ten kinds of people
+const P=require("./people.js"),[per,seed,page]=[+process.argv[2]||4,+process.argv[3]||1,process.argv[4]],E=require("./load.js")(page),V3=E.version===3;
+const only=process.env.KINDS?process.env.KINDS.split(",").map(Number):P.W.map((_,k)=>k);
+const NAME=f=>E.FACES[f[0]][f[1]][f[2]][0],bits=f=>[f&1,f>>1&1,f>>2&1],side=x=>x>=.5?0:x<=-.5?1:-1;
+// Chapter 1 has no part in the faces. Its length is known from real answers: 36 questions on average.
+function take(I,p){const S=E.S={...E.blank(),full:true};let n=0;for(let i=0;i<E.N;i++)E.put(i,3);for(;;){const i=E.hole();if(i<0||n>600)return n+(V3?36:50);if(E.into)E.into(i);if(!S.q.includes(i)&&i>=(V3?E.N:86))S.q.push(i);E.put(i,P.reply(E,I,p,i,36+n,V3));n++}}
+// the faces of one half, best first, and how many are shown
+function result(half){if(V3){const f=E.fit(half==="mask"?E.masks():E.souls());return{all:f.list.map(x=>x.f),sure:f.sure}}
+ const l=[0,1,2].map(E[half]),q=l.map(o=>o.side<0?.5:o.level===2?.95:.75),f=l.map(o=>o.side>=0?o.side:half==="soul"?(o.n[0]>=o.n[1]?0:1):o.at>=.5?0:1),w=[0,1,2].sort((a,b)=>q[a]-q[b]||a-b),two=[f,f.map((v,x)=>x===w[0]?1-v:v)],even=l.filter(o=>o.side<0).length;
+ return{all:even>1?[...two,...[0,1,2,3,4,5,6,7].map(bits).filter(g=>!two.some(t=>t.join()===g.join())&&g.every((v,x)=>l[x].side<0||l[x].side===v))]:two}}
+const zero=()=>({n:0,q:0,main:[0,0],two:[0,0],shown:[0,0],more:[0,0],both:0,clear:[0,0],clearTwo:[0,0]});
+const kinds=P.W.map(zero),combos=Array.from({length:64},zero),seconds=[{},{}],Q={},cal={},many=[[0,0],[0,0]],th={cl:0,ok:0,real:0,found:0,dep:0,depOk:0,slip:0,slipOk:0,slipBad:0};
+for(const k of only)for(let c=0;c<64;c++){const w=P.W[k];for(let j=0;j<per;j++){const I=P.items(E,w,P.mix32(seed,k,c*1000+j,5)),p=P.person(w,P.mix32(seed,k,c*1000+j,6),c),q=take(I,p);Q[q]=(Q[q]||0)+1;
+ const hit=[];[["mask",p.M,c&7],["soul",p.S,c>>3]].forEach(([half,truth,f],z)=>{const r=result(half),t=bits(f).join(),at=r.all.findIndex(g=>g.join()===t),sure=truth.filter(v=>Math.abs(v)>=.5).length>1,evenLines=truth.filter(v=>Math.abs(v)<.25).length;hit.push(at>=0&&at<2);
+  for(const m of[kinds[k],combos[c]]){m.main[z]+=at===0;m.two[z]+=at>=0&&at<2;m.shown[z]+=at>=0;m.more[z]+=r.all.length>2;m.clear[z]+=sure;m.clearTwo[z]+=sure&&at>=0&&at<2}
+  const key=NAME(r.all[0])+" > "+NAME(r.all[1]);seconds[z][key]=(seconds[z][key]||0)+1;if(r.sure){const b=Math.floor(r.sure*10);cal[b]=cal[b]||[0,0];cal[b][0]++;cal[b][1]+=at>=0}const e=many[evenLines>1?1:0];e[0]++;e[1]+=r.all.length>2});
+ for(const m of[kinds[k],combos[c]]){m.n++;m.q+=q;m.both+=hit[0]&&hit[1]}
+ for(let t=0;t<12;t++){const h=p.th[t]+p.de[t],o=p.th[t]-p.de[t],s=side(p.th[t]),A=h>.2&&o>.2&&s===0,B=h<-.2&&o<-.2&&s===1,v=E.verdict(t),l=E.leanOf(t),sv=side(p.se[t]);if(A||B){th.real++;th.found+=v===(A?"A":"B")}if(v==="A"||v==="B"){th.cl++;const y=v==="A"?0:1;th.ok+=y?B:A;if(l>=0&&l!==y){th.slip++;th.slipOk+=(A||B)&&sv>=0&&sv!==s;th.slipBad+=(A||B)&&sv===s}}if(v==="AB"||v==="BA"){th.dep++;th.depOk+=v==="AB"?h>=.5&&o<=-.5:h<=-.5&&o>=.5}}}}
+const out={kinds,combos,seconds,Q,cal,many,th};if(process.env.RAW){require("fs").writeFileSync(process.env.RAW,JSON.stringify(out));return}
+require("./report.js")(out,E,P);
